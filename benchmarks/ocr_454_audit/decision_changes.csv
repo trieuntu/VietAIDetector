@@ -1,0 +1,9 @@
+arm,id,chunks,a100_votes,l4_votes,a100_fp,l4_fp,crossings
+vintern,gemma-news-concat-test-00118-human,8,4,5,0,1,"[[8, 0.929032, 0.895062]]"
+vintern,gemma-news-concat-test-00227-human,7,3,4,0,1,"[[6, 0.953947, 0.916129]]"
+vintern,gemma-news-concat-test-00351-human,7,4,3,1,0,"[[4, 0.923977, 0.939759]]"
+vintern,gemma-news-concat-test-00393-human,14,8,6,1,0,"[[1, 0.914027, 0.928251], [12, 0.785256, 0.940945]]"
+original,gemma-news-concat-test-00425-human,5,3,1,1,0,"[[3, 0.909091, 0.938095], [4, 0.897959, 0.982456]]"
+vintern,gemma-news-concat-test-00452-human,9,3,5,0,1,"[[5, 0.948357, 0.927602], [6, 0.936508, 0.878173]]"
+vintern,gemma-news-concat-test-00617-human,6,4,3,1,0,"[[3, 0.924528, 0.942308]]"
+vintern,gemma-news-concat-test-00656-human,9,4,5,0,1,"[[7, 0.978022, 0.923858]]"

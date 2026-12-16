@@ -1,0 +1,160 @@
+{
+  "original": {
+    "fp": 0,
+    "fpr": 0.0,
+    "fpr_exact_ci": [
+      0.0,
+      0.01611924211339335
+    ],
+    "both": 0,
+    "only_a100": 1,
+    "only_l4": 0
+  },
+  "tesseract_clean": {
+    "fp": 2,
+    "fpr": 0.00881057268722467,
+    "fpr_exact_ci": [
+      0.0010687878929979736,
+      0.031462647984184654
+    ]
+  },
+  "tesseract_degraded": {
+    "fp": 1,
+    "fpr": 0.004405286343612335,
+    "fpr_exact_ci": [
+      0.00011152597427950484,
+      0.024298947659320187
+    ]
+  },
+  "vintern": {
+    "fp": 58,
+    "fpr": 0.2555066079295154,
+    "fpr_exact_ci": [
+      0.20009906029495825,
+      0.317420491137159
+    ],
+    "both": 54,
+    "only_a100": 3,
+    "only_l4": 4
+  },
+  "vintern_minus_tesseract_clean": {
+    "reduction_pp": 24.669603524229075,
+    "ci_pp": [
+      18.94273127753304,
+      29.955947136563875
+    ],
+    "first_only": 56,
+    "second_only": 0,
+    "mcnemar_p": 2.7755575615628914e-17
+  },
+  "tesseract_clean_minus_tesseract_degraded": {
+    "reduction_pp": 0.4405286343612335,
+    "ci_pp": [
+      0.0,
+      1.762114537444934
+    ],
+    "first_only": 1,
+    "second_only": 0,
+    "mcnemar_p": 1.0
+  },
+  "vintern_pages": {
+    "human_capped": 232,
+    "human_repeated": 228,
+    "source_repeated": 1,
+    "fp_with_capped_repetition": 58,
+    "insertion_share": 0.903046174680831,
+    "failed_pages": 1
+  },
+  "all": {
+    "clean_scan": {
+      "pages": 2589,
+      "chars": 4642218,
+      "words": 1011570,
+      "errors": 4449,
+      "word_errors": 3464,
+      "i_hook": 1009,
+      "i_dot": 172,
+      "spaces_deleted": 343,
+      "cer_pct": 0.0958378085647852,
+      "wer_pct": 0.3424379924276125,
+      "after_preprocessing": 7597
+    },
+    "degraded_scan": {
+      "pages": 2589,
+      "chars": 4642218,
+      "words": 1011570,
+      "errors": 4029,
+      "word_errors": 3159,
+      "i_hook": 825,
+      "i_dot": 58,
+      "spaces_deleted": 402,
+      "cer_pct": 0.08679040923972119,
+      "wer_pct": 0.3122868412467748,
+      "after_preprocessing": 7601
+    }
+  },
+  "subset": {
+    "clean_scan": {
+      "pages": 446,
+      "chars": 791553,
+      "words": 172845,
+      "errors": 768,
+      "word_errors": 588,
+      "i_hook": 153,
+      "i_dot": 29,
+      "spaces_deleted": 69,
+      "cer_pct": 0.0970244569851924,
+      "wer_pct": 0.3401891868437039
+    },
+    "control150": {
+      "pages": 446,
+      "chars": 791553,
+      "words": 172845,
+      "errors": 638,
+      "word_errors": 468,
+      "i_hook": 125,
+      "i_dot": 3,
+      "spaces_deleted": 65,
+      "cer_pct": 0.08060104629759472,
+      "wer_pct": 0.2707628221817235
+    },
+    "degraded_scan": {
+      "pages": 446,
+      "chars": 791553,
+      "words": 172845,
+      "errors": 696,
+      "word_errors": 527,
+      "i_hook": 123,
+      "i_dot": 6,
+      "spaces_deleted": 75,
+      "cer_pct": 0.08792841414283062,
+      "wer_pct": 0.3048974514738639
+    }
+  },
+  "changed_human": {
+    "original": {
+      "id": "gemma-news-concat-test-00567-human",
+      "vote": "0.4",
+      "chunks": "5",
+      "positive": "0"
+    },
+    "tesseract_clean": {
+      "id": "gemma-news-concat-test-00567-human",
+      "vote": "0.6",
+      "chunks": "5",
+      "positive": "1"
+    },
+    "tesseract_degraded": {
+      "id": "gemma-news-concat-test-00567-human",
+      "vote": "0.4",
+      "chunks": "5",
+      "positive": "0"
+    },
+    "vintern": {
+      "id": "gemma-news-concat-test-00567-human",
+      "vote": "0.6666666666666666",
+      "chunks": "6",
+      "positive": "1"
+    }
+  }
+}

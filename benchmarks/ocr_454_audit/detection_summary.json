@@ -1,0 +1,110 @@
+[
+ {
+  "arm": "original",
+  "fp": 0,
+  "fn": 0,
+  "fpr": 0.0,
+  "fpr_lo": 0.0,
+  "fpr_hi": 0.01611924211339335,
+  "recall": 1.0,
+  "intermediate_human": 66,
+  "intermediate_ai": 0,
+  "retained_human": 227,
+  "retained_ai": 227,
+  "retained_fp": 0,
+  "retained_fn": 0,
+  "retained_intermediate": 66,
+  "historical_disagreements": 1
+ },
+ {
+  "arm": "vintern",
+  "fp": 58,
+  "fn": 0,
+  "fpr": 0.2555066079295154,
+  "fpr_lo": 0.20009906029495825,
+  "fpr_hi": 0.317420491137159,
+  "recall": 1.0,
+  "intermediate_human": 92,
+  "intermediate_ai": 0,
+  "retained_human": 73,
+  "retained_ai": 150,
+  "retained_fp": 0,
+  "retained_fn": 0,
+  "retained_intermediate": 2,
+  "historical_disagreements": 7,
+  "vs_original": {
+   "increase": 58,
+   "decrease": 0,
+   "delta": 0.2555066079295154,
+   "lo": 0.19823788546255505,
+   "hi": 0.31277533039647576,
+   "p_mcnemar": 6.938893903907228e-18
+  }
+ },
+ {
+  "arm": "tesseract_clean",
+  "fp": 2,
+  "fn": 0,
+  "fpr": 0.00881057268722467,
+  "fpr_lo": 0.0010687878929979736,
+  "fpr_hi": 0.031462647984184654,
+  "recall": 1.0,
+  "intermediate_human": 57,
+  "intermediate_ai": 0,
+  "retained_human": 225,
+  "retained_ai": 227,
+  "retained_fp": 1,
+  "retained_fn": 0,
+  "retained_intermediate": 56,
+  "historical_disagreements": null,
+  "vs_original": {
+   "increase": 2,
+   "decrease": 0,
+   "delta": 0.00881057268722467,
+   "lo": 0.0,
+   "hi": 0.022026431718061675,
+   "p_mcnemar": 0.5
+  },
+  "vs_vintern": {
+   "increase": 0,
+   "decrease": 56,
+   "delta": -0.24669603524229075,
+   "lo": -0.29955947136563876,
+   "hi": -0.1894273127753304,
+   "p_mcnemar": 2.7755575615628914e-17
+  }
+ },
+ {
+  "arm": "tesseract_degraded",
+  "fp": 1,
+  "fn": 0,
+  "fpr": 0.004405286343612335,
+  "fpr_lo": 0.00011152597427950484,
+  "fpr_hi": 0.024298947659320187,
+  "recall": 1.0,
+  "intermediate_human": 63,
+  "intermediate_ai": 0,
+  "retained_human": 225,
+  "retained_ai": 227,
+  "retained_fp": 0,
+  "retained_fn": 0,
+  "retained_intermediate": 62,
+  "historical_disagreements": null,
+  "vs_original": {
+   "increase": 1,
+   "decrease": 0,
+   "delta": 0.004405286343612335,
+   "lo": 0.0,
+   "hi": 0.013215859030837005,
+   "p_mcnemar": 1.0
+  },
+  "vs_vintern": {
+   "increase": 0,
+   "decrease": 57,
+   "delta": -0.2511013215859031,
+   "lo": -0.3039647577092511,
+   "hi": -0.19383259911894274,
+   "p_mcnemar": 1.3877787807814457e-17
+  }
+ }
+]

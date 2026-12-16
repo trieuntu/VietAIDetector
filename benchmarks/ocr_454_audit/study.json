@@ -1,0 +1,28 @@
+{
+  "version": "tesseract 5.5.0",
+  "pymupdf": "1.27.2.3",
+  "model": "b6b49293d95d0b6dbd8780174627e82c75be957b6f4ed9862155540d6b00bb45",
+  "psm": 6,
+  "oem": 1,
+  "lang": "vie",
+  "dpi": {
+    "clean_scan": 300,
+    "degraded_scan": 150
+  },
+  "workers": 6,
+  "population": "c07b7308fc7d790634fa5ec491875dacc4670b0df7602799967efce2227fc6b4",
+  "source": "embedded full page image",
+  "pilot_reuse": 24,
+  "window": 650,
+  "overlap": 150,
+  "threshold": 0.9279661178588868,
+  "rule": "strict majority of chunk scores below threshold",
+  "intermediate": "0 < fraction <= 0.5 counted negative",
+  "bootstrap_replicates": 2000,
+  "bootstrap_seed": 20261001,
+  "input_sha256": "2392c20fabc611a973fcdb357cea93f2f96d32a6b7e197d6d15a7bfaae0fed4a",
+  "revisions": {
+    "observer": "e5dd0ad1a5eed58e077c1b799f1d54790b40a507",
+    "performer": "3b11fad96d853b78f2fecc76f13aedb381b02d5a"
+  }
+}

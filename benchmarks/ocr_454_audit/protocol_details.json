@@ -1,0 +1,95 @@
+{
+  "render": {
+    "page": "A4",
+    "font": "DejaVuSans",
+    "font_size_pt": 12,
+    "leading_pt": 17,
+    "margin_pt": 58,
+    "max_lines": 35,
+    "max_chars_per_page": 2400,
+    "clean_dpi": 300,
+    "degraded_dpi": 150,
+    "rotation_degrees": [
+      -0.6,
+      0.6
+    ],
+    "gaussian_blur_radius_px": 0.4,
+    "gaussian_noise_sd": 3,
+    "jpeg_quality": 75,
+    "seed": 20261001
+  },
+  "font_sha256": {
+    "DejaVuSans.ttf": "3fdf69cabf06049ea70a00b5919340e2ce1e6d02b0cc3c4b44fb6801bd1e0d22",
+    "DroidSansFallback.ttf": "ee38813ea00c3e32add4268fff7fff9e39417b4913cb13be2415164a47807cc2",
+    "NotoSansThai-Regular.ttf": "404ddfb5ed0aaa6b6ec8a85700d682978992062d67da93903967b56cbd9a4acc"
+  },
+  "vintern": {
+    "OCR_MODEL": "5CD-AI/Vintern-1B-v2",
+    "OCR_MAX_NEW_TOKENS": 2048,
+    "OCR_MAX_IMAGE_TILES": 12,
+    "OCR_PROMPT": "Trích xuất chính xác toàn bộ văn bản có trong hình ảnh này. Yêu cầu bắt buộc: Giữ nguyên cấu trúc đoạn văn, dấu câu và các lỗi chính tả nếu có. Tuyệt đối không giải thích, không định dạng lại và không thêm bất kỳ từ ngữ nào ngoài nội dung gốc.",
+    "OCR_MIN_PAGE_CHARS": 10,
+    "USE_BFLOAT16": true
+  },
+  "vintern_environment": {
+    "python": "3.12.11",
+    "platform": "Linux-6.8.0-1069-gcp-x86_64-with-glibc2.39",
+    "packages": {
+      "torch": "2.8.0+cu128",
+      "torchvision": "0.23.0+cu128",
+      "transformers": "4.39.3",
+      "tokenizers": "0.15.2",
+      "PyMuPDF": "1.28.2",
+      "Pillow": "10.4.0",
+      "numpy": "1.26.4"
+    },
+    "model": "5CD-AI/Vintern-1B-v2",
+    "model_commit": "c3f01cf5b55816c092fb493babc672b0dc33c8bc",
+    "cuda": "12.8",
+    "device": "NVIDIA L4",
+    "dtype": "torch.bfloat16"
+  },
+  "a100_environment": {
+    "python": "3.10.12",
+    "platform": "Linux-7.0.0-1013-gcp-x86_64-with-glibc2.35",
+    "packages": {
+      "torch": "2.14.1",
+      "transformers": "4.39.3",
+      "tokenizers": "0.15.2",
+      "numpy": "2.2.6",
+      "scipy": "1.15.3",
+      "scikit-learn": "1.7.2"
+    },
+    "model_commits": {
+      "observer": "e5dd0ad1a5eed58e077c1b799f1d54790b40a507",
+      "performer": "3b11fad96d853b78f2fecc76f13aedb381b02d5a"
+    },
+    "cuda": "13.0",
+    "devices": {
+      "cuda:0": "NVIDIA A100-SXM4-40GB"
+    },
+    "dtype": "torch.bfloat16",
+    "batch_size": 8
+  },
+  "l4_environment": {
+    "python": "3.12.3",
+    "torch": "2.8.0+cu128",
+    "transformers": "4.39.3",
+    "cuda": "12.8",
+    "gpu": "NVIDIA L4",
+    "input_sha256": "2392c20fabc611a973fcdb357cea93f2f96d32a6b7e197d6d15a7bfaae0fed4a",
+    "code_sha256": {
+      "score_full.py": "181570601eabb41e707151e8fb3f19865e811078f23139526b945617bec547d8",
+      "processing/chunker.py": "b9e7b0e92ddfb75cac6482ef45efefa89839e11b219d2037fa130b65099ed9d8",
+      "config/settings.py": "e01a8ca5f771c40c818b5383e9aa083d16d49709bd8e16196fbe0109006c3ce7",
+      "core/scorer.py": "00d05a1fcc3fb424a48d075ad5df0d9ede0f02055e5cae9850ba366b892aa923",
+      "core/metrics.py": "55fb9e992c13aa588b303167b033593c8855e047b49156f98bc3b03f9a3d00bc"
+    },
+    "revisions": {
+      "observer": "e5dd0ad1a5eed58e077c1b799f1d54790b40a507",
+      "performer": "3b11fad96d853b78f2fecc76f13aedb381b02d5a"
+    }
+  },
+  "control_seed": 20261216,
+  "control_n_pairs": 40
+}
