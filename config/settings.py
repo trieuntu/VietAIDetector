@@ -16,7 +16,7 @@ HF_TOKEN: str | None = os.environ.get("HF_TOKEN", None)
 # Score < threshold → classified as AI-generated
 # Score ≥ threshold → classified as Human-written
 
-YOUDEN_THRESHOLD: float = 0.9279661178588868      # Optimal F1-score
+YOUDEN_THRESHOLD: float = 0.9279661178588868      # Maximizes Youden's J statistic on the calibration set
 CLOSEST_POINT_THRESHOLD: float = 0.925110161304474  # Near-perfect classification
 FPR_THRESHOLD: float = 0.8992537260055542         # Low False Positive Rate
 
@@ -73,7 +73,7 @@ OCR_MIN_PAGE_CHARS: int = 10
 # Application Metadata
 
 APP_NAME: str = "VietAIDetector"
-APP_VERSION: str = "1.1.2"
+APP_VERSION: str = "1.2.0"
 APP_DESCRIPTION: str = (
     "Vietnamese AI-generated text detection software, "
     "powered by the VietBinoculars algorithm with PhoGPT-4B model pair."

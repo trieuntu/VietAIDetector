@@ -1,5 +1,7 @@
 #!/bin/bash
 # Compile Graphviz architecture diagram to PDF, SVG, EPS, and PNG.
+set -eo pipefail
+cd "$(dirname "$0")"
 
 echo "Generating Architecture Diagrams..."
 
@@ -11,7 +13,7 @@ if ! command -v dot &> /dev/null; then
 fi
 
 dot -Tpdf architecture.dot -o architecture.pdf
-dot -Teps architecture.dot -o architecture.eps
+dot -Teps:cairo architecture.dot | LC_ALL=C sed 's/[[:blank:]]*$//' > architecture.eps
 dot -Tsvg architecture.dot -o architecture.svg
 dot -Tpng architecture.dot -o architecture.png -Gdpi=300
 

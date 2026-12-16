@@ -1,6 +1,6 @@
 # VietAIDetector — Developer Manual
 
-**Version:** 1.1.2  
+**Version:** 1.2.0
 **Language:** Python 3.10+  
 **License:** MIT  
 **Contact:** trieunh@ntu.edu.vn
@@ -30,17 +30,17 @@
 
 ## 1. Abstract
 
-**VietAIDetector** is an open-source software tool designed specifically for detecting AI-generated Vietnamese text using a zero-shot scoring approach. The system builds upon the *VietBinoculars* and *Binoculars* algorithmic frameworks, computing the ratio of *Perplexity* (PPL) to *Cross-Perplexity* (X-PPL) between two PhoGPT-4B language models — a base model acting as the observer and a chat-tuned model acting as the performer. A low PPL/X-PPL score indicates machine-generated content, whereas a higher score signifies human authorship.
+**VietAIDetector** is an open-source software tool designed specifically for detecting AI-generated Vietnamese text using a zero-shot scoring approach. The system builds upon the *VietBinoculars* and *Binoculars* algorithmic frameworks, computing the ratio of *Perplexity* (PPL) to *Cross-Perplexity* (X-PPL) between two PhoGPT-4B language models — a base model acting as the observer and a chat-tuned model acting as the performer. A low PPL/X-PPL score indicates AI-generated text, whereas a higher score indicates human-written text.
 
-The software provides a production-ready Gradio web interface that accepts inputs ranging from raw text to common document formats (`.docx`, `.pdf`, `.txt`), including scanned (image-based) documents processed via an integrated OCR pipeline powered by the Vintern-1B-v2 Vision-Language Model (VLM). To overcome the context size limitations of the underlying language models, VietAIDetector implements a configurable sliding-window chunking mechanism with short-trailing-chunk post-processing, enabling full-length analysis of exceptionally long documents without sequence truncation or feature dilution. Chunk-level scores are aggregated into a document-level verdict using a majority-voting strategy ($P_{\text{AI}}$) alongside transparent, color-coded chunk highlights.
+The software provides a production-ready Gradio web interface that accepts inputs ranging from raw text to common document formats (`.docx`, `.pdf`, `.txt`), including scanned (image-based) documents processed via an integrated CPU-based Vietnamese Tesseract OCR pipeline (with optional `Vintern-1B-v2` VLM fallback via `VIETAIDETECTOR_OCR=vintern`) and page-level scan quality and mixed-content PDF safeguards. To overcome the context size limitations of the underlying language models, VietAIDetector implements a configurable sliding-window chunking mechanism with short-trailing-chunk post-processing, enabling full-length analysis of exceptionally long documents without sequence truncation or feature dilution. Chunk-level scores are aggregated into a document-level verdict using a majority-voting strategy ($P_{\text{AI}}$) alongside transparent, color-coded chunk highlights.
 
-Users can select optimal detection thresholds calibrated for balanced F1-score (Youden's $J$), high precision (Closest Point on ROC), or minimized false alarms ($\text{TPR@0.05FPR}$), which is critical for high-stakes academic and legal contexts. Upon completion, the system generates a downloadable, color-coded PDF report embedding full configuration metadata for auditability and provides structured JSON serialization for downstream NLP pipelines. The system is optimized for dual-GPU environments (e.g., Kaggle T4×2, 32 GB VRAM total) and includes comprehensive unit test coverage for all non-GPU components.
+Users can select optimal detection thresholds calibrated for Youden's $J$ ($J = \text{TPR} - \text{FPR}$), high precision (Closest Point on ROC), or minimized false alarms ($\text{TPR@0.05FPR}$), which is critical for high-stakes academic and legal contexts. Upon completion, the system generates a downloadable, color-coded PDF report embedding full configuration metadata for auditability and provides structured JSON serialization for downstream NLP pipelines. The system is optimized for dual-GPU environments (e.g., Kaggle T4×2, 32 GB VRAM total) and includes comprehensive unit test coverage for all non-GPU components.
 
 ---
 
 ## 2. Motivation and Problem Statement
 
-The rapid advancement and widespread adoption of Large Language Models (LLMs) — including OpenAI's GPT series, Google Gemini, and Anthropic Claude — have led to a surge in AI-generated text across academic, journalistic, and professional domains. This widespread adoption presents pressing challenges in distinguishing between machine-generated content and human-written text:
+The rapid advancement and widespread adoption of Large Language Models (LLMs) — including OpenAI's GPT series, Google Gemini, and Anthropic Claude — have led to a surge in AI-generated text across academic, journalistic, and professional domains. This widespread adoption presents pressing challenges in distinguishing between AI-generated text and human-written text:
 
 - **Academic Integrity**: In higher education, students may misuse generative AI tools to complete assignments and essays without attribution, undermining critical thinking and authentic learning.
 - **Information Authenticity**: Malicious actors can exploit LLMs on digital platforms to generate synthetic disinformation, fake news, and manipulated content at scale, influencing public perception and discourse.
@@ -60,7 +60,7 @@ Considerable research has produced open-source and commercial detection tools, i
 
 1. **Zero-Shot Scoring Mechanism**: Eliminates the need for labeled training data or periodic model retraining by computing the perplexity-to-cross-perplexity ratio across an observer-performer model pair, adapting the VietBinoculars formulation.
 2. **Sliding-Window Chunking for Long Documents**: Employs a dynamic sliding window ($W$) and stride ($D = W - O$) tokenization with an admissible minimum chunk constraint ($m$) to eliminate high-variance trailing artifacts while ensuring 100% document coverage without sequence truncation.
-3. **Vietnamese-First Dual-Model Architecture & VLM OCR**: Integrates PhoGPT-4B and PhoGPT-4B-Chat natively pre-trained on Vietnamese text, paired with on-demand Vintern-1B-v2 OCR using deterministic decoding and anti-hallucination prompt engineering for scanned documents.
+3. **Vietnamese-First Dual-Model Architecture & Safeguarded OCR**: Integrates PhoGPT-4B and PhoGPT-4B-Chat natively pre-trained on Vietnamese text, paired with CPU-based Vietnamese Tesseract OCR (`tesseract_ocr.py`, default) and optional `Vintern-1B-v2` VLM OCR (`ocr_engine.py`), protected by page-level scan quality checks (`scan_quality.py`) and mixed-content PDF completeness verification (`document_reader.py`).
 4. **Calibrated Threshold Selection & False-Alarm Minimization**: Supports flexible threshold modes, notably $\text{TPR@0.05FPR}$ to constrain false accusations below 5%, which is essential when misclassifying student work carries severe ethical or disciplinary consequences.
 5. **End-to-End Operational Usability & Auditable Reporting**: Features an interactive Gradio web interface, dynamic parameter tuning, auditable PDF reports with color-coded chunk visualization and embedded run metadata, and hierarchical JSON outputs for automated downstream integration.
 6. **Accessible and Reproducible Deployment**: Provides a turnkey shell script (`run_kaggle.sh`) optimized for free-tier dual NVIDIA T4 GPUs on Kaggle, lowering the computational barrier for educational institutions and researchers.
@@ -81,7 +81,7 @@ VietAIDetector is organized into **five distinct layers**, each responsible for 
                    |  filename + bytes / raw text
 +------------------v---------------------------------------+
 |  Layer 2 -- Data Ingestion & Preprocessing               |
-|  document_reader.py -> normalizer.py -> [ocr_engine.py]  |
+|  document_reader.py -> normalizer.py -> [tesseract_ocr.py | ocr_engine.py] + scan_quality.py |
 |  Supported: .docx, .pdf (native + scanned), .txt         |
 +------------------+---------------------------------------+
                    |  cleaned normalized text
@@ -115,7 +115,9 @@ User Input (text / file)
         |
         +--[pdf_native]--> extract text blocks, remove header/footer
         |
-        +--[pdf_scanned]--> [VinternOCR] --> 300 DPI render --> tiled VLM inference
+        +--[pdf_scanned]--> [TesseractOCR (default) | VinternOCR] + [scan_quality]
+        |
+        +--[pdf_mixed]----> pause & prompt user for manual completeness check
         |
         +--[docx]---------> extract paragraphs via python-docx
         |
@@ -123,7 +125,7 @@ User Input (text / file)
 [TextNormalizer] --> de-hyphenate, filter short paragraphs, collapse whitespace
         |
         v
-[TextChunker] --> sliding window (W=450, O=100, D=350) --> List[ChunkDetail]
+[TextChunker] --> sliding window (W=650, O=150, D=500) --> List[ChunkDetail]
         |
         v
 [VietBinocularsScorer]
@@ -164,10 +166,10 @@ All constants and tunable parameters are centralized in this file. No magic numb
 | `CLOSEST_POINT_THRESHOLD` | `float` | `0.9251` | ROC closest-to-(0,1) threshold |
 | `FPR_THRESHOLD` | `float` | `0.8993` | Low False Positive Rate threshold |
 | `THRESHOLD_MODES` | `dict` | (3 modes) | UI-friendly names mapped to threshold values |
-| `DEFAULT_MODE` | `str` | `"Youden..."` | Default detection mode in Gradio |
-| `CHUNK_WINDOW` | `int` | `450` | Max tokens per chunk (W) |
-| `CHUNK_OVERLAP` | `int` | `100` | Token overlap between chunks (O) |
-| `CHUNK_STRIDE` | `int` | `350` | Stride = W - O |
+| `DEFAULT_MODE` | `str` | `"Youden's J"` | Default detection mode in Gradio |
+| `CHUNK_WINDOW` | `int` | `650` | Max tokens per chunk (W) |
+| `CHUNK_OVERLAP` | `int` | `150` | Token overlap between chunks (O) |
+| `CHUNK_STRIDE` | `int` | `500` | Stride = W - O |
 | `CHUNK_MIN_TOKENS` | `int` | `50` | Min tokens; shorter chunks are merged |
 | `DEVICE_1` | `str` | `"cuda:0"` | GPU for observer model |
 | `DEVICE_2` | `str` | `"cuda:1"` | GPU for performer model (falls back to `cuda:0`) |
@@ -175,16 +177,16 @@ All constants and tunable parameters are centralized in this file. No magic numb
 | `MAX_MODEL_TOKENS` | `int` | `768` | Hard token limit for model forward pass |
 | `SCORER_BATCH_SIZE` | `int` | `8` | Chunks per inference batch |
 | `MINIMUM_TOKENS` | `int` | `64` | Min tokens for a valid analysis |
-| `OCR_MODEL` | `str` | `"5CD-AI/Vintern-1B-v2"` | VLM for scanned PDF OCR |
-| `OCR_DEVICE` | `str` | `DEVICE_2` | GPU device for OCR model (shares cuda:1 with performer) |
-| `OCR_MAX_NEW_TOKENS` | `int` | `2048` | Max OCR output tokens per page |
-| `OCR_MAX_IMAGE_TILES` | `int` | `12` | Max tiles for dynamic high-res tiling |
-| `OCR_PROMPT` | `str` | `"Trích xuất chính xác..."` | Vietnamese OCR prompt (anti-hallucination design) |
-| `OCR_MIN_PAGE_CHARS` | `int` | `10` | Skip pages with fewer characters |
+| `OCR_MODEL` | `str` | `"5CD-AI/Vintern-1B-v2"` | Optional VLM backend when `VIETAIDETECTOR_OCR=vintern` |
+| `OCR_DEVICE` | `str` | `DEVICE_2` | GPU device for optional Vintern OCR model (shares cuda:1 with performer) |
+| `OCR_MAX_NEW_TOKENS` | `int` | `2048` | Max OCR output tokens per page (Vintern backend) |
+| `OCR_MAX_IMAGE_TILES` | `int` | `12` | Max tiles for dynamic high-res tiling (Vintern backend) |
+| `OCR_PROMPT` | `str` | `"Trích xuất chính xác..."` | Vietnamese OCR prompt (Vintern backend) |
+| `OCR_MIN_PAGE_CHARS` | `int` | `10` | Hold the document for review if a Vintern page is shorter |
 | `FONT_PATH` | `str` | `/tmp/NotoSans-Regular.ttf` | Path to Vietnamese TTF font |
 | `FONT_URL` | `str` | `"https://github.com/..."` | URL to download NotoSans font if missing |
 | `APP_NAME` | `str` | `"VietAIDetector"` | Application name |
-| `APP_VERSION` | `str` | `"1.1.2"` | Software version string |
+| `APP_VERSION` | `str` | `"1.2.0"` | Software version string |
 
 All of these can be overridden via environment variables (for `HF_TOKEN`, `FONT_PATH`) or by editing the file directly.
 
@@ -212,10 +214,12 @@ class ChunkDetail:
 @dataclass
 class PreprocessResult:
     document_name: str      # original filename
-    source_format: str      # "plain" | "docx" | "pdf_native" | "pdf_scanned"
+    source_format: str      # "plain" | "docx" | "pdf_native" | "pdf_scanned" | "pdf_mixed"
     extraction_status: str  # "success" | "error"
     cleaned_text: str       # normalized text ready for chunking
     error_message: str      # populated if extraction_status == "error"
+    ocr_backend: str = ""   # "tesseract" | "vintern" (when OCR was used)
+    ocr_warning: str = ""   # user-facing warning banner for OCR-extracted PDFs
 ```
 
 **`DetectionResult`** — The final, fully-populated result object passed to the UI and PDF generator.
@@ -234,8 +238,10 @@ class DetectionResult:
                                    # "Human-written but contains AI-generated parts"
     chunk_details: list[ChunkDetail] = field(default_factory=list)
     processing_time_seconds: float = 0.0
-    chunk_window: int = CHUNK_WINDOW    # default: 450
-    chunk_overlap: int = CHUNK_OVERLAP  # default: 100
+    chunk_window: int = CHUNK_WINDOW    # default: 650
+    chunk_overlap: int = CHUNK_OVERLAP  # default: 150
+    ocr_backend: str = ""               # "tesseract" | "vintern" (when OCR was used)
+    ocr_warning: str = ""               # warning embedded in UI and PDF report
 ```
 
 ---
@@ -327,10 +333,10 @@ if y1 < page_height * 0.10 or y0 > page_height * 0.90:
     continue  # skip header / footer block
 ```
 
-Returns `("", "pdf_scanned")` if no text layer is found, triggering OCR fallback.
+Returns `("", "pdf_scanned")` if no text layer is found, triggering OCR fallback. If a PDF mixes native-text pages with scan-like pages (large raster image coverage with no or minimal alphabetic body text, computed via exact 2D rectangle union), `extract_from_pdf()` raises `ScanReviewRequired` so `TextNormalizer` pauses classification with `source_format="pdf_mixed"` and prompts the user to verify document completeness before scoring.
 
 **`read(filename, content, ocr_engine) -> tuple[str, str]`**  
-The main entry point. Routes to the appropriate extraction method and delegates scanned PDFs to the provided `VinternOCR` instance. Raises `UnsupportedFormatError` if a scanned PDF is detected but no OCR engine is provided.
+The main entry point. Routes to the appropriate extraction method and delegates scanned PDFs to the configured OCR engine (`TesseractOCR` by default, or `VinternOCR` when `VIETAIDETECTOR_OCR=vintern`). Raises `UnsupportedFormatError` if a scanned PDF is detected but no OCR engine is provided.
 
 ---
 
@@ -340,7 +346,7 @@ Orchestrates the complete preprocessing pipeline: document reading → de-hyphen
 
 **Class: `TextNormalizer`**
 
-Holds a `DocumentReader` instance and a lazily-initialized `VinternOCR` engine. The OCR engine is not loaded until the first scanned PDF is encountered.
+Holds a `DocumentReader` instance and lazily initializes the configured OCR backend (`TesseractOCR` by default, or `VinternOCR` when `VIETAIDETECTOR_OCR=vintern`). The OCR engine is not loaded until the first scanned PDF is encountered. When `ScanReviewRequired` is raised by page-level scan quality checks or mixed-content PDF checks, `preprocess()` halts classification (`extraction_status="error"`), preserves the specific warning message, and sets `source_format="pdf_mixed"` for mixed PDFs or `"pdf_scanned"` for OCR safeguard failures.
 
 **`normalize(text) -> str`**  
 Applies three normalization rules in sequence:
@@ -367,11 +373,15 @@ Returns a `PreprocessResult` dataclass. On any exception, returns with `extracti
 
 ---
 
-#### `preprocessing/ocr_engine.py` — Vintern OCR Engine
+#### `preprocessing/tesseract_ocr.py`, `preprocessing/scan_quality.py`, and `preprocessing/ocr_engine.py` — OCR Backends and Safeguards
 
-Extracts Vietnamese text from scanned (image-based) PDFs using the Vintern-1B-v2 Vision-Language Model.
+VietAIDetector v1.2.0 uses **CPU-based Vietnamese Tesseract OCR** (`TesseractOCR` in `preprocessing/tesseract_ocr.py`, requiring `tesseract` and `vie.traineddata`) as the default scanned-PDF backend because controlled evaluation showed substantially lower character error rates and false positive rates than `Vintern-1B-v2` without consuming GPU VRAM.
 
-**Image preprocessing pipeline (from InternVL2/Vintern architecture):**
+- **`preprocessing/tesseract_ocr.py` (`TesseractOCR`)**: Renders PDF pages at 300 DPI via PyMuPDF, invokes `tesseract` (`-l vie --psm 3`), applies page-level quality safeguards via `scan_quality.check_page()`, and raises `ScanReviewRequired` when transcription quality is unreliable.
+- **`preprocessing/scan_quality.py`**: Implements conservative page-level OCR safeguards (`check_page()`, `ScanReviewRequired`, `scan_warning()`), rejecting pages with no readable text or repetitive 10-word n-gram loops ($\ge 5$ occurrences) before PhoGPT scoring and emitting a prominent warning banner for UI and PDF reports.
+- **`preprocessing/ocr_engine.py` (`VinternOCR`)**: Retained as an optional GPU VLM backend (`VIETAIDETECTOR_OCR=vintern`) using `5CD-AI/Vintern-1B-v2`, also guarded by `scan_quality.check_page()`.
+
+**Vintern-1B-v2 image preprocessing pipeline (optional backend):**
 
 1. `_build_transform(input_size=448)` — torchvision pipeline: RGB conversion → bicubic resize to 448×448 → tensor → ImageNet normalization
 2. `_find_closest_aspect_ratio(...)` — selects the best tile layout `(w_tiles, h_tiles)` from a candidate set
@@ -533,7 +543,7 @@ Builds the Gradio UI using the `Soft` theme with `Inter` (Google Font). Key UI c
 - `gr.Textbox` — direct text input (pre-loaded with a Vietnamese sample text)
 - `gr.File` — file upload (`.docx`, `.pdf`, `.txt`)
 - `gr.Dropdown` — detection mode selector (Youden / Closest Point / Low FPR)
-- `gr.Accordion("Advanced Settings")` — Chunk Window (100–1024) and Overlap (0–500) sliders
+- `gr.Accordion("Advanced Settings")` — Chunk Window (100–768) and Overlap (0–500) sliders
 - `gr.Button("Analyze")` / `gr.ClearButton("Clear")`
 - `gr.HTML` — summary result card with progress bar and metrics grid
 - `gr.Dataframe` — chunk-level detail table (scrollable, 420px max height)
@@ -567,14 +577,14 @@ $$\text{X-PPL}(C_k) = \frac{1}{\sum_{t=1}^{n} m_t} \sum_{t=1}^{n} \text{CE}\!\le
 
 Here, $\text{softmax}(p_\phi(x_{\le t}))$ converts the observer's target logits into a probability distribution, and $\text{CE}$ computes the cross-entropy from that target distribution to the performer's predicted logits $q_\theta(x_{\le t})$.
 
-**Intuition:** For AI-generated text (produced by a model from the same family as the performer), both $p_\phi$ and $q_\theta$ assign high confidence to the same tokens, so the ratio $\text{PPL} / \text{X-PPL} \approx 1$ is low. For human text, the performer's per-token uncertainty is higher (larger PPL), while the observer-performer divergence increases proportionally less — yielding a higher score.
+**Intuition:** For AI-generated text (produced by a model from the same family as the performer), both $p_\phi$ and $q_\theta$ assign high confidence to the same tokens, so the ratio $\text{PPL} / \text{X-PPL} \approx 1$ is low. For human-written text, the performer's per-token uncertainty is higher (larger PPL), while the observer-performer divergence increases proportionally less — yielding a higher score.
 
 ### 4.4 Sliding Window Chunking
 
 Let the full text tokenize to $S = (x_1, \ldots, x_N)$ with parameters:
-- $W$ = window size (default: 450)
-- $O$ = overlap (default: 100)
-- $D = W - O$ = stride (default: 350)
+- $W$ = window size (default: 650)
+- $O$ = overlap (default: 150)
+- $D = W - O$ = stride (default: 500)
 - $M$ = minimum chunk size (default: 50)
 
 **Chunk generation:**
@@ -599,6 +609,8 @@ $$\text{Vote}(S) = \sum_{k=1}^{K} I(C_k), \qquad P_\text{AI} = \frac{\text{Vote}
 
 $$\text{Decision}(S) = \begin{cases} \textit{AI-generated} & \text{if } P_\text{AI} > 50\% \\ \textit{Human-written but contains AI-generated parts} & \text{if } 0\% < P_\text{AI} \leq 50\% \\ \textit{Human-written} & \text{if } P_\text{AI} = 0\% \end{cases}$$
 
+Documents in the intermediate range ($0\% < P_\text{AI} \leq 50\%$) correspond to **partially AI-generated documents**, while the user interface and PDF reports display the label *Human-written but contains AI-generated parts*.
+
 ### 4.6 Detection Thresholds
 
 Detection thresholds are centralized in [`config/settings.py`](../config/settings.py) and were recalibrated in August 2026 on `VietAIDetector-Calibration-News-2026-08`:
@@ -608,7 +620,7 @@ Detection thresholds are centralized in [`config/settings.py`](../config/setting
 
 | Mode (`THRESHOLD_MODES`) | Constant | Threshold $t^*$ | Derivation / Purpose |
 |---|---|---|---|
-| **Youden's J** *(Default)* | `YOUDEN_THRESHOLD` | $\approx 0.9280$ | Maximizes Youden's J ($J = \text{TPR} - \text{FPR}$, optimal balanced F1) |
+| **Youden's J** *(Default)* | `YOUDEN_THRESHOLD` | $\approx 0.9280$ | Maximizes Youden's $J$ statistic ($J = \text{TPR} - \text{FPR}$) on the calibration set |
 | **Closest Point** | `CLOSEST_POINT_THRESHOLD` | $\approx 0.9251$ | Minimizes Euclidean distance from ROC curve to ideal point $(0, 1)$ |
 | **Low FPR (Fewer False Alarms)** | `FPR_THRESHOLD` | $\approx 0.8993$ | Low False Positive Rate threshold ($\text{TPR@0.05FPR}$, minimizes false alarms) |
 
@@ -676,6 +688,7 @@ The `run_kaggle.sh` script performs five actions automatically:
 
 | Variable | Required | Default | Description |
 |----------|----------|---------|-------------|
+| `VIETAIDETECTOR_OCR` | Optional | `"tesseract"` | OCR backend for scanned PDFs: `"tesseract"` (default, CPU) or `"vintern"` (optional GPU VLM). |
 | `HF_TOKEN` | Optional | `None` | HuggingFace API token. Required if PhoGPT models are gated. |
 | `FONT_PATH` | Optional | `/tmp/NotoSans-Regular.ttf` | Path to NotoSans TTF font. Auto-downloaded if not present. |
 | `TORCHDYNAMO_DISABLE` | Optional | unset | Set to `1` to disable TorchDynamo compilation (improves stability). |
@@ -686,7 +699,7 @@ The `run_kaggle.sh` script performs five actions automatically:
 
 On first launch, HuggingFace models are downloaded and cached to `~/.cache/huggingface/`:
 - PhoGPT-4B (~9 GB) and PhoGPT-4B-Chat (~9 GB): approximately **3–5 minutes**
-- Vintern-1B-v2 (~2.5 GB): downloaded only on first scanned PDF submission (lazy loading)
+- Vintern-1B-v2 (~2.5 GB): downloaded only on first scanned PDF submission when Vintern is selected (lazy loading)
 
 ---
 
@@ -712,8 +725,8 @@ Navigate to `http://localhost:7860` after launching.
 | Low FPR (Fewer False Alarms) | `FPR_THRESHOLD` $\approx 0.8993$ | When false accusations are costly (e.g., academic proceedings) |
 
 **Advanced Settings:**
-- **Chunk Window Size** (100–768 tokens, default: 450): Maximum tokens per analysis window. While PhoGPT-4B supports up to 8192 tokens, this parameter is hard-capped at `MAX_MODEL_TOKENS` (768) to prevent OOM errors on Kaggle T4 GPUs (15GB VRAM) given the $O(N^2)$ attention mechanism. Larger windows provide more context but increase processing time.
-- **Chunk Overlap** (0–500 tokens, default: 100): Token overlap between consecutive windows. Higher overlap reduces boundary artifacts.
+- **Chunk Window Size** (100–768 tokens, default: 650): Maximum tokens per analysis window. While PhoGPT-4B supports up to 8192 tokens, this parameter is hard-capped at `MAX_MODEL_TOKENS` (768) to prevent OOM errors on Kaggle T4 GPUs (15GB VRAM) given the $O(N^2)$ attention mechanism. Larger windows provide more context but increase processing time.
+- **Chunk Overlap** (0–500 tokens, default: 150): Token overlap between consecutive windows. Higher overlap reduces boundary artifacts.
 
 **Interpreting results:**
 
@@ -809,8 +822,8 @@ The overall document verdict is determined by the percentage of AI chunks ($P_{\
 
 | Overall Verdict | Condition | Meaning |
 |-----------------|-----------|---------|
-| **AI-generated** | $P_{\text{AI}} > 50\%$ | More than half of the text chunks are classified as AI |
-| **Human-written but contains AI-generated parts** | $0\% < P_{\text{AI}} \leq 50\%$ | Mixed authorship — document contains both AI and human segments |
+| **AI-generated** | $P_{\text{AI}} > 50\%$ | More than half of the text chunks are classified as AI-generated |
+| **Human-written but contains AI-generated parts** | $0\% < P_{\text{AI}} \leq 50\%$ | Partially AI-generated document — contains both AI-generated and human-written segments |
 | **Human-written** | $P_{\text{AI}} = 0\%$ | All analyzed text chunks are classified as human-written |
 
 ### 6.4 Source Format Labels
@@ -820,7 +833,8 @@ The overall document verdict is determined by the percentage of AI chunks ($P_{\
 | `plain` | Input was a raw text string |
 | `docx` | Extracted from Microsoft Word (.docx) |
 | `pdf_native` | PDF with an embedded text layer |
-| `pdf_scanned` | Image-based PDF processed via Vintern-1B-v2 OCR |
+| `pdf_scanned` | Image-based PDF processed via OCR (`tesseract` by default, or optional `vintern`) |
+| `pdf_mixed` | PDF mixing native-text pages and scan-like image pages (paused for manual completeness verification) |
 
 ---
 
@@ -828,7 +842,7 @@ The overall document verdict is determined by the percentage of AI chunks ($P_{\
 
 ### 7.1 Test Suite Overview
 
-The `tests/` directory contains **6 test modules** covering all non-GPU-dependent components. GPU-dependent components (the scorer) are excluded to allow CI execution without hardware requirements.
+The `tests/` directory contains **8 test modules** covering all non-GPU-dependent components, including OCR safeguards and mixed-content PDF verification. GPU-dependent components (the scorer) are excluded to allow CI execution without hardware requirements.
 
 | Test file | Component under test |
 |-----------|---------------------|
@@ -838,6 +852,8 @@ The `tests/` directory contains **6 test modules** covering all non-GPU-dependen
 | `test_aggregator.py` | `ScoreAggregator.aggregate()` — all three decisions, threshold boundaries, empty input error |
 | `test_report_generator.py` | `PDFReportGenerator.generate_pdf()` — output validity, color scheme correctness |
 | `test_ocr_engine.py` | `VinternOCR` with mock models, `_dynamic_preprocess()`, `load_image()`, output validation |
+| `test_scan_quality.py` | `TesseractOCR`, `scan_quality.check_page()`, PDF warning rendering, and mixed-content PDF safeguards |
+| `test_release_verifier.py` | Checkout, hardware, language data and blocked-request checks |
 
 `tests/conftest.py` inserts the project root into `sys.path`, enabling absolute package imports without installation.
 
@@ -874,7 +890,7 @@ pythonpath = ["."]
 
 ## 8. Benchmark Evaluation
 
-The `benchmarks/` directory contains datasets and a CLI evaluation script for measuring detection accuracy across different LLM-generated corpora.
+The `benchmarks/` directory contains datasets and a CLI evaluation script for measuring detection accuracy across different AI-generated corpora.
 
 ### 8.1 Directory Structure
 
@@ -919,8 +935,8 @@ The training datasets in `benchmarks/train_datasets/` follow JSONL format (one J
 | `input` | *(required)* | Path to a `.json` dataset file or directory |
 | `-o, --output` | auto-generated | Output CSV path |
 | `-m, --mode` | `Youden's J` | Detection threshold mode |
-| `-w, --window` | `450` | Chunk window size (tokens) |
-| `--overlap` | `100` | Chunk overlap (tokens) |
+| `-w, --window` | `650` | Chunk window size (tokens) |
+| `--overlap` | `150` | Chunk overlap (tokens) |
 | `--resume` | `false` | Skip documents already present in the output CSV |
 
 **Examples:**
@@ -970,7 +986,8 @@ python benchmarks/run_eval.py benchmarks/datasets/gemini-3.7-flash.json --resume
 |-------|--------|-----------------|
 | PhoGPT-4B (observer) | cuda:0 | ~9 GB |
 | PhoGPT-4B-Chat (performer) | cuda:1 | ~9 GB |
-| Vintern-1B-v2 (OCR, lazy-loaded) | cuda:1 | ~2.5 GB |
+| Vietnamese Tesseract (default OCR) | CPU | — |
+| Vintern-1B-v2 (optional OCR) | cuda:1 | ~2.5 GB |
 
 **On Kaggle T4x2 (15 GB per GPU):**
 - `cuda:0`: ~9 / 15 GB (observer only)
@@ -990,7 +1007,7 @@ Both models will share the same GPU, requiring at least **18 GB VRAM** (without 
 
 | Input type | Approx. time |
 |------------|-------------|
-| Short text (< 450 tokens, 1 chunk) | 5–10 seconds |
+| Short text (< 650 tokens, 1 chunk) | 5–10 seconds |
 | Medium document (~2,000 tokens, ~6 chunks) | 20–40 seconds |
 | Long document (~10,000 tokens, ~29 chunks) | 2–4 minutes |
 | Scanned PDF (5 pages, OCR + detection) | 3–6 minutes |
@@ -1011,13 +1028,14 @@ The system requires at least **64 tokens** of input text (`MINIMUM_TOKENS`). Bel
 
 ### 10.2 OCR Accuracy Caveats
 
-When processing scanned PDFs via Vintern-1B-v2:
-- **Handwritten text** is not supported; the model targets printed documents
-- **Low-resolution scans** (< 150 DPI) may produce garbled or incomplete output
-- **Tables, charts, and diagrams** are typically not extracted correctly
-- Despite anti-hallucination measures, VLMs can still occasionally insert plausible-looking text absent from the source image
+When processing scanned PDFs via OCR (`TesseractOCR` default or optional `Vintern-1B-v2`):
+- **Handwritten text** is not supported; the pipeline targets printed documents
+- **Low-resolution scans** (< 150 DPI) or severe artifacts may trigger the scan-quality safeguard or degrade transcription fidelity
+- **Tables, charts, and diagrams** are typically not extracted cleanly
+- **Mixed-content PDFs** combining native text and scanned pages are paused with a completeness warning rather than silently skipping image pages
+- Optional VLM OCR (`Vintern-1B-v2`) can introduce repetition loops or hallucinations, which is why CPU Tesseract is the default and `scan_quality.py` guards both backends
 
-When a scanned PDF is detected, a warning is displayed in the UI advising users to verify results against the source document.
+When a scanned PDF is processed, an OCR warning banner is displayed in both the Gradio UI and the downloadable PDF report advising users to verify results against the original digital source whenever possible.
 
 ### 10.3 Zero-Shot Detection Limitations
 
@@ -1028,7 +1046,7 @@ VietBinoculars is a zero-shot method: no labeled training data is used. This pro
 
 ### 10.4 Ethical Disclaimer
 
-VietAIDetector is a **research and decision-support tool**. Its output is probabilistic and must not be used as sole evidence in any consequential decision, including academic misconduct proceedings, employment decisions, or legal actions. Results must be reviewed by qualified human experts familiar with the limitations of AI-text detection technology. The authors assume no liability for decisions made on the basis of this software's output.
+VietAIDetector is a **research and decision-support tool**. Its output is probabilistic and must not be used as sole evidence in any consequential decision, including academic misconduct proceedings, employment decisions, or legal actions. Results must be reviewed by qualified human experts familiar with the limitations of AI-generated text detection technology. The authors assume no liability for decisions made on the basis of this software's output.
 
 ---
 
@@ -1128,7 +1146,7 @@ def analyze(filename: str, content: bytes) -> dict:
 
 ---
 
-*VietAIDetector v1.1.2 — Developer Manual*  
+*VietAIDetector v1.2.0 — Developer Manual*
 *For bug reports and contributions, please open an issue or pull request on the project repository.*
 
 ## Supplementary benchmark reproduction
