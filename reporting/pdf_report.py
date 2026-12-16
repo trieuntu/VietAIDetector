@@ -90,7 +90,7 @@ class PDFReportGenerator:
         pdf.set_font("NotoSans", "B", 16)
         pdf.cell(
             0, 12,
-            f"AI Text Detection Report — {APP_NAME}",
+            f"AI-Generated Text Detection Report — {APP_NAME}",
             new_x=XPos.LMARGIN, new_y=YPos.NEXT, align="C",
         )
 
@@ -102,6 +102,12 @@ class PDFReportGenerator:
             new_x=XPos.LMARGIN, new_y=YPos.NEXT, align="C",
         )
         pdf.ln(6)
+
+        if result.ocr_warning:
+            pdf.set_font("NotoSans", "B", 10)
+            pdf.set_fill_color(255, 242, 207)
+            pdf.multi_cell(0, 6, result.ocr_warning, fill=True, new_x=XPos.LMARGIN, new_y=YPos.NEXT)
+            pdf.ln(3)
 
         # Summary
         pdf.set_font("NotoSans", "B", 12)

@@ -22,6 +22,8 @@ class PreprocessResult:
     extraction_status: str
     cleaned_text: str
     error_message: str = ""
+    ocr_backend: str = ""
+    ocr_warning: str = ""
 
 
 @dataclass
@@ -39,3 +41,5 @@ class DetectionResult:
     processing_time_seconds: float = 0.0
     chunk_window: int = CHUNK_WINDOW
     chunk_overlap: int = CHUNK_OVERLAP
+    ocr_backend: str = ""
+    ocr_warning: str = ""

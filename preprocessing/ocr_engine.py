@@ -1,5 +1,7 @@
 """VietAIDetector — OCR Engine (Vintern-1B-v2)"""
 
+from preprocessing.scan_quality import check_page
+
 import logging
 import math
 
@@ -221,7 +223,7 @@ class VinternOCR:
         text = response.strip() if response else ""
         if len(text) < OCR_MIN_PAGE_CHARS:
             logger.warning(
-                "OCR output too short (%d chars), skipping page.", len(text)
+                "OCR output too short (%d chars), page needs review.", len(text)
             )
             return ""
 
@@ -245,13 +247,7 @@ class VinternOCR:
                 img = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
 
                 page_text = self.extract_page(img)
-                if page_text:
-                    all_pages_text.append(page_text)
-                    logger.info(
-                        "Page %d/%d: extracted %d characters.",
-                        page_num, len(pdf), len(page_text),
-                    )
-                else:
-                    logger.info("Page %d/%d: skipped (blank or too short).", page_num, len(pdf))
+                check_page(page_text, page_num)
+                all_pages_text.append(page_text)
 
         return "\n".join(all_pages_text)

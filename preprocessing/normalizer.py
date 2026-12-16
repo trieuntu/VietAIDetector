@@ -1,6 +1,9 @@
 """VietAIDetector — Text Normalizer"""
 
+import os
+
 from schemas.models import PreprocessResult
+from preprocessing.scan_quality import MixedPDFReviewRequired, ScanReviewRequired, scan_warning
 from preprocessing.document_reader import DocumentReader, UnsupportedFormatError
 from preprocessing.text_utils import (
     DEHYPHEN_RE,
@@ -14,15 +17,22 @@ from preprocessing.text_utils import (
 class TextNormalizer:
     """Normalizes Vietnamese text extracted from documents."""
 
-    def __init__(self):
+    def __init__(self, ocr_backend: str | None = None):
+        self.ocr_backend = (ocr_backend or os.getenv("VIETAIDETECTOR_OCR", "tesseract")).lower()
+        if self.ocr_backend not in {"vintern", "tesseract"}:
+            raise ValueError("Choose vintern or tesseract for VIETAIDETECTOR_OCR.")
         self.reader = DocumentReader()
         self._ocr_engine = None
 
     def _get_ocr_engine(self):
-        """Lazy-load the VinternOCR engine (only when a scanned PDF is detected)."""
+        """Load only the selected OCR engine."""
         if self._ocr_engine is None:
-            from preprocessing.ocr_engine import VinternOCR
-            self._ocr_engine = VinternOCR()
+            if self.ocr_backend == "tesseract":
+                from preprocessing.tesseract_ocr import TesseractOCR
+                self._ocr_engine = TesseractOCR()
+            else:
+                from preprocessing.ocr_engine import VinternOCR
+                self._ocr_engine = VinternOCR()
         return self._ocr_engine
 
     def normalize(self, text: str) -> str:
@@ -57,7 +67,20 @@ class TextNormalizer:
         """Execute the full preprocessing pipeline."""
         try:
             raw_text, source_format = self.reader.read(
-                filename, content, ocr_engine=self._get_ocr_engine()
+                filename,
+                content,
+                ocr_engine=self._get_ocr_engine() if filename.lower().endswith(".pdf") else None,
+            )
+        except ScanReviewRequired as exc:
+            is_mixed = isinstance(exc, MixedPDFReviewRequired)
+            return PreprocessResult(
+                document_name=filename,
+                source_format="pdf_mixed" if is_mixed else "pdf_scanned",
+                extraction_status="error",
+                cleaned_text="",
+                error_message=str(exc),
+                ocr_backend="" if is_mixed else self.ocr_backend,
+                ocr_warning="" if is_mixed else scan_warning(self.ocr_backend),
             )
         except UnsupportedFormatError as exc:
             return PreprocessResult(
@@ -92,4 +115,6 @@ class TextNormalizer:
             source_format=source_format,
             extraction_status="success",
             cleaned_text=cleaned,
+            ocr_backend=self.ocr_backend if source_format == "pdf_scanned" else "",
+            ocr_warning=scan_warning(self.ocr_backend) if source_format == "pdf_scanned" else "",
         )

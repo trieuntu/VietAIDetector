@@ -120,13 +120,6 @@ def _run_detection(
                 file_bytes = f.read()
             preprocess_result = _normalizer.preprocess(document_name, file_bytes)
             source_format = preprocess_result.source_format
-            if source_format == "pdf_scanned":
-                progress(0.10, desc="Running OCR on scanned PDF (Vintern-1B)...")
-                gr.Warning(
-                    "Scanned PDF detected — text was extracted via OCR (Vintern-1B-v2). "
-                    "OCR may introduce hallucinated text, which could affect detection accuracy. "
-                    "For the most reliable results, use a text-based PDF or paste text directly."
-                )
         elif text and text.strip():
             preprocess_result = _normalizer.preprocess("input.txt", text)
             source_format = preprocess_result.source_format
@@ -140,6 +133,8 @@ def _run_detection(
                 f"File processing error: {preprocess_result.error_message}"
             )
 
+        if preprocess_result.ocr_warning:
+            gr.Warning(preprocess_result.ocr_warning)
         cleaned_text = preprocess_result.cleaned_text
         if not cleaned_text.strip():
             gr.Warning("Could not extract text from the uploaded file.")
@@ -199,6 +194,8 @@ def _run_detection(
             processing_time_seconds=elapsed,
             chunk_window=window,
             chunk_overlap=overlap,
+            ocr_backend=preprocess_result.ocr_backend,
+            ocr_warning=preprocess_result.ocr_warning,
         )
 
         # ── Step 5: Generate outputs ───────────────────────────
@@ -247,6 +244,12 @@ def _build_summary_html(result: DetectionResult, source_format: str = "") -> str
     safe_document_name = html.escape(result.document_name)
     safe_source_format = html.escape(source_format) if source_format else ""
 
+    warning = (
+        f'<p role="alert" style="padding:12px;background:#fff2cf;color:#603c00">{html.escape(result.ocr_warning)}</p>'
+        if result.ocr_warning
+        else ""
+    )
+
     # Determine color and icon SVG based on decision
     if "AI-generated" == result.final_decision:
         color = "#e74c3c"
@@ -270,6 +273,7 @@ def _build_summary_html(result: DetectionResult, source_format: str = "") -> str
     )
 
     return f"""
+    {warning}
     <div style="padding: 24px; background: {bg}; border-left: 5px solid {color};
                 border-radius: 12px; margin: 8px 0; font-family: 'Inter', sans-serif;">
         <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
@@ -509,7 +513,7 @@ def create_app() -> gr.Blocks:
             - **Algorithm:** VietBinoculars uses the Perplexity / Cross-Perplexity ratio
               between PhoGPT-4B (base) and PhoGPT-4B-Chat (chat) to detect AI-generated text.
             - **Detection Thresholds:**
-                - *Youden ({YOUDEN_THRESHOLD:.4f})*: Optimizes F1-score, balancing true positives and false positives.
+                - *Youden's J ({YOUDEN_THRESHOLD:.4f})*: Maximizes Youden's J statistic on the calibration set, balancing true-positive and false-positive rates.
                 - *Closest Point ({CLOSEST_POINT_THRESHOLD:.4f})*: Closest point to perfect classification on the ROC curve.
                 - *Low FPR ({FPR_THRESHOLD:.4f})*: Prioritizes reducing false positives — suitable when avoiding false accusations.
             - **Recommendation:** Use 200-650 words for best accuracy.

@@ -23,7 +23,7 @@ torch.set_grad_enabled(False)
 
 
 class VietBinocularsScorer:
-    """Binoculars AI-text scorer adapted for Vietnamese using PhoGPT-4B pair."""
+    """Binoculars AI-generated text scorer adapted for Vietnamese using the PhoGPT-4B pair."""
 
     def __init__(
         self,
