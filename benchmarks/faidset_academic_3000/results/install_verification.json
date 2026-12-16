@@ -1,0 +1,76 @@
+{
+  "python_executable": "/content/vietaidetector_venv/bin/python",
+  "in_venv": true,
+  "constraints_sha256": "c8cea51eed2abcdef92406d151356a694be85b479680c9b4fb304c16b91dc057",
+  "requirements_sha256": "7ea5d2c5b33514c4348fed64f4f6f963fdc7adbb352f50316dfc14295e38ce33",
+  "install_steps": [
+    {
+      "command": [
+        "/content/vietaidetector_venv/bin/python",
+        "-m",
+        "pip",
+        "install",
+        "--no-cache-dir",
+        "torch==2.8.0",
+        "torchvision==0.23.0",
+        "--index-url",
+        "https://download.pytorch.org/whl/cu128"
+      ],
+      "returncode": 0,
+      "elapsed_s": 125.55
+    },
+    {
+      "command": [
+        "/content/vietaidetector_venv/bin/python",
+        "-m",
+        "pip",
+        "install",
+        "--no-cache-dir",
+        "-r",
+        "/content/VietAIDetector/requirements.txt",
+        "-c",
+        "/content/constraints_l4_cu128.txt"
+      ],
+      "returncode": 0,
+      "elapsed_s": 60.68
+    },
+    {
+      "command": [
+        "/content/vietaidetector_venv/bin/python",
+        "-m",
+        "pip",
+        "install",
+        "--no-cache-dir",
+        "pytest",
+        "httpx"
+      ],
+      "returncode": 0,
+      "elapsed_s": 0.63
+    }
+  ],
+  "pip_check": {
+    "command": [
+      "/content/vietaidetector_venv/bin/python",
+      "-m",
+      "pip",
+      "check"
+    ],
+    "returncode": 0,
+    "elapsed_s": 0.43,
+    "stdout": "No broken requirements found.",
+    "stderr": ""
+  },
+  "pytest": {
+    "command": [
+      "/content/vietaidetector_venv/bin/python",
+      "-m",
+      "pytest",
+      "-q"
+    ],
+    "returncode": 0,
+    "elapsed_s": 6.34,
+    "stdout": "........................................................................ [ 94%]\n....                                                                     [100%]\n=============================== warnings summary ===============================\ntests/test_ocr_engine.py::TestDocumentReaderScannedPDF::test_extract_from_pdf_returns_scanned_for_empty_pdf\n  /content/vietaidetector_venv/lib/python3.12/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.\n    warnings.warn(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n76 passed, 1 warning in 4.85s",
+    "stderr": ""
+  },
+  "verified": true
+}

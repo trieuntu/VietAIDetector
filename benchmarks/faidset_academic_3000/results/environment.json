@@ -1,0 +1,39 @@
+{
+  "python": "3.12.3",
+  "python_executable": "/content/vietaidetector_venv/bin/python",
+  "in_venv": true,
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "cuda": "12.8",
+  "cudnn": 91002,
+  "bf16_supported": true,
+  "devices": [
+    {
+      "index": 0,
+      "name": "NVIDIA L4",
+      "total_memory_mib": 22563.1
+    }
+  ],
+  "repository_commit": "c2eb48b3e76aa51618252fc46b817527ec405ec8",
+  "code_hashes": {
+    "preprocessing/normalizer.py": "502feeaa1fdda9dd6634c58e9732fbc2a620f1d7ea716e0d4408f20e1be97a76",
+    "preprocessing/text_utils.py": "d7e8d3b0019a1a51e03ad9111165c4c58bc8259d3be3002b1c5dad130cd4418e",
+    "processing/chunker.py": "b9e7b0e92ddfb75cac6482ef45efefa89839e11b219d2037fa130b65099ed9d8",
+    "processing/aggregator.py": "51fbafd3011046830034faedede688355da6ce54918aa2b076cd8de3dcbc47ed",
+    "core/scorer.py": "24643fb1d1101f8052fcce2f267f8d5d3622b9164666f6ea5513463e897ab94e",
+    "core/metrics.py": "55fb9e992c13aa588b303167b033593c8855e047b49156f98bc3b03f9a3d00bc"
+  },
+  "packages": {
+    "torch": "2.8.0+cu128",
+    "torchvision": "0.23.0+cu128",
+    "transformers": "4.39.3",
+    "tokenizers": "0.15.2",
+    "accelerate": "0.29.3",
+    "numpy": "1.26.4",
+    "Pillow": "10.4.0",
+    "scikit-learn": "1.9.1",
+    "gradio": "4.44.1",
+    "PyMuPDF": "2.2",
+    "python-docx": "1.2.0",
+    "fpdf2": "2.9.0"
+  }
+}

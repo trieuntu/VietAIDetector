@@ -1,0 +1,26 @@
+{
+  "mode": "full",
+  "expected_count": 3000,
+  "dataset_sha256": "452e9b258e7e9d486a8d44aa4917637bf189c2ad9fca846894833fef89f6fd69",
+  "manifest_sha256": "336cbe53407cfaf64724db31c6654222de02982d1c1951eaa1db3370d5852406",
+  "protocol_sha256": "3cc1f013131592c42fe25c1554736065c58e4b34d1ad0a092736ae0ffedec5d7",
+  "target_ids_sha256": "d815c50021ed36ddc127704ab950ecaef70d15514cfa9792d9006e37eb06dc51",
+  "length_balanced_ids_sha256": "179105befee36718411c11d63ad0a5de606dc8303d2ff3d989a32efcf0c1ed32",
+  "repository_commit": "c2eb48b3e76aa51618252fc46b817527ec405ec8",
+  "code_hashes": {
+    "preprocessing/normalizer.py": "502feeaa1fdda9dd6634c58e9732fbc2a620f1d7ea716e0d4408f20e1be97a76",
+    "preprocessing/text_utils.py": "d7e8d3b0019a1a51e03ad9111165c4c58bc8259d3be3002b1c5dad130cd4418e",
+    "processing/chunker.py": "b9e7b0e92ddfb75cac6482ef45efefa89839e11b219d2037fa130b65099ed9d8",
+    "processing/aggregator.py": "51fbafd3011046830034faedede688355da6ce54918aa2b076cd8de3dcbc47ed",
+    "core/scorer.py": "24643fb1d1101f8052fcce2f267f8d5d3622b9164666f6ea5513463e897ab94e",
+    "core/metrics.py": "55fb9e992c13aa588b303167b033593c8855e047b49156f98bc3b03f9a3d00bc"
+  },
+  "window": 650,
+  "overlap": 150,
+  "thresholds": {
+    "youden": 0.9279661178588868,
+    "closest_point": 0.925110161304474,
+    "low_fpr": 0.8992537260055542
+  },
+  "precision": "bfloat16"
+}

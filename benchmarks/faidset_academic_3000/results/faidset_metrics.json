@@ -1,0 +1,470 @@
+{
+  "mode": "full",
+  "status": "complete",
+  "complete": true,
+  "scored_count": 3000,
+  "expected_count": 3000,
+  "config": {
+    "window": 650,
+    "overlap": 150
+  },
+  "thresholds": {
+    "youden": 0.9279661178588868,
+    "closest_point": 0.925110161304474,
+    "low_fpr": 0.8992537260055542
+  },
+  "auroc_definition": "Mean-score AUROC using negated mean chunk VietBinoculars score (-r_mean); distinct from majority-vote AUROC (r_vote) in Table 5.",
+  "ci_note": "Row-level bootstrap (2000 resamples). Public FAIDSet test records do not include source-document IDs, so excerpts from the same thesis/article may be dependent and row-level CIs may understate uncertainty.",
+  "score_distributions_by_class": {
+    "human-written": {
+      "n": 1000,
+      "mean": 0.97,
+      "median": 0.9743,
+      "q1": 0.9101,
+      "q3": 1.0361,
+      "min": 0.5759,
+      "max": 1.3562
+    },
+    "human–LLM collaborative": {
+      "n": 1000,
+      "mean": 0.8271,
+      "median": 0.8289,
+      "q1": 0.7581,
+      "q3": 0.8971,
+      "min": 0.5345,
+      "max": 1.1727
+    },
+    "LLM-generated": {
+      "n": 1000,
+      "mean": 0.6261,
+      "median": 0.6347,
+      "q1": 0.5789,
+      "q3": 0.6747,
+      "min": 0.3958,
+      "max": 0.9
+    }
+  },
+  "binary_pooled_1to1": {
+    "n_human": 1000,
+    "n_ai": 1000,
+    "mean_score_auroc": 0.9924,
+    "mean_score_auroc_ci95": [
+      0.9885,
+      0.9957
+    ],
+    "by_threshold": {
+      "youden": {
+        "n_human": 1000,
+        "n_ai": 1000,
+        "fp": 311,
+        "fn": 0,
+        "tp": 1000,
+        "tn": 689,
+        "human_fpr": 0.311,
+        "human_fpr_ci95": [
+          0.2826,
+          0.3404
+        ],
+        "ai_recall": 1.0,
+        "ai_recall_ci95": [
+          1.0,
+          1.0
+        ],
+        "macro_f1": 0.8406,
+        "macro_f1_ci95": [
+          0.8235,
+          0.8569
+        ]
+      },
+      "closest_point": {
+        "n_human": 1000,
+        "n_ai": 1000,
+        "fp": 301,
+        "fn": 0,
+        "tp": 1000,
+        "tn": 699,
+        "human_fpr": 0.301,
+        "human_fpr_ci95": [
+          0.2732,
+          0.3302
+        ],
+        "ai_recall": 1.0,
+        "ai_recall_ci95": [
+          1.0,
+          1.0
+        ],
+        "macro_f1": 0.846,
+        "macro_f1_ci95": [
+          0.8291,
+          0.8619
+        ]
+      },
+      "low_fpr": {
+        "n_human": 1000,
+        "n_ai": 1000,
+        "fp": 219,
+        "fn": 1,
+        "tp": 999,
+        "tn": 781,
+        "human_fpr": 0.219,
+        "human_fpr_ci95": [
+          0.1939,
+          0.2456
+        ],
+        "ai_recall": 0.999,
+        "ai_recall_ci95": [
+          0.9969,
+          1.0
+        ],
+        "macro_f1": 0.8887,
+        "macro_f1_ci95": [
+          0.8745,
+          0.9026
+        ]
+      }
+    }
+  },
+  "binary_length_balanced_25tok_groups": {
+    "note": "Two length-balanced groups with equal counts per 25-token bin across [100, 399]; unpaired excerpts, not paired source documents.",
+    "n_human": 409,
+    "n_ai": 409,
+    "mean_score_auroc": 0.997,
+    "mean_score_auroc_ci95": [
+      0.9942,
+      0.9992
+    ],
+    "by_threshold": {
+      "youden": {
+        "n_human": 409,
+        "n_ai": 409,
+        "fp": 138,
+        "fn": 0,
+        "tp": 409,
+        "tn": 271,
+        "human_fpr": 0.3374,
+        "human_fpr_ci95": [
+          0.2925,
+          0.3846
+        ],
+        "ai_recall": 1.0,
+        "ai_recall_ci95": [
+          1.0,
+          1.0
+        ],
+        "macro_f1": 0.8264,
+        "macro_f1_ci95": [
+          0.799,
+          0.852
+        ]
+      },
+      "closest_point": {
+        "n_human": 409,
+        "n_ai": 409,
+        "fp": 132,
+        "fn": 0,
+        "tp": 409,
+        "tn": 277,
+        "human_fpr": 0.3227,
+        "human_fpr_ci95": [
+          0.2779,
+          0.3682
+        ],
+        "ai_recall": 1.0,
+        "ai_recall_ci95": [
+          1.0,
+          1.0
+        ],
+        "macro_f1": 0.8343,
+        "macro_f1_ci95": [
+          0.8083,
+          0.8599
+        ]
+      },
+      "low_fpr": {
+        "n_human": 409,
+        "n_ai": 409,
+        "fp": 92,
+        "fn": 1,
+        "tp": 408,
+        "tn": 317,
+        "human_fpr": 0.2249,
+        "human_fpr_ci95": [
+          0.1869,
+          0.2672
+        ],
+        "ai_recall": 0.9976,
+        "ai_recall_ci95": [
+          0.9924,
+          1.0
+        ],
+        "macro_f1": 0.8849,
+        "macro_f1_ci95": [
+          0.8621,
+          0.9061
+        ]
+      }
+    }
+  },
+  "by_generator_ai_only_and_shared_human_auroc": {
+    "note": "Each generator row evaluates AI recall and FN on that generator's AI samples alone, and Mean-score AUROC against the shared human-written pool. Human FPR is identical across generators at each threshold and is reported once in binary_pooled_1to1 (4:1 Macro-F1 is intentionally omitted).",
+    "generators": {
+      "deepseek": {
+        "calibration_status": "unseen_generator_family",
+        "n_ai": 250,
+        "shared_n_human_for_auroc": 1000,
+        "mean_score_auroc": 0.9905,
+        "mean_score_auroc_ci95": [
+          0.9854,
+          0.995
+        ],
+        "by_threshold": {
+          "youden": {
+            "tp": 250,
+            "fn": 0,
+            "n_ai": 250,
+            "ai_recall": 1.0,
+            "ai_recall_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "closest_point": {
+            "tp": 250,
+            "fn": 0,
+            "n_ai": 250,
+            "ai_recall": 1.0,
+            "ai_recall_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "low_fpr": {
+            "tp": 250,
+            "fn": 0,
+            "n_ai": 250,
+            "ai_recall": 1.0,
+            "ai_recall_ci95": [
+              1.0,
+              1.0
+            ]
+          }
+        }
+      },
+      "llama": {
+        "calibration_status": "unseen_generator_family",
+        "n_ai": 250,
+        "shared_n_human_for_auroc": 1000,
+        "mean_score_auroc": 0.9984,
+        "mean_score_auroc_ci95": [
+          0.9971,
+          0.9993
+        ],
+        "by_threshold": {
+          "youden": {
+            "tp": 250,
+            "fn": 0,
+            "n_ai": 250,
+            "ai_recall": 1.0,
+            "ai_recall_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "closest_point": {
+            "tp": 250,
+            "fn": 0,
+            "n_ai": 250,
+            "ai_recall": 1.0,
+            "ai_recall_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "low_fpr": {
+            "tp": 250,
+            "fn": 0,
+            "n_ai": 250,
+            "ai_recall": 1.0,
+            "ai_recall_ci95": [
+              1.0,
+              1.0
+            ]
+          }
+        }
+      },
+      "gpt": {
+        "calibration_status": "seen_provider_family_different_version",
+        "n_ai": 250,
+        "shared_n_human_for_auroc": 1000,
+        "mean_score_auroc": 0.9921,
+        "mean_score_auroc_ci95": [
+          0.9877,
+          0.9961
+        ],
+        "by_threshold": {
+          "youden": {
+            "tp": 250,
+            "fn": 0,
+            "n_ai": 250,
+            "ai_recall": 1.0,
+            "ai_recall_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "closest_point": {
+            "tp": 250,
+            "fn": 0,
+            "n_ai": 250,
+            "ai_recall": 1.0,
+            "ai_recall_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "low_fpr": {
+            "tp": 250,
+            "fn": 0,
+            "n_ai": 250,
+            "ai_recall": 1.0,
+            "ai_recall_ci95": [
+              1.0,
+              1.0
+            ]
+          }
+        }
+      },
+      "gemini": {
+        "calibration_status": "seen_provider_family_different_version",
+        "n_ai": 250,
+        "shared_n_human_for_auroc": 1000,
+        "mean_score_auroc": 0.9886,
+        "mean_score_auroc_ci95": [
+          0.9832,
+          0.9935
+        ],
+        "by_threshold": {
+          "youden": {
+            "tp": 250,
+            "fn": 0,
+            "n_ai": 250,
+            "ai_recall": 1.0,
+            "ai_recall_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "closest_point": {
+            "tp": 250,
+            "fn": 0,
+            "n_ai": 250,
+            "ai_recall": 1.0,
+            "ai_recall_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "low_fpr": {
+            "tp": 249,
+            "fn": 1,
+            "n_ai": 250,
+            "ai_recall": 0.996,
+            "ai_recall_ci95": [
+              0.988,
+              1.0
+            ]
+          }
+        }
+      }
+    }
+  },
+  "collaborative_analysis": {
+    "note": "FAIDSet human–LLM collaborative combines LLM-polished, LLM-continued, and LLM-paraphrased human inputs; flag rate is not misconduct accuracy.",
+    "by_threshold": {
+      "youden": {
+        "n_collab": 1000,
+        "flagged_ai_count": 846,
+        "flagged_ai_rate": 0.846,
+        "partially_ai_count": 1,
+        "by_generator": {
+          "deepseek": {
+            "flagged_ai": 209,
+            "n": 250,
+            "rate": 0.836
+          },
+          "llama": {
+            "flagged_ai": 218,
+            "n": 250,
+            "rate": 0.872
+          },
+          "gpt": {
+            "flagged_ai": 209,
+            "n": 250,
+            "rate": 0.836
+          },
+          "gemini": {
+            "flagged_ai": 210,
+            "n": 250,
+            "rate": 0.84
+          }
+        }
+      },
+      "closest_point": {
+        "n_collab": 1000,
+        "flagged_ai_count": 835,
+        "flagged_ai_rate": 0.835,
+        "partially_ai_count": 1,
+        "by_generator": {
+          "deepseek": {
+            "flagged_ai": 206,
+            "n": 250,
+            "rate": 0.824
+          },
+          "llama": {
+            "flagged_ai": 217,
+            "n": 250,
+            "rate": 0.868
+          },
+          "gpt": {
+            "flagged_ai": 205,
+            "n": 250,
+            "rate": 0.82
+          },
+          "gemini": {
+            "flagged_ai": 207,
+            "n": 250,
+            "rate": 0.828
+          }
+        }
+      },
+      "low_fpr": {
+        "n_collab": 1000,
+        "flagged_ai_count": 756,
+        "flagged_ai_rate": 0.756,
+        "partially_ai_count": 0,
+        "by_generator": {
+          "deepseek": {
+            "flagged_ai": 174,
+            "n": 250,
+            "rate": 0.696
+          },
+          "llama": {
+            "flagged_ai": 205,
+            "n": 250,
+            "rate": 0.82
+          },
+          "gpt": {
+            "flagged_ai": 185,
+            "n": 250,
+            "rate": 0.74
+          },
+          "gemini": {
+            "flagged_ai": 192,
+            "n": 250,
+            "rate": 0.768
+          }
+        }
+      }
+    }
+  }
+}

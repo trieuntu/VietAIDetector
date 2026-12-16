@@ -1,0 +1,1018 @@
+{
+  "threshold": 0.04,
+  "seed": 20261212,
+  "counts": {
+    "total_kept_above_threshold": 6870,
+    "total_rejected_le_threshold": 5635,
+    "borderline_below_0_005_to_threshold": 16,
+    "borderline_above_threshold_to_0_06": 9
+  },
+  "borderline_below_all": [
+    {
+      "id": "00461",
+      "label": "human–LLM collaborative",
+      "model": "deepseek",
+      "ratio": 0.0386,
+      "chars": 570,
+      "preview": "Step Description Keyword Object Action  Step 1 Click ’link Navbar Dropdown’ link Click Click  Step 2 Click ’Đăng nhập’ link Click Login button Click  Step 3 Wait until the browser loads the page and is ready to accept user input Wait Result form  Step 4 Enter username Input data "
+    },
+    {
+      "id": "08249",
+      "label": "human–LLM collaborative",
+      "model": "deepseek",
+      "ratio": 0.03709,
+      "chars": 728,
+      "preview": "Step Description Keyword Object Action  Step 1 Click ’Bài viết của tôi’ link Click Click  Step 2 Click ’Thêm bài viết’ link Click Button Click  Step 3 Wait until the browser loads the page and is ready to accept user input Wait Result Form  Step 4 Enter name Input data Input Name"
+    },
+    {
+      "id": "11552",
+      "label": "human–LLM collaborative",
+      "model": "gemini",
+      "ratio": 0.03546,
+      "chars": 282,
+      "preview": "N. V. Anh (2020) discusses the transformative impact of Transformers, a type of neural network architecture, on the field of Natural Language Processing (NLP) in \"Người máy biến hình' biến đổi thế giới NLP ,\" [On; accessed 20-February-2023], hinh-bien-doi-the-gioi-nlp-924lJPOXKPM"
+    },
+    {
+      "id": "02199",
+      "label": "human–LLM collaborative",
+      "model": "gemini",
+      "ratio": 0.03436,
+      "chars": 553,
+      "preview": "Furthermore, it is necessary to refine my strategies for technology adoption and learning, as well as to enhance my ability to discern and define problems that necessitate resolution.hovy1993automated E. H. Hovy, “Automated discourse generation using discourse structure rela- tio"
+    },
+    {
+      "id": "09634",
+      "label": "human–LLM collaborative",
+      "model": "gemini",
+      "ratio": 0.03241,
+      "chars": 216,
+      "preview": "Abdolmaged Alkhulaf, \"Exploring Lattice-Based Post-Quantum Signatures for JWT Authentication: Review and Case Study\". [Trực tuyến]. Có sẵn tại: https://ieeexplore.ieee.org/document/9129505 (truy cập ngày 28/05/2020)."
+    },
+    {
+      "id": "04441",
+      "label": "human-written",
+      "model": "human",
+      "ratio": 0.03138,
+      "chars": 1625,
+      "preview": "The objective of this project is to develop a multi-domain machine translation system. Notably, contemporary machine translation tools like Google Translate and Bing primarily concentrate on general domains, rendering them less effective in domains with specific or specialized vo"
+    },
+    {
+      "id": "11280",
+      "label": "human-written",
+      "model": "human",
+      "ratio": 0.02959,
+      "chars": 169,
+      "preview": "Cổng thông tin bộ gáo dục . [Onlne]. Avalable: vn/tntucsuken/demtn/bogaoducvadaotao  chuan  b  luu  tru  van  bang  quoc  ga  tren  blockchan45215 (vsted on 07/21/2023)."
+    },
+    {
+      "id": "11305",
+      "label": "human–LLM collaborative",
+      "model": "deepseek",
+      "ratio": 0.0239,
+      "chars": 1004,
+      "preview": "According to Mr. Lê Văn Khoa, Vice Chairman of the City People's Committee, the existing intersection can no longer handle the increasing volume of vehicles passing through daily (18,000–20,000 vehicles/day), leading to persistent congestion in and around the area. In the first p"
+    },
+    {
+      "id": "00399",
+      "label": "human-written",
+      "model": "human",
+      "ratio": 0.02381,
+      "chars": 168,
+      "preview": "Class Product có các thuộc tính protected name (string), description (string), support (string), vendor d (nt), category_id (nt), mg url (string), certificate (string)."
+    },
+    {
+      "id": "11336",
+      "label": "human–LLM collaborative",
+      "model": "gpt",
+      "ratio": 0.02367,
+      "chars": 169,
+      "preview": "S. Ane, S. Swaminathan, V. Narayanan, V. Hwang và M. Lkhachev, “Multithurstic A*,” The International Journal of Robotics Research, tập 35, số 2, trang 224–243, năm 2016."
+    },
+    {
+      "id": "09269",
+      "label": "human-written",
+      "model": "human",
+      "ratio": 0.02317,
+      "chars": 259,
+      "preview": "Algorthm 3: Mã gả hàm get_nputs() current _date, data _map nput _value _lst fcurrent _dates vald then fordatandata_map.values ()do nput _value←get_nput _value (data) AddItem (nput _value _lst, nput _value ) else nput _value _lst←NULLTOÁN CHỈ BÁO – formula() :"
+    },
+    {
+      "id": "07996",
+      "label": "human–LLM collaborative",
+      "model": "deepseek",
+      "ratio": 0.02137,
+      "chars": 234,
+      "preview": "Actors: Supplier, Administrator, System   Priority: Required   Trigger(s): When the user selects \"Đăng ký trở thành NCC\" on the login page   Precondition(s): The user accesses the login page   The main flows are detailed in Table 2.1."
+    },
+    {
+      "id": "05896",
+      "label": "human–LLM collaborative",
+      "model": "llama",
+      "ratio": 0.01737,
+      "chars": 691,
+      "preview": "The sequence-to-sequence problem is initially introduced, where a given phrase, such as \"I am going to work today,\" is represented as a sequence of individual words: [I, am, going, to, work, today], and its equivalent translation in Vietnamese, \"Tôi sẽ đi làm ngày hôm nay,\" is ex"
+    },
+    {
+      "id": "04923",
+      "label": "human-written",
+      "model": "human",
+      "ratio": 0.01293,
+      "chars": 232,
+      "preview": "Algorthm 4: Mã gả hàm formula() current _date, data _map ndcator _value nput _value _lst←get_nputs (current _date, data _map) fnput _value _lss not NULL then ndcator _value←compute by formula else ndcator _value←NULL – transform() :"
+    },
+    {
+      "id": "03057",
+      "label": "human–LLM collaborative",
+      "model": "gemini",
+      "ratio": 0.0098,
+      "chars": 612,
+      "preview": "Sequence-to-sequence learning, addressed by Recurrent Neural Networks and Encoder-Decoder Models, involves mapping one sequence to another. For instance, the English phrase \"[I, am, going, to, work, today]\" can be translated into the Vietnamese sequence \"[Tôi, sẽ, đi làm, ngày, h"
+    },
+    {
+      "id": "12291",
+      "label": "human-written",
+      "model": "human",
+      "ratio": 0.00543,
+      "chars": 184,
+      "preview": "T.Y. Lnp. Goyal, R. Girshick, K. He, and P. Dollár, “Focal loss for dense object detection,” in Proceedings of the IEEE international conference on computer vson , 2017, pp. 2980–2988."
+    }
+  ],
+  "borderline_above_all": [
+    {
+      "id": "06099",
+      "label": "human-written",
+      "model": "human",
+      "ratio": 0.04098,
+      "chars": 122,
+      "preview": "Thành phần OS Clent bao gồm 7 gó chính: () Core, () Models, () Network, (v) Assets, (v) Vew, (v) Other, (v) Supportng fle:"
+    },
+    {
+      "id": "11750",
+      "label": "human–LLM collaborative",
+      "model": "gpt",
+      "ratio": 0.04324,
+      "chars": 185,
+      "preview": "\"Kết luận............................................................................................... 55Hình 2.1 Biểu đồ use case tổng quát . . . . . . . . . . . . . . . . . . . . 8\""
+    },
+    {
+      "id": "11608",
+      "label": "human-written",
+      "model": "human",
+      "ratio": 0.04327,
+      "chars": 208,
+      "preview": "Cấu hình: Gói t2.micro  free tier; v CPU 1 core; Memory: 1GB; Storage: 15 GB general; Purpose SSD (gp3); OS: Ubuntu 22.04 Nginx: sử dụng làm webserver, handle các HTTP/HTTPS request và server các static file."
+    },
+    {
+      "id": "05043",
+      "label": "human–LLM collaborative",
+      "model": "gpt",
+      "ratio": 0.04605,
+      "chars": 152,
+      "preview": "D. B. Duldulao và R. J. L. Cabagnot, “Quản lý trạng thái bằng redux với redux toolkit,” trong Practical Enterprise React, Springer, 2021, trang 203–214."
+    },
+    {
+      "id": "03373",
+      "label": "human-written",
+      "model": "human",
+      "ratio": 0.04815,
+      "chars": 623,
+      "preview": "Tên thực thể Thuộc tính Ngườ dùng (User) d, username, nckname, password, mage, bo, last_modfedThu ch (Transacton) d, user_d, money, money_type, created_at, wallet_d, note, mage, access_permsson Bản nháp thu ch (Draft Transacton)d, user_d, money, money_type, created_at, wallet_d, "
+    },
+    {
+      "id": "10083",
+      "label": "human–LLM collaborative",
+      "model": "gemini",
+      "ratio": 0.05039,
+      "chars": 258,
+      "preview": "Available: /gudetodeprecatefxedassets/ DeprecationMsa Đồ án Web Quản lý tài sản Lê Đình Khoa Khoa học máy tính 02 K64: uhaoduongthang/ CFITeam Straight Line Deprecation [On]. Available: oratefinancialinstitue.com/resources/accounting/straightlinedeprecation/"
+    },
+    {
+      "id": "00591",
+      "label": "human–LLM collaborative",
+      "model": "gemini",
+      "ratio": 0.05143,
+      "chars": 175,
+      "preview": "Tlkov và S. Vnxk trong ấn phẩm \"Node. js: Using javascript to build high performance network programs,\" đăng trên IEEE Internet Computing, tập 14, số 6, trang 80–83, năm 2010."
+    },
+    {
+      "id": "02929",
+      "label": "human–LLM collaborative",
+      "model": "deepseek",
+      "ratio": 0.05479,
+      "chars": 219,
+      "preview": "N. T. Duc, N. T. Oanh, N. T. Thuy, T. M. Tret, và D. V. Sang đã đề xuất \"Conformer: An efficient transformer based method for colon polyp segmentation,\" trong bài báo đăng trên arXiv preprint arXiv:2205.08473, năm 2022."
+    },
+    {
+      "id": "12493",
+      "label": "human-written",
+      "model": "human",
+      "ratio": 0.05785,
+      "chars": 726,
+      "preview": "public function store ( Request $ r e q u e s t ) $params = $ r e q u e s t −> a l l ( ) ; $params [ ’ d a t e _ s e n d ’ ] = Carbon : : now ( ) ; # save message t o database$ r e s u l t = $ t h  s −> messageServce −> s t o r e ( $params ) ; # send data t o WebSocket e v e n t "
+    }
+  ],
+  "random_50_kept": [
+    {
+      "id": "03987",
+      "label": "human–LLM collaborative",
+      "model": "deepseek",
+      "ratio": 0.19845,
+      "chars": 388,
+      "preview": "Trong bối cảnh của cuộc cách mạng công nghiệp 4.0, việc phát triển và áp dụng công nghệ đóng vai trò quan trọng trong sự thành công của nhiều ngành và lĩnh vực. Trí tuệ nhân tạo (AI) được coi là một trong những công nghệ tiên tiến, có nhiều ứng dụng và đã mang lại những cải tiến "
+    },
+    {
+      "id": "04512",
+      "label": "human-written",
+      "model": "human",
+      "ratio": 0.20915,
+      "chars": 153,
+      "preview": "Máy chủ luôn luôn trong trạng thái sẵn sàng nhận request, sẽ xử lý yêu cầu được gửi đến từ client rồi sau đó trả về kết quả lạ trong thời gian ngắn nhất."
+    },
+    {
+      "id": "04209",
+      "label": "human–LLM collaborative",
+      "model": "deepseek",
+      "ratio": 0.20264,
+      "chars": 227,
+      "preview": "Để bắt đầu, người dùng cần truy cập trang web của OpenAI và tiến hành đăng ký tài khoản để nhận API Key. Khóa API này sẽ đóng vai trò là công cụ kết nối, cho phép ứng dụng truy cập và sử dụng dịch vụ Chat GPT một cách hiệu quả."
+    },
+    {
+      "id": "01455",
+      "label": "human-written",
+      "model": "human",
+      "ratio": 0.21429,
+      "chars": 448,
+      "preview": "Lựa chọn kiến trúc phần mềm Em lựa chọn kiến trúc phần mềm MVC điể phát trển hệ thống này. Vậy MVC là gì? MVC là vết tắt của cụm từ “ModelVewController“. Đây là mô hình thiết kế được sử dụng trong kỹ thuật phần mềm. MVC là một mẫu kiến trúc phần mềm để tạo lập giao diện người dùn"
+    },
+    {
+      "id": "02333",
+      "label": "human–LLM collaborative",
+      "model": "gemini",
+      "ratio": 0.19065,
+      "chars": 278,
+      "preview": "Với cơ chế không yêu cầu tiết lộ Private Key, giảng viên chỉ cần ký một giao dịch, sau đó Relay sẽ thay mặt giảng viên thực hiện giao dịch hoặc thanh toán phí. Nhờ vậy, giảng viên có thể thoải mái sử dụng DEducation mà không cần lo lắng về các vấn đề liên quan đến tiền điện tử."
+    },
+    {
+      "id": "10253",
+      "label": "human–LLM collaborative",
+      "model": "deepseek",
+      "ratio": 0.20995,
+      "chars": 1186,
+      "preview": "Để triển khai các định hướng và giải pháp đã đề cập, ĐẤT đã áp dụng mô hình phân quyền RBAC, kế thừa từ hệ thống DEClan, nhằm giúp người dùng truy cập tài nguyên hệ thống dựa trên vai trò được phân công, đồng thời hạn chế việc truy cập trái phép vào các tài nguyên không được phép"
+    },
+    {
+      "id": "09648",
+      "label": "human-written",
+      "model": "human",
+      "ratio": 0.19737,
+      "chars": 152,
+      "preview": "Realtime: Firebase Realtime Database sử dụng đồng bộ dữ liệu mố kh dữ liệu có thay đổi, mọi thiết bị được kết nối sẽ nhận được thay đổi trong và ml gây."
+    },
+    {
+      "id": "07280",
+      "label": "human-written",
+      "model": "human",
+      "ratio": 0.18232,
+      "chars": 1799,
+      "preview": "Đặt vấn đề: Bệnh cơ tim phì đại (BCTPĐ) là bệnh tim di truyền thường gặp nhất, với tỉ lệ từ 1:200 đến 1:500 trong dân số [1], [2], [3]. Trong BCTPĐ, phân suất tống máu (PSTM) thường bảo tồn và chỉ giảm trong “giai đoạn cuối” khi cơ tim đã xơ hóa đáng kể [4]. Khảo sát biến dạng th"
+    },
+    {
+      "id": "09541",
+      "label": "human–LLM collaborative",
+      "model": "gpt",
+      "ratio": 0.14286,
+      "chars": 140,
+      "preview": "\"TF(t, d) = số lần từ xuất hiện trong văn bản d chia cho tổng số từ trong văn bản d – TF(t, d) : Tần suất xuất hiện của từ trong văn bản d.\""
+    },
+    {
+      "id": "08148",
+      "label": "human-written",
+      "model": "human",
+      "ratio": 0.21906,
+      "chars": 598,
+      "preview": "browser fingerprint là công nghệ dựa theo các cấu hình, cài đặt của trình duyệt mà người dùng truy cập từ đó tạo ra 1 mã hash dùng để làm d giúp xác thực người dùng đó. Các thông số phải kể đến như loài, phiên bản trình duyệt, loại, phiên bản hệ điều hành, ngôn ngữ, độ phân giải "
+    },
+    {
+      "id": "09253",
+      "label": "human–LLM collaborative",
+      "model": "gpt",
+      "ratio": 0.19626,
+      "chars": 214,
+      "preview": "Ngôn ngữ lập trình Java được phát triển bởi James Gosling cùng các đồng nghiệp tại Sun MicroSystem vào năm 1991. Mục đích ban đầu của Java là để phát triển phần mềm cho các thiết bị gia dụng, và nó được gọi là Oak."
+    },
+    {
+      "id": "09673",
+      "label": "human–LLM collaborative",
+      "model": "llama",
+      "ratio": 0.21835,
+      "chars": 545,
+      "preview": "Dựa trên phương pháp xây dựng thực nghiệm, đề tài này đề xuất một giải pháp hệ thống nhận diện khuôn mặt toàn diện bằng cách sử dụng mô hình CNN được huấn luyện trên tập dữ liệu tăng cường thông qua kỹ thuật tái tạo khuôn mặt 3D. Hệ thống này không chỉ có khả năng nhận diện khuôn"
+    },
+    {
+      "id": "11730",
+      "label": "LLM-generated",
+      "model": "llama",
+      "ratio": 0.22495,
+      "chars": 1018,
+      "preview": "Trường ca là một tiểu loại cổ tích, được sáng tạo bởi các nhà thơ và nhà văn trong thời kỳ phong kiến ở Việt Nam. Trường ca thường có nội dung sâu sắc, thể hiện sự quan tâm của người viết đến cuộc sống và xã hội của thời đại. Trong trường ca \"Ng Ca Ngang Qua Bình Minh\", tác giả P"
+    },
+    {
+      "id": "00187",
+      "label": "human-written",
+      "model": "human",
+      "ratio": 0.18632,
+      "chars": 424,
+      "preview": "Có hai dạng chính của bài toán phân vùng ảnh là phân vùng ngữ nghĩa (semantic segmentation) và phân vùng cá thể (instance segmentation). Trong đó, phân vùng ngữ nghĩa sẽ phân vùng ảnh theo những nhãn khác nhau mà không phân biệt sự khác nhau giữa các đối tượng trong cùng một nhãn"
+    },
+    {
+      "id": "01226",
+      "label": "human–LLM collaborative",
+      "model": "llama",
+      "ratio": 0.22093,
+      "chars": 172,
+      "preview": "Màu sắc của ứng dụng cần có sự thống nhất giữa các thành phần, với việc sử dụng hai màu chính là trắng và xanh nước biển để tạo nên một giao diện nhất quán và dễ nhận biết."
+    },
+    {
+      "id": "01936",
+      "label": "human–LLM collaborative",
+      "model": "gemini",
+      "ratio": 0.22059,
+      "chars": 408,
+      "preview": "Tình hình hiện tại cho thấy số lượng bệnh nhân tại các bệnh viện ở Việt Nam đang gia tăng, một xu hướng tương tự cũng diễn ra ở nhiều quốc gia trên thế giới. Bên cạnh đó, sự đa dạng hóa của các loại thuốc, vật tư y tế cùng với nhu cầu ngày càng tăng đối với các trang thiết bị y t"
+    },
+    {
+      "id": "05446",
+      "label": "human-written",
+      "model": "human",
+      "ratio": 0.19906,
+      "chars": 427,
+      "preview": "Bài báo trình bày kết quả nghiên cứu thí nghiệm xác định tính chất cơ học của vật liệu san hô (cát san hô, đá san hô) làm cốt l iệu bê tông. Kết quả cho thấy, việc sử dụng vật liệu san hô, nước biển thay thế cho vật liệu truyền thống là hoàn toàn có cơ sở (có thể c h ế t ạ o b ê "
+    },
+    {
+      "id": "11102",
+      "label": "LLM-generated",
+      "model": "llama",
+      "ratio": 0.1989,
+      "chars": 1272,
+      "preview": "Tìm hiểu và xây dựng game RPG sử dụng Unity engine là một dự án nghiên cứu nhằm khám phá khả năng của công cụ Unity trong việc tạo ra các trò chơi nhập vai (RPG) đa dạng và thú vị. Dự án này tập trung vào việc phân tích và áp dụng các kỹ thuật thiết kế game, lập trình và xây dựng"
+    },
+    {
+      "id": "06954",
+      "label": "human–LLM collaborative",
+      "model": "deepseek",
+      "ratio": 0.21765,
+      "chars": 850,
+      "preview": "HExan là phương pháp tiên phong ứng dụng thuật toán học máy để nhóm các từ khóa có liên quan với nhau. Quy trình bắt đầu bằng việc tạo một tập hợp từ khóa, sau đó xây dựng một cây phân cấp với các đỉnh là từ khóa và các cạnh thể hiện mối quan hệ Hyponymy. Tiếp theo, phương pháp s"
+    },
+    {
+      "id": "03415",
+      "label": "human–LLM collaborative",
+      "model": "gemini",
+      "ratio": 0.21703,
+      "chars": 599,
+      "preview": "Lớp trình bày đóng vai trò là giao diện người dùng, tạo điều kiện cho sự tương tác giữa người dùng cuối và ứng dụng. Chức năng chính của lớp này là hiển thị thông tin cho người dùng và thu thập dữ liệu đầu vào từ họ. Lớp này có thể được triển khai trên nhiều nền tảng khác nhau, c"
+    },
+    {
+      "id": "11066",
+      "label": "human–LLM collaborative",
+      "model": "gemini",
+      "ratio": 0.19653,
+      "chars": 173,
+      "preview": "Hơn nữa, hệ thống tích hợp các biểu đồ trực quan để so sánh doanh thu và chi phí hàng hóa, cho phép người dùng đánh giá trực quan hiệu quả hoạt động kinh doanh của cửa hàng."
+    },
+    {
+      "id": "07371",
+      "label": "human–LLM collaborative",
+      "model": "gpt",
+      "ratio": 0.20442,
+      "chars": 362,
+      "preview": "Đề xuất một mô hình hoàn toàn mới: Kiến trúc mà mô hình Transformer sử dụng không áp dụng bất kỳ kiến trúc mạng CNN hay RNN nào. Đây là những mạng đã đạt được kết quả SOTA trên các tác vụ riêng biệt vào thời điểm đó. Hơn nữa, kiến trúc Transformer còn có khả năng tính toán song s"
+    },
+    {
+      "id": "12221",
+      "label": "human-written",
+      "model": "human",
+      "ratio": 0.16749,
+      "chars": 203,
+      "preview": "Redux là một thư viện dành cho Javascript có nhiệm vụ tạo ra một lớp quản lý mọ trạng thái của một website. Lý do em lựa chọn Redux kết hợp với ReactJS bởi vì Redux có thể khắc phục điểm yếu của ReactJS."
+    },
+    {
+      "id": "05572",
+      "label": "human-written",
+      "model": "human",
+      "ratio": 0.24653,
+      "chars": 288,
+      "preview": "Tập hợp các công nghệ a, PHP PHP là một ngôn ngữ lập trình phổ bến điược sử dụng điể phát trển các ứng dụng web động và tương tác với cơ sở dữ lệu. Nó điược thết kế điể thực hiện các tác vụ phía máy chủ, chẳng hạn như tạo trang web động, xử lý dữ lệu bểu mẫu và thao tác với cơ sở"
+    },
+    {
+      "id": "04366",
+      "label": "LLM-generated",
+      "model": "llama",
+      "ratio": 0.21198,
+      "chars": 1052,
+      "preview": "Cắt lớp vi tính (CT) đã trở thành công cụ chẩn đoán quan trọng trong việc xác định viêm túi mật cấp. Với khả năng cung cấp hình ảnh chi tiết về cấu trúc và chức năng của các cơ quan trong bụng, CT giúp bác sĩ đánh giá tình trạng viêm túi mật cấp và xác định có biến chứng hay khôn"
+    },
+    {
+      "id": "08765",
+      "label": "human-written",
+      "model": "human",
+      "ratio": 0.15517,
+      "chars": 116,
+      "preview": "Sau khi nhận thành công các vùng chứa, ẨM thực thi mã chương trình của người dùng thông qua (các) Node Manager (NM)."
+    },
+    {
+      "id": "01440",
+      "label": "human–LLM collaborative",
+      "model": "gpt",
+      "ratio": 0.13466,
+      "chars": 453,
+      "preview": "Tên kiểu dữ liệu | Mô tả | Có bắt buộc | Có ràng buộc  --- | --- | --- | ---  d | Int | Id điền tà | Có | Khóa chính  contain | Varchar(255) | Nội dung hình luận | Có | task  Int | Id công việc | Có | Khóa ngoại  __user | Int | Id người bình luận | Có | timestamp  TIMESTAMP | Thờ"
+    },
+    {
+      "id": "07620",
+      "label": "human–LLM collaborative",
+      "model": "gpt",
+      "ratio": 0.19954,
+      "chars": 436,
+      "preview": "Giải quyết vấn đề này có thể mang lại những lợi ích rõ rệt cho cả người tiêu dùng lẫn các doanh nghiệp trong lĩnh vực thương mại điện tử. Việc nâng cao trải nghiệm mua sắm cho người tiêu dùng không chỉ tạo ra sự hài lòng và lòng trung thành mà còn góp phần tăng doanh thu cho doan"
+    },
+    {
+      "id": "06434",
+      "label": "human–LLM collaborative",
+      "model": "gemini",
+      "ratio": 0.22819,
+      "chars": 149,
+      "preview": "Trong một hệ thống Logic Lớp, kiến thức được biểu diễn và các quy tắc suy luận được áp dụng để suy ra các kết luận mới dựa trên các điều kiện đã cho."
+    },
+    {
+      "id": "08264",
+      "label": "human-written",
+      "model": "human",
+      "ratio": 0.22905,
+      "chars": 358,
+      "preview": "Trong khuôn khổ đồ án, em có sử dụng cơ sở dữ liệu COSMIC như đã trình bày ở chương 2. Với tập dữ liệu hoàn chỉnh về đột biến và dữ liệu thuốc điều trị đích cho các bệnh gây đột biến liên quan, mỗ đột biến được biểu diễn gắn liền với một định danh HGVS. Vì vậy, để dễ dàng thuận t"
+    },
+    {
+      "id": "11622",
+      "label": "human-written",
+      "model": "human",
+      "ratio": 0.16346,
+      "chars": 104,
+      "preview": "Gó Controller : Xử lý yêu cầu, logic của hệ thống, route các API tớ hệ thống và trả về dữ liệu cho View."
+    },
+    {
+      "id": "07355",
+      "label": "human-written",
+      "model": "human",
+      "ratio": 0.20118,
+      "chars": 169,
+      "preview": "React là một thư viện UI phát triển tạo Facebook để hỗ trợ việc xây dựng những thành phần (components) UI có tính tương tác cao, có trạng thá và có thể sử dụng lại được."
+    },
+    {
+      "id": "06432",
+      "label": "human–LLM collaborative",
+      "model": "gemini",
+      "ratio": 0.19331,
+      "chars": 688,
+      "preview": "Laravel là một PHP framework mã nguồn mở miễn phí, được thiết kế để đơn giản hóa việc xây dựng các ứng dụng web theo kiến trúc Model – View – Controller (MVC). Ưu điểm của Laravel là cú pháp tường minh, dễ đọc, khả năng mở rộng linh hoạt nhờ cấu trúc module hóa, và khả năng tương"
+    },
+    {
+      "id": "09829",
+      "label": "LLM-generated",
+      "model": "deepseek",
+      "ratio": 0.21722,
+      "chars": 778,
+      "preview": "SPSS là một công cụ thống kê mạnh mẽ được ứng dụng rộng rãi trong nghiên cứu khoa học giáo dục, giúp các nhà nghiên cứu phân tích dữ liệu một cách hiệu quả. Với khả năng xử lý số liệu phức tạp, SPSS hỗ trợ việc kiểm định giả thuyết, phân tích tương quan, hồi quy và nhiều phương p"
+    },
+    {
+      "id": "03942",
+      "label": "LLM-generated",
+      "model": "llama",
+      "ratio": 0.22605,
+      "chars": 1044,
+      "preview": "Nghiên cứu mới đây đã tập trung vào việc phân tích và đánh giá độ bền của các dầm hợp kim thép-bê tông khi chịu lực cắt khác nhau. Kết quả cho thấy rằng độ bền của các dầm này phụ thuộc vào tỷ lệ giữa thép và bê tông, cũng như hình dạng và kích thước của các dầm.  Các nhà nghiên "
+    },
+    {
+      "id": "04912",
+      "label": "human–LLM collaborative",
+      "model": "gemini",
+      "ratio": 0.23958,
+      "chars": 192,
+      "preview": "Thương mại điện tử đã chứng kiến sự tăng trưởng vượt bậc trong những năm gần đây, thể hiện qua sự gia tăng đáng kể về số lượng người tiêu dùng mua sắm trực tuyến và doanh thu từ hoạt động này."
+    },
+    {
+      "id": "04610",
+      "label": "human–LLM collaborative",
+      "model": "gpt",
+      "ratio": 0.24516,
+      "chars": 155,
+      "preview": "Khi thông tin đã được xử lý, nó sẽ được chuyển đến hệ thống quản lý và lên lịch cho việc tính toán chỉ báo dưới định dạng JSON, bao gồm các trường như sau."
+    },
+    {
+      "id": "08680",
+      "label": "human–LLM collaborative",
+      "model": "gpt",
+      "ratio": 0.19837,
+      "chars": 368,
+      "preview": "Với những chức năng hiện có và các cải tiến được dự kiến, trang web này mong muốn phục vụ hiệu quả cho những người yêu thích nuôi thú cưng. Số lượng 12 triệu chó mèo tại Việt Nam đã tạo ra một thị trường tiềm năng trị giá hàng trăm triệu USD, thu hút sự quan tâm của các doanh nhâ"
+    },
+    {
+      "id": "01390",
+      "label": "LLM-generated",
+      "model": "gpt",
+      "ratio": 0.20396,
+      "chars": 809,
+      "preview": "Hoạt động logistics xanh đang ngày càng trở thành một yếu tố quan trọng trong lĩnh vực thương mại điện tử, không chỉ giúp giảm thiểu tác động tiêu cực đến môi trường mà còn nâng cao chất lượng dịch vụ. Việc áp dụng các phương pháp vận chuyển và lưu trữ bền vững không chỉ tiết kiệ"
+    },
+    {
+      "id": "01342",
+      "label": "human–LLM collaborative",
+      "model": "gpt",
+      "ratio": 0.24623,
+      "chars": 199,
+      "preview": "Việc thiết kế giao diện là một lĩnh vực mà tôi đã học được, từ việc xây dựng bố cục cho đến lựa chọn màu sắc và sử dụng Figma. Quá trình thực hiện đồ án đã giúp tôi cải thiện đáng kể tư duy về UI/UX."
+    },
+    {
+      "id": "11862",
+      "label": "human-written",
+      "model": "human",
+      "ratio": 0.20522,
+      "chars": 575,
+      "preview": "Trong Unity, mỗ vật thể điều có thể được gắn một thành phần cấu tạo là một hoặc nhiều tập mã nguồn C #. Mã nguồn này sẽ quản lý các hành vi của vật trong Hình 2.5: Inspector View trong Unity Hình 2.6: Collider của một cá thể xe tax môi trường theo yêu cầu của người lập trình. Tro"
+    },
+    {
+      "id": "09909",
+      "label": "human–LLM collaborative",
+      "model": "gemini",
+      "ratio": 0.18419,
+      "chars": 1227,
+      "preview": "TBR225 là giống lúa được hình thành từ phép lai giữa K2 và TBR27 trong vụ mùa năm 2006, với K2 và TBR227 là hai giống được Tổng công ty giống cây trồng Thái Bình nhập nội từ Trung Quốc và tuyển chọn qua nhiều năm; các thế hệ con lai trải qua quá trình chọn lọc liên tục theo phươn"
+    },
+    {
+      "id": "08423",
+      "label": "human-written",
+      "model": "human",
+      "ratio": 0.19355,
+      "chars": 279,
+      "preview": "Đảm bảo an toàn dữ liệu người mua hàng của cửa hàng.3.1 ReactJS React là một thư viện của JavaScript để xây dựng giao diện người dùng. Nhằm mục đích hỗ trợ việc xây dựng những thành phần (components) UI có tính tương tác cao, sử dụng trạng thái (state) và được sử dụng nhiều lần."
+    },
+    {
+      "id": "11444",
+      "label": "human-written",
+      "model": "human",
+      "ratio": 0.24127,
+      "chars": 1231,
+      "preview": "Phương pháp mà Lee và Cho  mô tả bao gồm một phần nhệm vụ điược giao theo cách ngoạ tuyến và một phần nhệm vụ điược giao theo cách trực tuyến. Một thuật toán tìm k điường đi ngắn nhất điược sửa điổ với các ràng buộc lên kết điược sử dụng trong phần nhệm vụ điược giao theo cách ng"
+    },
+    {
+      "id": "10717",
+      "label": "human–LLM collaborative",
+      "model": "deepseek",
+      "ratio": 0.21789,
+      "chars": 436,
+      "preview": "Do Transformer không có khả năng tự động nắm bắt thông tin về vị trí của các token như RNN, các véctơ nhúng vị trí (positional embedding) được tích hợp vào véctơ nhúng đầu vào để mã hóa thông tin về thứ tự của từng token trong chuỗi. Những véctơ nhúng này được huấn luyện trong qu"
+    },
+    {
+      "id": "11012",
+      "label": "human–LLM collaborative",
+      "model": "gpt",
+      "ratio": 0.15418,
+      "chars": 1148,
+      "preview": "Bệnh hoại tử gan tụy cấp (AHPND) do vi khuẩn Vibrio spp. có plasmid mang gen Toxin gây ra đã và đang là một trong những nguyên nhân ảnh hưởng trực tiếp đến sự phát triển bền vững của ngành nuôi tôm công nghiệp. Nghiên cứu được thực hiện nhằm sàng lọc và đánh giá khả năng diệt khu"
+    },
+    {
+      "id": "09737",
+      "label": "human–LLM collaborative",
+      "model": "gemini",
+      "ratio": 0.1936,
+      "chars": 594,
+      "preview": "View là thành phần giao tiếp trực tiếp với người dùng, có chức năng hiển thị dữ liệu và cung cấp giao diện để người dùng tương tác với ứng dụng. Trong hệ thống của tôi, phần View chủ yếu được xây dựng bằng các file PHTML (viết tắt của PHP và HTML), là các file mã nguồn PHP được d"
+    },
+    {
+      "id": "02628",
+      "label": "human–LLM collaborative",
+      "model": "llama",
+      "ratio": 0.17771,
+      "chars": 1041,
+      "preview": "Quy trình thông thường của hệ thống bao gồm các bước sau: giảng viên truy cập trang quản lý lớp môn học, chọn file, nhấn nút \"Update for Student\", hệ thống tạo file pdf chứng nhận hoàn thành môn học cho từng sinh viên, cập nhật dữ liệu vào cơ sở dữ liệu, trả về danh sách file đã "
+    },
+    {
+      "id": "00984",
+      "label": "LLM-generated",
+      "model": "gemini",
+      "ratio": 0.23188,
+      "chars": 759,
+      "preview": "Bài viết trình bày phương pháp mô phỏng dao động điều hòa bằng ngôn ngữ lập trình Python. Dao động điều hòa, một hiện tượng vật lý quan trọng, được tái hiện sinh động thông qua các đoạn mã và thư viện đồ họa của Python. Các khái niệm cơ bản về dao động như biên độ, tần số, pha ba"
+    },
+    {
+      "id": "05092",
+      "label": "human-written",
+      "model": "human",
+      "ratio": 0.22396,
+      "chars": 192,
+      "preview": "Json Web Token (JWT): vớ việc cần phải xác thực được người dùng để thực hiện các yêu cầu truy cập, cùng với đó là xem xét các khía cạnh ảnh hưởng, JWT là lựa chọn tốt để gả quyết bài toán này."
+    }
+  ],
+  "random_50_rejected": [
+    {
+      "id": "06819",
+      "label": "human–LLM collaborative",
+      "model": "gemini",
+      "ratio": 0.0,
+      "chars": 687,
+      "preview": "The experimental evaluation was conducted within a compact logistics warehouse setting, utilizing an inventory comprising electronic items like laptops, monitors, and related accessories. The data employed for testing were sourced from Phong Vu's logistics warehouse inventory rec"
+    },
+    {
+      "id": "11416",
+      "label": "human–LLM collaborative",
+      "model": "llama",
+      "ratio": 0.0,
+      "chars": 1328,
+      "preview": "Accurate analysis of customer flow in retail environments is crucial for retailers to gain insights into customer behavior and inform decision-making processes. Despite its importance, the development of innovative technologies for automated people counting has received relativel"
+    },
+    {
+      "id": "02355",
+      "label": "LLM-generated",
+      "model": "deepseek",
+      "ratio": 0.0,
+      "chars": 1579,
+      "preview": "Fine-grained image captioning aims to generate detailed and contextually accurate descriptions of images, a task that remains challenging due to the need for precise alignment between visual and textual elements. This paper introduces a novel approach to fine-grained image captio"
+    },
+    {
+      "id": "02643",
+      "label": "human–LLM collaborative",
+      "model": "llama",
+      "ratio": 0.0,
+      "chars": 588,
+      "preview": "The process of motion estimation involves calculating motion vectors that define the transformation between two consecutive 2D images in a video sequence, typically adjacent frames. This process is complicated by the fact that it is an ill-posed problem, as it attempts to describ"
+    },
+    {
+      "id": "11281",
+      "label": "human–LLM collaborative",
+      "model": "gpt",
+      "ratio": 0.0,
+      "chars": 296,
+      "preview": "Analysts have the ability to alter or introduce inputs into the application to evaluate how it reacts under certain conditions. This approach is especially effective for uncovering weaknesses associated with input validation, including issues like buffer overflows or inadequate e"
+    },
+    {
+      "id": "10739",
+      "label": "human–LLM collaborative",
+      "model": "gemini",
+      "ratio": 0.0,
+      "chars": 307,
+      "preview": "Augmented reality indoor navigation applications aim to offer a highly engaging and interactive navigation experience by employing AR to superimpose virtual navigational cues onto the user's view of the physical environment; these applications typically utilize one of two common "
+    },
+    {
+      "id": "04376",
+      "label": "human–LLM collaborative",
+      "model": "llama",
+      "ratio": 0.0,
+      "chars": 531,
+      "preview": "Laptev and Lindeberg's space-time interest points detector, an extension of the Harris detector, is utilized to identify points of interest in both space and time. By employing a 3D Harris corner detector, points with high gradient magnitude are filtered out, and a second-moment "
+    },
+    {
+      "id": "00126",
+      "label": "LLM-generated",
+      "model": "gpt",
+      "ratio": 0.0,
+      "chars": 1749,
+      "preview": "This paper addresses the challenge of reinforcement learning (RL) when there is a model mismatch, where the RL agent's model does not accurately represent the system dynamics or environment. The research investigates the impacts of this mismatch and develops strategies to enhance"
+    },
+    {
+      "id": "01891",
+      "label": "human–LLM collaborative",
+      "model": "gpt",
+      "ratio": 0.0,
+      "chars": 1031,
+      "preview": "I highlight that my proposed regularization technique diminishes the number of eigenvectors associated with small eigenvalues by imposing penalties on the top eigenvalues while enhancing those with lower indices, as detailed in section 4.5. It is important to note that a reductio"
+    },
+    {
+      "id": "00239",
+      "label": "human–LLM collaborative",
+      "model": "deepseek",
+      "ratio": 0.0,
+      "chars": 365,
+      "preview": "This issue holds significant importance for developers and organizations dependent on Android applications, as security weaknesses can result in data breaches, erosion of user confidence, and financial losses. Nevertheless, current tools frequently fall short in providing the com"
+    },
+    {
+      "id": "01879",
+      "label": "human–LLM collaborative",
+      "model": "gpt",
+      "ratio": 0.0,
+      "chars": 222,
+      "preview": "\"K. D. S. I. G. D. H. A. Hardianto H. Shofi IM., Integration of the Helpdesk System with Messaging Service: A Case Study Approach. 9th International Conference on Cyber and IT Service Management (CITSM). IEEE; 2021, 2021.\""
+    },
+    {
+      "id": "04759",
+      "label": "LLM-generated",
+      "model": "gemini",
+      "ratio": 0.0,
+      "chars": 1244,
+      "preview": "Synthetic Aperture Radar (SAR) automatic target recognition (ATR) from partial aspect angles suffers from significant performance degradation due to pose discrepancies and limited training data. This paper proposes a novel Pose Discrepancy Spatial Transformer based Feature Disent"
+    },
+    {
+      "id": "02129",
+      "label": "human–LLM collaborative",
+      "model": "gemini",
+      "ratio": 0.0,
+      "chars": 537,
+      "preview": "Task-specific pretraining objectives have proven more effective for summarization than general pretrained transformers. PEGASUS employs the Gap Sentence Generation (GSG) objective (Figure 3.1: Model architecture of PRIMERA), where the model predicts masked sentences within the in"
+    },
+    {
+      "id": "02981",
+      "label": "human-written",
+      "model": "human",
+      "ratio": 0.0,
+      "chars": 1621,
+      "preview": "Recently, unsupervised exemplar-based image-to-image translation, conditioned on a given exemplar without the paired data, has accomplished substantial advancements. In order to transfer the information from an exemplar to an input image, existing methods often use a normalizatio"
+    },
+    {
+      "id": "07362",
+      "label": "human–LLM collaborative",
+      "model": "gpt",
+      "ratio": 0.0,
+      "chars": 155,
+      "preview": "\"It verifies the type of source to ascertain whether the file originates from Android Studio source files or the APK that has been processed by ‘apktool‘.\""
+    },
+    {
+      "id": "07660",
+      "label": "human–LLM collaborative",
+      "model": "gpt",
+      "ratio": 0.0,
+      "chars": 213,
+      "preview": "Develop inventory checklists that are produced by warehouse personnel to fulfill requests related to warehouse import-export, the return of goods, or routine inventory assessments conducted at scheduled intervals."
+    },
+    {
+      "id": "11084",
+      "label": "LLM-generated",
+      "model": "gemini",
+      "ratio": 0.0,
+      "chars": 1342,
+      "preview": "Graph Attention Networks (GATs) have achieved significant success in various graph-based learning tasks due to their ability to learn node representations by attending to neighboring nodes. This paper investigates the actual attention patterns learned by GATs and questions the ex"
+    },
+    {
+      "id": "04776",
+      "label": "human–LLM collaborative",
+      "model": "llama",
+      "ratio": 0.0,
+      "chars": 993,
+      "preview": "The foundation of artificial intelligence relies on learning data representations that can be applied to a wide range of downstream tasks. Unlike conventional methods that focus on evaluating representations based on their performance in tasks such as classification or image gene"
+    },
+    {
+      "id": "09198",
+      "label": "human-written",
+      "model": "human",
+      "ratio": 0.0,
+      "chars": 118,
+      "preview": "Avoiding a substring :S∈Σn qcontains the strings that do not contain a given q−1, for some m⩾1, as a cyclic substring."
+    },
+    {
+      "id": "09446",
+      "label": "human–LLM collaborative",
+      "model": "gpt",
+      "ratio": 0.0,
+      "chars": 280,
+      "preview": "The user interface (UI) was created with a focus on simplicity, facilitating usability for everyone, particularly older adults and individuals who may be less experienced with technology. Services can be conveniently accessed and utilized through mobile and internet connectivity."
+    },
+    {
+      "id": "11885",
+      "label": "human–LLM collaborative",
+      "model": "llama",
+      "ratio": 0.0,
+      "chars": 158,
+      "preview": "After determining the weights for each floor, the code employs the Floyd Warshall algorithm to compute the shortest path and subsequent steps for every floor."
+    },
+    {
+      "id": "09730",
+      "label": "human–LLM collaborative",
+      "model": "gemini",
+      "ratio": 0.0,
+      "chars": 466,
+      "preview": "Conversely, a popup serves as an interface element that surfaces either upon player activation of a specific in-game event or as a notification mechanism initiated by the game itself. Multiple popups can be displayed concurrently, with subsequently triggered popups appearing laye"
+    },
+    {
+      "id": "00683",
+      "label": "human-written",
+      "model": "human",
+      "ratio": 0.0,
+      "chars": 715,
+      "preview": "We propose a reinforcement learning solution to the , a scenario in which a soccer agent has to go from the beginning to the end of a region keeping possession of the ball, as an adversary attempts to gain possession. While the adversary uses a stationary policy, the dribbler lea"
+    },
+    {
+      "id": "06359",
+      "label": "human–LLM collaborative",
+      "model": "llama",
+      "ratio": 0.0,
+      "chars": 514,
+      "preview": "The similarity between two users, denoted as sim(u1, u2), is calculated using the formula sim(u1, u2) = uT1 * u2 / (∥u1∥2 * ∥u2∥2) (2.2), where u1 and u2 represent the vectors of customer C1's and C2's interests in features and products, respectively. If the cosine of the angle b"
+    },
+    {
+      "id": "02509",
+      "label": "LLM-generated",
+      "model": "llama",
+      "ratio": 0.0,
+      "chars": 1336,
+      "preview": "This paper addresses the challenge of generating realistic medical time series data, a crucial task for anonymizing patient records and augmenting limited datasets. Our objective is to develop a novel approach using Recurrent Conditional Generative Adversarial Networks (RCGANs) t"
+    },
+    {
+      "id": "06430",
+      "label": "human–LLM collaborative",
+      "model": "llama",
+      "ratio": 0.0,
+      "chars": 588,
+      "preview": "Pricing models are often accompanied by detailed access control matrices for APIs, which enable the assignment of varying permission levels to users for different features, ranging from complete access denial to restricted usage limits, such as a maximum of X requests per day for"
+    },
+    {
+      "id": "04549",
+      "label": "LLM-generated",
+      "model": "llama",
+      "ratio": 0.0,
+      "chars": 1273,
+      "preview": "This paper addresses the objective of enhancing the stability and accuracy of object detection models by introducing an adapted center and scale prediction approach. Our method leverages a novel algorithm that refines the prediction of object centers and scales, leading to improv"
+    },
+    {
+      "id": "04929",
+      "label": "LLM-generated",
+      "model": "llama",
+      "ratio": 0.0,
+      "chars": 1362,
+      "preview": "This paper introduces CodeReef, an innovative open platform designed to streamline Machine Learning Operations (MLOps) by providing a portable, reusable, and reproducible environment for automation actions and benchmarking. The primary objective of CodeReef is to address the chal"
+    },
+    {
+      "id": "07608",
+      "label": "human–LLM collaborative",
+      "model": "gemini",
+      "ratio": 0.0,
+      "chars": 409,
+      "preview": "The sale and administration of technology products are critical in the current technology-dominated environment. Many conventional retail outlets struggle with the absence of a strong online presence, which limits their capacity to adequately market their goods and connect with a"
+    },
+    {
+      "id": "07312",
+      "label": "human–LLM collaborative",
+      "model": "llama",
+      "ratio": 0.0,
+      "chars": 953,
+      "preview": "The detection of violence using deep learning techniques, such as 3D CNN, offers a promising approach, as it can automatically extract necessary features from raw inputs without requiring domain expertise to create handmade characteristics. In 2014, Ding et al. proposed a novel 3"
+    },
+    {
+      "id": "08032",
+      "label": "human–LLM collaborative",
+      "model": "gpt",
+      "ratio": 0.0,
+      "chars": 407,
+      "preview": "Next Sentence Prediction (NSP): During the training of BERT, the model is tasked with predicting whether a second sentence follows a provided first sentence. Half of the input consists of pairs of consecutive sentences, while the other half contains randomly selected sentences. T"
+    },
+    {
+      "id": "11986",
+      "label": "human–LLM collaborative",
+      "model": "gemini",
+      "ratio": 0.0,
+      "chars": 293,
+      "preview": "Despite facing criticism and increased competition for audience attention from diverse information sources, especially in recent years, news outlets in Vietnam continue to attract a significant portion (27%) of information-seeking traffic relative to other methods of information "
+    },
+    {
+      "id": "03656",
+      "label": "human–LLM collaborative",
+      "model": "gpt",
+      "ratio": 0.0,
+      "chars": 479,
+      "preview": "The dataset comprises approximately 15 million documents and requires approximately 2 to 3 weeks for preprocessing. Subsequently, I carry out the pretraining of the model using 4 NVIDIA A100 40GB GPUs, which takes 4 days for the model to achieve convergence. Nevertheless, the val"
+    },
+    {
+      "id": "03884",
+      "label": "human–LLM collaborative",
+      "model": "llama",
+      "ratio": 0.0,
+      "chars": 1089,
+      "preview": "The significance of metric learning in instance-level image retrieval has been widely acknowledged, with numerous studies contributing to its development as a crucial component of high-performing methods. However, the potential of pre-processing and post-processing techniques to "
+    },
+    {
+      "id": "06443",
+      "label": "human–LLM collaborative",
+      "model": "deepseek",
+      "ratio": 0.0,
+      "chars": 1032,
+      "preview": "Large domain gaps, characterized by significant discrepancies in data distributions, often lead to challenges in unsupervised domain adaptation (UDA), resulting in inaccurate pseudo labels. A key issue is the target domain's bias toward easily transferable classes, causing certai"
+    },
+    {
+      "id": "01498",
+      "label": "human-written",
+      "model": "human",
+      "ratio": 0.0,
+      "chars": 728,
+      "preview": "We present a method that detects boundaries of parts in 3D shapes represented as point clouds. Our method is based on a graph convolutional network architecture that outputs a probability for a point to lie in an area that separates two or more parts in a 3D shape. Our boundary d"
+    },
+    {
+      "id": "01578",
+      "label": "LLM-generated",
+      "model": "deepseek",
+      "ratio": 0.0,
+      "chars": 1736,
+      "preview": "Medical image segmentation is a critical task in healthcare, enabling precise diagnosis and treatment planning. This paper presents an Iterative Deep Convolutional Encoder-Decoder Network (IDCEN) designed to improve the accuracy and robustness of medical image segmentation. The p"
+    },
+    {
+      "id": "06606",
+      "label": "human–LLM collaborative",
+      "model": "llama",
+      "ratio": 0.0,
+      "chars": 383,
+      "preview": "The application of PCA yields two principal components that are mutually orthogonal, thereby optimizing variance within the given space, as evident in the analysis of a multivariate Gaussian distribution with a mean at (1,3), a standard deviation of 3 in the approximate direction"
+    },
+    {
+      "id": "04694",
+      "label": "human-written",
+      "model": "human",
+      "ratio": 0.0,
+      "chars": 349,
+      "preview": "The introduction of additional actors like Eueno Provider and Owaller Providerwill be covered in detail in the sections that follow. The inclusion of these players in later sections will provide readers a more thorough knowledge of how the platform functions internally and the te"
+    },
+    {
+      "id": "05046",
+      "label": "human–LLM collaborative",
+      "model": "gemini",
+      "ratio": 0.0,
+      "chars": 140,
+      "preview": "These algorithms share a common objective: to determine the precise transformation of each input into its corresponding, designated output. "
+    },
+    {
+      "id": "05086",
+      "label": "human–LLM collaborative",
+      "model": "gpt",
+      "ratio": 0.0,
+      "chars": 689,
+      "preview": "Indexing: In the absence of indexing, a database would need to examine each document in a collection to identify those that correspond to the query, leading to inefficiency. Therefore, indexing is essential for effective searching, and MongoDB employs it to manage large datasets "
+    },
+    {
+      "id": "08779",
+      "label": "human–LLM collaborative",
+      "model": "deepseek",
+      "ratio": 0.0,
+      "chars": 1146,
+      "preview": "Molecule generation remains a significant challenge in cheminformatics, with current deep generative methods falling into two main categories based on molecular representation. The first method translates molecular graphs into text strings and trains a character-based language mo"
+    },
+    {
+      "id": "04907",
+      "label": "human–LLM collaborative",
+      "model": "gemini",
+      "ratio": 0.0,
+      "chars": 255,
+      "preview": "This system offers a dependable mechanism for accepting assignments from publishers and allocating them among workers. Integral to the Trendz project, it delivers essential capabilities for task distribution and management between publishers and workers. "
+    },
+    {
+      "id": "08239",
+      "label": "human–LLM collaborative",
+      "model": "llama",
+      "ratio": 0.0,
+      "chars": 929,
+      "preview": "The system comprises a collection of microservices, including authentic, partnership, warehouse, sales, shipping, reviews, and report services, each bearing responsibility for a specific business function. The authentication service is tasked with verifying user and server creden"
+    },
+    {
+      "id": "06721",
+      "label": "human-written",
+      "model": "human",
+      "ratio": 0.0,
+      "chars": 225,
+      "preview": "Difficulty in training and fine-tuning the model: Deep learning requires a lot of computational resources and time to train the model. Fine-tuning modelparameters to achieve the best performance is also a time-consuming task."
+    },
+    {
+      "id": "04149",
+      "label": "human–LLM collaborative",
+      "model": "llama",
+      "ratio": 0.0,
+      "chars": 245,
+      "preview": "During the third step of the primary scenario, the system will prompt a message requesting complete information if any of the mandatory fields are found to be lacking data, thus ensuring that all necessary details are provided before proceeding."
+    },
+    {
+      "id": "08106",
+      "label": "human–LLM collaborative",
+      "model": "gpt",
+      "ratio": 0.0,
+      "chars": 233,
+      "preview": "The AppUtils Package offers a range of utility functions applicable across the application, including the conversion of latitude and longitude coordinates into actual distances in the real world by employing the Great Circle Theorem."
+    },
+    {
+      "id": "03259",
+      "label": "LLM-generated",
+      "model": "deepseek",
+      "ratio": 0.0,
+      "chars": 1539,
+      "preview": "Deep transfer learning has emerged as a pivotal approach in addressing the challenges of limited labeled data and computational efficiency in machine learning tasks. This paper provides a comprehensive survey of deep transfer learning, focusing on its methodologies, applications,"
+    },
+    {
+      "id": "02382",
+      "label": "human-written",
+      "model": "human",
+      "ratio": 0.0,
+      "chars": 755,
+      "preview": "A.2 Use Case Logout A.2.1 Class diagram In this use case, the User actor initiates the logout process by clicking the Logout\" button. The system logs the user out and ends their session, which returns the user to the login screenFigure A.3: Use case class diagram “Logout” A.2.2 A"
+    },
+    {
+      "id": "09976",
+      "label": "LLM-generated",
+      "model": "gemini",
+      "ratio": 0.0,
+      "chars": 1227,
+      "preview": "Multi-agent reinforcement learning (MARL) presents unique challenges due to the non-stationarity induced by concurrent learning. Policy gradient methods, while effective, often suffer from high variance, hindering stable and efficient learning in multi-agent settings. This paper "
+    }
+  ]
+}

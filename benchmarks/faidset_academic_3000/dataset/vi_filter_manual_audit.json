@@ -1,0 +1,704 @@
+{
+  "audit_date": "2026-12-09",
+  "source_audit_sample_file": "vi_filter_audit_sample.json",
+  "source_audit_sample_sha256": "04dce9bc9ad9f87eb411c2619b76ff4ab35c6d053c7b6ef62781516671e9d868",
+  "threshold": 0.04,
+  "method": "Manual verification of all 125 records in vi_filter_audit_sample.json (threshold=0.04, NFC + casefold Vietnamese diacritic ratio).",
+  "summary": {
+    "random_50_kept": {
+      "n": 50,
+      "ratio_range": [
+        0.13466,
+        0.24653
+      ],
+      "verified_vietnamese": 50,
+      "false_keeps": 0
+    },
+    "random_50_rejected": {
+      "n": 50,
+      "ratio_range": [
+        0.0,
+        0.0
+      ],
+      "verified_non_vietnamese": 50,
+      "false_rejects": 0
+    },
+    "borderline_below_0_005_to_0_04": {
+      "n": 16,
+      "ratio_range": [
+        0.00543,
+        0.0386
+      ],
+      "false_rejects_vietnamese_prose": 0,
+      "removed_in_0_03_to_0_04_count": 6,
+      "removed_in_0_03_to_0_04_ids": [
+        "00461",
+        "08249",
+        "11552",
+        "02199",
+        "09634",
+        "04441"
+      ]
+    },
+    "borderline_above_0_04_to_0_06": {
+      "n": 9,
+      "ratio_range": [
+        0.04098,
+        0.05785
+      ],
+      "vietnamese_or_vi_framed": 8,
+      "code_with_vi_comments": 1
+    }
+  },
+  "records": {
+    "borderline_below_all": [
+      {
+        "id": "00461",
+        "ratio": 0.0386,
+        "verdict": "non_vi_english_ui_table",
+        "band": "removed_in_0_03_to_0_04"
+      },
+      {
+        "id": "08249",
+        "ratio": 0.03709,
+        "verdict": "non_vi_english_ui_table",
+        "band": "removed_in_0_03_to_0_04"
+      },
+      {
+        "id": "11552",
+        "ratio": 0.03546,
+        "verdict": "non_vi_english_prose",
+        "band": "removed_in_0_03_to_0_04"
+      },
+      {
+        "id": "02199",
+        "ratio": 0.03436,
+        "verdict": "non_vi_english_prose_and_bib",
+        "band": "removed_in_0_03_to_0_04"
+      },
+      {
+        "id": "09634",
+        "ratio": 0.03241,
+        "verdict": "non_vi_english_citation",
+        "band": "removed_in_0_03_to_0_04"
+      },
+      {
+        "id": "04441",
+        "ratio": 0.03138,
+        "verdict": "non_vi_english_prose",
+        "band": "removed_in_0_03_to_0_04"
+      },
+      {
+        "id": "11280",
+        "ratio": 0.02959,
+        "verdict": "non_vi_url_fragment",
+        "band": "below_0_03"
+      },
+      {
+        "id": "11305",
+        "ratio": 0.0239,
+        "verdict": "non_vi_english_prose_with_vi_name",
+        "band": "below_0_03"
+      },
+      {
+        "id": "00399",
+        "ratio": 0.02381,
+        "verdict": "non_vi_code_field_list",
+        "band": "below_0_03"
+      },
+      {
+        "id": "11336",
+        "ratio": 0.02367,
+        "verdict": "non_vi_english_citation",
+        "band": "below_0_03"
+      },
+      {
+        "id": "09269",
+        "ratio": 0.02317,
+        "verdict": "non_vi_pseudocode",
+        "band": "below_0_03"
+      },
+      {
+        "id": "07996",
+        "ratio": 0.02137,
+        "verdict": "non_vi_english_usecase_spec",
+        "band": "below_0_03"
+      },
+      {
+        "id": "05896",
+        "ratio": 0.01737,
+        "verdict": "non_vi_english_prose",
+        "band": "below_0_03"
+      },
+      {
+        "id": "04923",
+        "ratio": 0.01293,
+        "verdict": "non_vi_pseudocode",
+        "band": "below_0_03"
+      },
+      {
+        "id": "03057",
+        "ratio": 0.0098,
+        "verdict": "non_vi_english_prose",
+        "band": "below_0_03"
+      },
+      {
+        "id": "12291",
+        "ratio": 0.00543,
+        "verdict": "non_vi_english_citation",
+        "band": "below_0_03"
+      }
+    ],
+    "borderline_above_all": [
+      {
+        "id": "06099",
+        "ratio": 0.04098,
+        "verdict": "vietnamese_technical_list"
+      },
+      {
+        "id": "11750",
+        "ratio": 0.04324,
+        "verdict": "vietnamese_toc_caption"
+      },
+      {
+        "id": "11608",
+        "ratio": 0.04327,
+        "verdict": "vietnamese_technical_spec"
+      },
+      {
+        "id": "05043",
+        "ratio": 0.04605,
+        "verdict": "vietnamese_framed_citation"
+      },
+      {
+        "id": "03373",
+        "ratio": 0.04815,
+        "verdict": "vietnamese_schema_table"
+      },
+      {
+        "id": "10083",
+        "ratio": 0.05039,
+        "verdict": "vietnamese_thesis_metadata"
+      },
+      {
+        "id": "00591",
+        "ratio": 0.05143,
+        "verdict": "vietnamese_framed_citation"
+      },
+      {
+        "id": "02929",
+        "ratio": 0.05479,
+        "verdict": "vietnamese_framed_citation"
+      },
+      {
+        "id": "12493",
+        "ratio": 0.05785,
+        "verdict": "code_php_with_vi_comments"
+      }
+    ],
+    "random_50_kept": [
+      {
+        "id": "03987",
+        "ratio": 0.19845,
+        "verdict": "vietnamese"
+      },
+      {
+        "id": "04512",
+        "ratio": 0.20915,
+        "verdict": "vietnamese"
+      },
+      {
+        "id": "04209",
+        "ratio": 0.20264,
+        "verdict": "vietnamese"
+      },
+      {
+        "id": "01455",
+        "ratio": 0.21429,
+        "verdict": "vietnamese"
+      },
+      {
+        "id": "02333",
+        "ratio": 0.19065,
+        "verdict": "vietnamese"
+      },
+      {
+        "id": "10253",
+        "ratio": 0.20995,
+        "verdict": "vietnamese"
+      },
+      {
+        "id": "09648",
+        "ratio": 0.19737,
+        "verdict": "vietnamese"
+      },
+      {
+        "id": "07280",
+        "ratio": 0.18232,
+        "verdict": "vietnamese"
+      },
+      {
+        "id": "09541",
+        "ratio": 0.14286,
+        "verdict": "vietnamese"
+      },
+      {
+        "id": "08148",
+        "ratio": 0.21906,
+        "verdict": "vietnamese"
+      },
+      {
+        "id": "09253",
+        "ratio": 0.19626,
+        "verdict": "vietnamese"
+      },
+      {
+        "id": "09673",
+        "ratio": 0.21835,
+        "verdict": "vietnamese"
+      },
+      {
+        "id": "11730",
+        "ratio": 0.22495,
+        "verdict": "vietnamese"
+      },
+      {
+        "id": "00187",
+        "ratio": 0.18632,
+        "verdict": "vietnamese"
+      },
+      {
+        "id": "01226",
+        "ratio": 0.22093,
+        "verdict": "vietnamese"
+      },
+      {
+        "id": "01936",
+        "ratio": 0.22059,
+        "verdict": "vietnamese"
+      },
+      {
+        "id": "05446",
+        "ratio": 0.19906,
+        "verdict": "vietnamese"
+      },
+      {
+        "id": "11102",
+        "ratio": 0.1989,
+        "verdict": "vietnamese"
+      },
+      {
+        "id": "06954",
+        "ratio": 0.21765,
+        "verdict": "vietnamese"
+      },
+      {
+        "id": "03415",
+        "ratio": 0.21703,
+        "verdict": "vietnamese"
+      },
+      {
+        "id": "11066",
+        "ratio": 0.19653,
+        "verdict": "vietnamese"
+      },
+      {
+        "id": "07371",
+        "ratio": 0.20442,
+        "verdict": "vietnamese"
+      },
+      {
+        "id": "12221",
+        "ratio": 0.16749,
+        "verdict": "vietnamese"
+      },
+      {
+        "id": "05572",
+        "ratio": 0.24653,
+        "verdict": "vietnamese"
+      },
+      {
+        "id": "04366",
+        "ratio": 0.21198,
+        "verdict": "vietnamese"
+      },
+      {
+        "id": "08765",
+        "ratio": 0.15517,
+        "verdict": "vietnamese"
+      },
+      {
+        "id": "01440",
+        "ratio": 0.13466,
+        "verdict": "vietnamese"
+      },
+      {
+        "id": "07620",
+        "ratio": 0.19954,
+        "verdict": "vietnamese"
+      },
+      {
+        "id": "06434",
+        "ratio": 0.22819,
+        "verdict": "vietnamese"
+      },
+      {
+        "id": "08264",
+        "ratio": 0.22905,
+        "verdict": "vietnamese"
+      },
+      {
+        "id": "11622",
+        "ratio": 0.16346,
+        "verdict": "vietnamese"
+      },
+      {
+        "id": "07355",
+        "ratio": 0.20118,
+        "verdict": "vietnamese"
+      },
+      {
+        "id": "06432",
+        "ratio": 0.19331,
+        "verdict": "vietnamese"
+      },
+      {
+        "id": "09829",
+        "ratio": 0.21722,
+        "verdict": "vietnamese"
+      },
+      {
+        "id": "03942",
+        "ratio": 0.22605,
+        "verdict": "vietnamese"
+      },
+      {
+        "id": "04912",
+        "ratio": 0.23958,
+        "verdict": "vietnamese"
+      },
+      {
+        "id": "04610",
+        "ratio": 0.24516,
+        "verdict": "vietnamese"
+      },
+      {
+        "id": "08680",
+        "ratio": 0.19837,
+        "verdict": "vietnamese"
+      },
+      {
+        "id": "01390",
+        "ratio": 0.20396,
+        "verdict": "vietnamese"
+      },
+      {
+        "id": "01342",
+        "ratio": 0.24623,
+        "verdict": "vietnamese"
+      },
+      {
+        "id": "11862",
+        "ratio": 0.20522,
+        "verdict": "vietnamese"
+      },
+      {
+        "id": "09909",
+        "ratio": 0.18419,
+        "verdict": "vietnamese"
+      },
+      {
+        "id": "08423",
+        "ratio": 0.19355,
+        "verdict": "vietnamese"
+      },
+      {
+        "id": "11444",
+        "ratio": 0.24127,
+        "verdict": "vietnamese"
+      },
+      {
+        "id": "10717",
+        "ratio": 0.21789,
+        "verdict": "vietnamese"
+      },
+      {
+        "id": "11012",
+        "ratio": 0.15418,
+        "verdict": "vietnamese"
+      },
+      {
+        "id": "09737",
+        "ratio": 0.1936,
+        "verdict": "vietnamese"
+      },
+      {
+        "id": "02628",
+        "ratio": 0.17771,
+        "verdict": "vietnamese"
+      },
+      {
+        "id": "00984",
+        "ratio": 0.23188,
+        "verdict": "vietnamese"
+      },
+      {
+        "id": "05092",
+        "ratio": 0.22396,
+        "verdict": "vietnamese"
+      }
+    ],
+    "random_50_rejected": [
+      {
+        "id": "06819",
+        "ratio": 0.0,
+        "verdict": "english_non_vietnamese"
+      },
+      {
+        "id": "11416",
+        "ratio": 0.0,
+        "verdict": "english_non_vietnamese"
+      },
+      {
+        "id": "02355",
+        "ratio": 0.0,
+        "verdict": "english_non_vietnamese"
+      },
+      {
+        "id": "02643",
+        "ratio": 0.0,
+        "verdict": "english_non_vietnamese"
+      },
+      {
+        "id": "11281",
+        "ratio": 0.0,
+        "verdict": "english_non_vietnamese"
+      },
+      {
+        "id": "10739",
+        "ratio": 0.0,
+        "verdict": "english_non_vietnamese"
+      },
+      {
+        "id": "04376",
+        "ratio": 0.0,
+        "verdict": "english_non_vietnamese"
+      },
+      {
+        "id": "00126",
+        "ratio": 0.0,
+        "verdict": "english_non_vietnamese"
+      },
+      {
+        "id": "01891",
+        "ratio": 0.0,
+        "verdict": "english_non_vietnamese"
+      },
+      {
+        "id": "00239",
+        "ratio": 0.0,
+        "verdict": "english_non_vietnamese"
+      },
+      {
+        "id": "01879",
+        "ratio": 0.0,
+        "verdict": "english_non_vietnamese"
+      },
+      {
+        "id": "04759",
+        "ratio": 0.0,
+        "verdict": "english_non_vietnamese"
+      },
+      {
+        "id": "02129",
+        "ratio": 0.0,
+        "verdict": "english_non_vietnamese"
+      },
+      {
+        "id": "02981",
+        "ratio": 0.0,
+        "verdict": "english_non_vietnamese"
+      },
+      {
+        "id": "07362",
+        "ratio": 0.0,
+        "verdict": "english_non_vietnamese"
+      },
+      {
+        "id": "07660",
+        "ratio": 0.0,
+        "verdict": "english_non_vietnamese"
+      },
+      {
+        "id": "11084",
+        "ratio": 0.0,
+        "verdict": "english_non_vietnamese"
+      },
+      {
+        "id": "04776",
+        "ratio": 0.0,
+        "verdict": "english_non_vietnamese"
+      },
+      {
+        "id": "09198",
+        "ratio": 0.0,
+        "verdict": "english_non_vietnamese"
+      },
+      {
+        "id": "09446",
+        "ratio": 0.0,
+        "verdict": "english_non_vietnamese"
+      },
+      {
+        "id": "11885",
+        "ratio": 0.0,
+        "verdict": "english_non_vietnamese"
+      },
+      {
+        "id": "09730",
+        "ratio": 0.0,
+        "verdict": "english_non_vietnamese"
+      },
+      {
+        "id": "00683",
+        "ratio": 0.0,
+        "verdict": "english_non_vietnamese"
+      },
+      {
+        "id": "06359",
+        "ratio": 0.0,
+        "verdict": "english_non_vietnamese"
+      },
+      {
+        "id": "02509",
+        "ratio": 0.0,
+        "verdict": "english_non_vietnamese"
+      },
+      {
+        "id": "06430",
+        "ratio": 0.0,
+        "verdict": "english_non_vietnamese"
+      },
+      {
+        "id": "04549",
+        "ratio": 0.0,
+        "verdict": "english_non_vietnamese"
+      },
+      {
+        "id": "04929",
+        "ratio": 0.0,
+        "verdict": "english_non_vietnamese"
+      },
+      {
+        "id": "07608",
+        "ratio": 0.0,
+        "verdict": "english_non_vietnamese"
+      },
+      {
+        "id": "07312",
+        "ratio": 0.0,
+        "verdict": "english_non_vietnamese"
+      },
+      {
+        "id": "08032",
+        "ratio": 0.0,
+        "verdict": "english_non_vietnamese"
+      },
+      {
+        "id": "11986",
+        "ratio": 0.0,
+        "verdict": "english_non_vietnamese"
+      },
+      {
+        "id": "03656",
+        "ratio": 0.0,
+        "verdict": "english_non_vietnamese"
+      },
+      {
+        "id": "03884",
+        "ratio": 0.0,
+        "verdict": "english_non_vietnamese"
+      },
+      {
+        "id": "06443",
+        "ratio": 0.0,
+        "verdict": "english_non_vietnamese"
+      },
+      {
+        "id": "01498",
+        "ratio": 0.0,
+        "verdict": "english_non_vietnamese"
+      },
+      {
+        "id": "01578",
+        "ratio": 0.0,
+        "verdict": "english_non_vietnamese"
+      },
+      {
+        "id": "06606",
+        "ratio": 0.0,
+        "verdict": "english_non_vietnamese"
+      },
+      {
+        "id": "04694",
+        "ratio": 0.0,
+        "verdict": "english_non_vietnamese"
+      },
+      {
+        "id": "05046",
+        "ratio": 0.0,
+        "verdict": "english_non_vietnamese"
+      },
+      {
+        "id": "05086",
+        "ratio": 0.0,
+        "verdict": "english_non_vietnamese"
+      },
+      {
+        "id": "08779",
+        "ratio": 0.0,
+        "verdict": "english_non_vietnamese"
+      },
+      {
+        "id": "04907",
+        "ratio": 0.0,
+        "verdict": "english_non_vietnamese"
+      },
+      {
+        "id": "08239",
+        "ratio": 0.0,
+        "verdict": "english_non_vietnamese"
+      },
+      {
+        "id": "06721",
+        "ratio": 0.0,
+        "verdict": "english_non_vietnamese"
+      },
+      {
+        "id": "04149",
+        "ratio": 0.0,
+        "verdict": "english_non_vietnamese"
+      },
+      {
+        "id": "08106",
+        "ratio": 0.0,
+        "verdict": "english_non_vietnamese"
+      },
+      {
+        "id": "03259",
+        "ratio": 0.0,
+        "verdict": "english_non_vietnamese"
+      },
+      {
+        "id": "02382",
+        "ratio": 0.0,
+        "verdict": "english_non_vietnamese"
+      },
+      {
+        "id": "09976",
+        "ratio": 0.0,
+        "verdict": "english_non_vietnamese"
+      }
+    ]
+  }
+}

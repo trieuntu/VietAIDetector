@@ -1,0 +1,8 @@
+# Preserve the exact byte streams covered by the benchmark manifests.
+benchmarks/ocr_454_audit/** -text
+benchmarks/ocr_454_audit/**/*.csv whitespace=cr-at-eol
+benchmarks/faidset_academic_3000/dataset/** -text
+benchmarks/faidset_academic_3000/dataset/*.csv whitespace=cr-at-eol
+benchmarks/faidset_academic_3000/results/** -text
+# Retain upstream font license formatting.
+tests/fixtures/LICENSE_DEJAVU -text -whitespace

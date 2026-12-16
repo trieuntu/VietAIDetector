@@ -1,0 +1,22 @@
+{
+  "document_id": "e2e_txt",
+  "document_name": "sample_academic.txt",
+  "total_chunks": 1,
+  "ai_chunk_count": 0,
+  "ai_percentage": 0.0,
+  "applied_threshold": 0.9279661178588868,
+  "applied_mode": "Youden's J",
+  "final_decision": "Human-written",
+  "chunk_details": [
+    {
+      "chunk_index": 1,
+      "text": "Nghiên cứu này trình bày một hệ thống mã nguồn mở hỗ trợ phát hiện văn bản tiếng Việt do mô hình ngôn ngữ lớn sinh ra dựa trên phương pháp VietBinoculars không cần huấn luyện lại. Hệ thống hỗ trợ đọc văn bản thô, tệp DOCX, PDF gốc và PDF dạng ảnh quét thông qua mô hình OCR, đồng thời áp dụng cơ chế chia đoạn cửa sổ trượt và tổng hợp theo biểu quyết đa số để xuất báo cáo PDF. Kết quả phân tích cấp đoạn và báo cáo PDF giúp giảng viên xem xét minh bạch khi đánh giá học thuật.",
+      "token_count": 128,
+      "score": 1.00995,
+      "label": "Human"
+    }
+  ],
+  "processing_time_seconds": 0.1,
+  "chunk_window": 650,
+  "chunk_overlap": 150
+}

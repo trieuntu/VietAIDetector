@@ -1,0 +1,29 @@
+{
+  "document_id": "e2e_pdf_native_2pages",
+  "document_name": "example_thesis_native_pages1_2.pdf",
+  "total_chunks": 2,
+  "ai_chunk_count": 1,
+  "ai_percentage": 50.0,
+  "applied_threshold": 0.9279661178588868,
+  "applied_mode": "Youden's J",
+  "final_decision": "Human-written but contains AI-generated parts",
+  "chunk_details": [
+    {
+      "chunk_index": 1,
+      "text": "Trong môi trường đại học, các sự kiện học thuật, phong trào và hoạt động rèn luyện\nkỹ năng mềm diễn ra liên tục, đòi hỏi một công cụ số hóa để công bố, đăng ký, điểm danh\nvà đánh giá hiệu quả. Khảo sát tại Khoa CNTT – Trường Đại học Nha Trang cho thấy quy\ntrình hiện nay còn rời rạc (mạng xã hội, biểu mẫu thủ công), khó kiểm soát số liệu và thiếu\nkênh phản hồi kịp thời. Từ nhu cầu đó, đề tài “Xây dựng website quản lý sự kiện Khoa\nCNTT – Đại học Nha Trang” được thực hiện với mục tiêu tạo ra một nền tảng tập trung,\nminh bạch và dễ mở rộng.\nHệ thống được phát triển trên nền Laravel 10, PHP 8.1 trở lên; môi trường Docker\ncủa dự án sử dụng PHP 8.2. CSDL dùng MySQL 8.0, giao diện web dùng Blade kết hợp\nTailwind CSS, tài nguyên frontend được build bằng Vite, API REST được bảo vệ bởi\nLaravel Sanctum và hệ thống được đóng gói triển khai bằng Docker Compose. Các chức\nnăng trọng tâm gồm: quản lý sự kiện và phân loại; đăng ký/hủy; điểm danh bằng QR và\nghi nhận thời gian; tính điểm rèn luyện; gửi thông báo; xuất báo cáo; và cung cấp ứng dụng\nĐề tài kế thừa và áp dụng quy trình phân tích – thiết kế hệ thống thông tin: thu thập\nyêu cầu, dựng use case, activity/sequence diagram, thiết kế CSDL, hiện thực\nbackend/frontend, kiểm thử tự động với PHPUnit và triển khai container hoá. Kết quả\nmong đợi là một sản phẩm sẵn sàng vận hành trong môi trường khoa, hỗ trợ ban tổ chức\ntiết kiệm thời gian vận hành, đồng thời cung cấp cho sinh viên trải nghiệm đăng ký – theo\ndõi – tích điểm minh bạch và tức thời.\nSinh viên thực hiện kính mong nhận được ý kiến đóng góp của quý Thầy/Cô để hệ\nthống tiếp tục hoàn thiện và có thể triển khai thực tế rộng rãi tại Khoa CNTT, Trường Đại\nMã nguồn dự án được lưu trữ tại kho GitHub của tác giả:\nChương 1. TỔNG QUAN VỀ VẤN ĐỀ NGHIÊN CỨU\n1.1 CƠ SỞ LỰA CHỌN ĐỀ TÀI\nTrong môi trường đại học, các sự kiện như hội thảo, seminar được tổ chức thường\nxuyên nhằm hỗ trợ các hoạt động học tập, nghiên cứu khoa học và phong trào của sinh\nviên. Hiện nay việc quản lý các sự kiện chủ yếu được thực hiện qua những kênh riêng lẻ\nnhư email, mạng xã hội hoặc các biểu mẫu thủ công, khiến dữ liệu bị phân tán, gây khó\nkhăn cho việc tổng hợp, thống kê và báo cáo, đồng thời người tham gia khó nắm bắt thông\nTrước thực trạng trên, việc phát triển một website quản lý sự kiện tập trung phục vụ\nsinh viên là điều",
+      "token_count": 650,
+      "score": 0.974359,
+      "label": "Human"
+    },
+    {
+      "chunk_index": 2,
+      "text": "ỨU\n1.1 CƠ SỞ LỰA CHỌN ĐỀ TÀI\nTrong môi trường đại học, các sự kiện như hội thảo, seminar được tổ chức thường\nxuyên nhằm hỗ trợ các hoạt động học tập, nghiên cứu khoa học và phong trào của sinh\nviên. Hiện nay việc quản lý các sự kiện chủ yếu được thực hiện qua những kênh riêng lẻ\nnhư email, mạng xã hội hoặc các biểu mẫu thủ công, khiến dữ liệu bị phân tán, gây khó\nkhăn cho việc tổng hợp, thống kê và báo cáo, đồng thời người tham gia khó nắm bắt thông\nTrước thực trạng trên, việc phát triển một website quản lý sự kiện tập trung phục vụ\nsinh viên là điều cần thiết. Hệ thống giúp quản lý dữ liệu sự kiện, đăng ký và thông báo,\nmà còn hướng tới mở rộng các chức năng như ghi nhận lịch sử tham gia kèm theo điểm\nđánh giá, quản lý nội dung đa phương tiện và tích hợp chatbot tư vấn, qua đó góp phần hỗ\ntrợ công tác tổ chức cũng như nâng cao trải nghiệm tham gia sự kiện tại nhà trường.\n1.2 MỤC TIÊU ĐỀ TÀI\nĐề tài hướng đến việc phát triển một ứng dụng web quản lý sự kiện dành cho sinh\nviên, giúp người dùng thuận tiện trong việc tra cứu thông tin, đăng ký cũng như theo dõi\nquá trình tham gia sự kiện. Bên cạnh đó, hệ thống còn giúp ban tổ chức quản lý các sự kiện\ntheo hướng tập trung, khoa học và hiệu quả.\nThông qua đề tài, sinh viên sử dụng các hiểu biết về phân tích thiết kế hệ thống,\nthiết kế CSDL và xây dựng ứng dụng web phát triển một hệ thống mang tính thực tiễn cao.\nBên cạnh chức năng quản lý, ứng dụng hướng tới mở rộng các tính năng như ghi nhận và\nlưu trữ lịch sử tham gia kèm theo điểm đánh giá, quản lý nội dung đa phương tiện, tùy\nchỉnh giao diện người dùng, chuẩn hóa nội dung đăng tải và tích hợp chatbot tư vấn nâng\ncao trải nghiệm và hiệu quả sử dụng.\n1.3 PHẠM VI VÀ ĐỐI TƯỢNG NGHIÊN CỨU\nPhạm vi nghiên cứu của đề tài được giới hạn trong việc xây dựng hệ thống website\nquản lý sự kiện phục vụ Khoa CNTT, Trường Đại học Nha Trang. Hệ thống được nghiên\ncứu và phát triển theo hướng hỗ trợ toàn bộ quy trình quản lý sự kiện trong môi trường học\nđường, như là: đăng tải sự kiện, tiếp nhận đăng ký sự kiện, quản lý danh sách sinh viên\nđăng ký, điểm danh, ghi nhận điểm tham gia và gửi thông báo đến sinh viên tham gia. Bên",
+      "token_count": 560,
+      "score": 0.852273,
+      "label": "AI"
+    }
+  ],
+  "processing_time_seconds": 0.75,
+  "chunk_window": 650,
+  "chunk_overlap": 150
+}

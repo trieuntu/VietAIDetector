@@ -1,0 +1,29 @@
+{
+  "document_id": "e2e_docx",
+  "document_name": "example_native_text.docx",
+  "total_chunks": 2,
+  "ai_chunk_count": 2,
+  "ai_percentage": 100.0,
+  "applied_threshold": 0.9279661178588868,
+  "applied_mode": "Youden's J",
+  "final_decision": "AI-generated",
+  "chunk_details": [
+    {
+      "chunk_index": 1,
+      "text": "ĐỀ TÀI ĐỒ ÁN TỐT NGHIỆP\nXÂY DỰNG HỆ THỐNG GIÁM SÁT VÀ ĐÁNH GIÁ LÀM VIỆC NHÓM\nCHO TRƯỜNG ĐẠI HỌC NHA TRANG\nThông tin sinh viên thực hiện:\nTrong quá trình học tập tại trường đại học, sinh viên thường xuyên phải tham gia các hoạt động học nhóm, làm bài tập lớn, đồ án môn học và đồ án tốt nghiệp. Việc quản lý công việc học tập hiện nay chủ yếu được thực hiện thông qua các công cụ rời rạc như mạng xã hội, ứng dụng nhắn tin hoặc ghi chú cá nhân, dẫn đến khó theo dõi tiến độ, thiếu sự phân công rõ ràng và khó tổng hợp kết quả làm việc nhóm.\nXuất phát từ thực tế đó, việc xây dựng một website quản lý công việc học tập dành cho sinh viên trường Đại học Nha Trang là cần thiết. Hệ thống giúp sinh viên tổ chức công việc, phân công nhiệm vụ, theo dõi tiến độ và tăng hiệu quả làm việc nhóm trong học tập.\nXây dựng một ứng dụng web hỗ trợ sinh viên quản lý và phân công công việc làm việc nhóm, phục vụ cho học nhóm, bài tập lớn và đồ án môn học tại Trường Đại học Nha Trang.\nĐối với sinh viên: Hỗ trợ sinh viên tổ chức, phân công và theo dõi tiến độ công việc nhóm trong quá trình học tập và làm đồ án, giúp nâng cao tinh thần trách nhiệm và hiệu quả làm việc nhóm.\nĐối với giảng viên: Hỗ trợ giảng viên giám sát quá trình làm việc nhóm của sinh viên, theo dõi mức độ tham gia và tiến độ thực hiện của từng thành viên, làm cơ sở cho việc đánh giá kết quả làm việc nhóm một cách khách quan và công bằng.\nVận dụng các kiến thức đã học về phân tích, thiết kế và xây dựng hệ thống thông tin vào một bài toán thực tế.\nRèn luyện kỹ năng phát triển ứng dụng web theo mô hình Client – Server, trong đó frontend giao tiếp với backend thông qua API và dữ liệu được quản lý trên cơ sở dữ liệu.\nXây dựng sản phẩm có tính ứng dụng thực tế, hỗ trợ sinh viên nâng cao hiệu quả làm việc nhóm trong quá trình học tập.\nKhảo sát nhu cầu quản lý công việc làm việc nhóm của sinh viên, đặc biệt trong các môn học có hoạt động nhóm và đồ án.\nNghiên cứu mô hình hệ thống thông tin quản lý và mô hình Kanban trong quản lý công việc.\nNghiên cứu các phương pháp phân tích, thiết kế hệ thống phần mềm, bao gồm thiết kế chức năng và cơ sở dữ liệu.\nNghiên cứu các công nghệ sử dụng trong đồ án để xây dựng ứng dụng web.\nNghiên cứu thuật toán tracking giống GitHub contribution.\nBackend: Sử dụng ASP.NET Core Web API để cung cấp dữ liệu.\nFrontend: Sử dụng ReactJS gọi API từ Backend, kết hợp thư viện dnd-kit để hỗ trợ thao tác kéo – thả (Drag & Drop) trong quản lý công việc.\nCơ sở dữ liệu: SQL Server.\n2. Về cài đặt và thực nghiệm\na. Yêu cầu chức năng:",
+      "token_count": 650,
+      "score": 0.846774,
+      "label": "AI"
+    },
+    {
+      "chunk_index": 2,
+      "text": " cứu các phương pháp phân tích, thiết kế hệ thống phần mềm, bao gồm thiết kế chức năng và cơ sở dữ liệu.\nNghiên cứu các công nghệ sử dụng trong đồ án để xây dựng ứng dụng web.\nNghiên cứu thuật toán tracking giống GitHub contribution.\nBackend: Sử dụng ASP.NET Core Web API để cung cấp dữ liệu.\nFrontend: Sử dụng ReactJS gọi API từ Backend, kết hợp thư viện dnd-kit để hỗ trợ thao tác kéo – thả (Drag & Drop) trong quản lý công việc.\nCơ sở dữ liệu: SQL Server.\n2. Về cài đặt và thực nghiệm\na. Yêu cầu chức năng:\nHệ thống cho phép đăng ký và đăng nhập đối với các đối tượng người dùng như sinh viên và giảng viên.\nPhân quyền người dùng theo các vai trò khác nhau trong hệ thống.\nQuản lý nhóm làm việc, nhóm học tập hoặc nhóm thực hiện đồ án.\nQuản lý công việc trong nhóm, bao gồm tạo công việc, cập nhật trạng thái và theo dõi tiến độ thực hiện.\nHỗ trợ trao đổi thông tin thông qua bình luận (comment) gắn với từng công việc.\nThống kê và theo dõi tiến độ thực hiện công việc của nhóm.\nQuản lý thông tin cá nhân của người dùng (xem và chỉnh sửa).\nIn/xuất báo cáo kết quả làm việc nhóm.\nHỗ trợ trợ lý ảo trong quá trình làm đề tài nhóm.\nĐề xuất tỉ lệ đóng góp.\nb. Yêu cầu phi chức năng:\nGiao diện thân thiện, dễ sử dụng, phù hợp với sinh viên.\nHệ thống hoạt động ổn định, phản hồi nhanh.\nĐảm bảo an toàn và bảo mật dữ liệu người dùng.",
+      "token_count": 355,
+      "score": 0.853333,
+      "label": "AI"
+    }
+  ],
+  "processing_time_seconds": 0.85,
+  "chunk_window": 650,
+  "chunk_overlap": 150
+}

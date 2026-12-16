@@ -1,0 +1,78 @@
+{
+  "stages": {
+    "gradio_live_scanned_pdf": {
+      "scope": "live_gradio_http_upload_and_submit",
+      "uploaded_file": "example_scanned_page1.pdf",
+      "num_chunks_returned": 1,
+      "summary_html_chars": 3446,
+      "pdf_report": {
+        "path": "/content/l4_eval_output/e2e_artifacts/gradio_live_report_scanned_page1.pdf",
+        "size_bytes": 32546,
+        "page_count": 2,
+        "contains_decision": true,
+        "sha256": "c8dd44c325f419898ea275c9765cdc651961c0cc9f8609506e633e5d9a10af0e"
+      },
+      "elapsed_s": 88.0,
+      "peak_gpu_gib_ocr_plus_scorer": 15.81
+    },
+    "programmatic_txt": {
+      "scope": "programmatic_pipeline_preprocess_score_pdf_json",
+      "file": "sample_academic.txt",
+      "source_format": "plain",
+      "cleaned_chars": 477,
+      "total_chunks": 1,
+      "ai_percentage": 0.0,
+      "final_decision": "Human-written",
+      "pdf_report": {
+        "path": "/content/l4_eval_output/e2e_artifacts/report_txt.pdf",
+        "size_bytes": 27599,
+        "page_count": 1,
+        "contains_decision": true,
+        "sha256": "144439072a80791dd9a4f9b5bfa1daf14ab0903a1665a869fe64ffb6ddc771f5"
+      },
+      "json_size_bytes": 1113,
+      "elapsed_s": 0.1
+    },
+    "programmatic_docx": {
+      "scope": "programmatic_pipeline_preprocess_score_pdf_json",
+      "file": "example_native_text.docx",
+      "source_format": "docx",
+      "cleaned_chars": 3340,
+      "total_chunks": 2,
+      "ai_percentage": 100.0,
+      "final_decision": "AI-generated",
+      "pdf_report": {
+        "path": "/content/l4_eval_output/e2e_artifacts/report_docx.pdf",
+        "size_bytes": 34468,
+        "page_count": 2,
+        "contains_decision": true,
+        "sha256": "3487f6cea58df0549bffb88fc4c24a63bbaa1cf6a60e3cf7e648987e48e541e8"
+      },
+      "json_size_bytes": 5688,
+      "elapsed_s": 0.85
+    },
+    "programmatic_pdf_native_2pages": {
+      "scope": "programmatic_pipeline_preprocess_score_pdf_json",
+      "file": "example_thesis_native_pages1_2.pdf",
+      "source_format": "pdf_native",
+      "cleaned_chars": 3912,
+      "total_chunks": 2,
+      "ai_percentage": 50.0,
+      "final_decision": "Human-written but contains AI-generated parts",
+      "pdf_report": {
+        "path": "/content/l4_eval_output/e2e_artifacts/report_pdf_native_2pages.pdf",
+        "size_bytes": 35170,
+        "page_count": 2,
+        "contains_decision": true,
+        "sha256": "90d7762e8af73e76b0611b22c270c7cf56c2e2a8f5e93d55dfb140120c35fcb4"
+      },
+      "json_size_bytes": 6612,
+      "elapsed_s": 0.75
+    }
+  },
+  "model_revisions": {
+    "observer": "e5dd0ad1a5eed58e077c1b799f1d54790b40a507",
+    "performer": "3b11fad96d853b78f2fecc76f13aedb381b02d5a"
+  },
+  "peak_scorer_gpu_gib": 15.81
+}

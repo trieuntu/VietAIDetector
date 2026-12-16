@@ -1,0 +1,12 @@
+# Unified NVIDIA L4 (CUDA 12.8) dependency constraints matching Section 3.6 of the manuscript
+# Tested together with official VietAIDetector requirements.txt:
+#   python -m pip install --no-cache-dir torch==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cu128
+#   python -m pip install --no-cache-dir -r requirements.txt -c constraints_l4_cu128.txt
+torch==2.8.0
+torchvision==0.23.0
+transformers==4.39.3
+tokenizers==0.15.2
+accelerate==0.29.3
+numpy==1.26.4
+Pillow==10.4.0
+gradio>=4.0,<5.0

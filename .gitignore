@@ -22,3 +22,29 @@ benchmarks/plot_comparison.py
 
 # Temporary evaluation outputs
 benchmarks/results/
+
+# Graphviz exports (regenerate with bash diagram/generate_diagrams.sh)
+/diagram/architecture.pdf
+/diagram/architecture.eps
+/diagram/architecture.png
+/diagram/architecture.svg
+
+# Local downloaded Tesseract language data
+.local/
+
+# Local credentials and execution artifacts
+.env
+.env.*
+!.env.example
+*.log
+*.part
+*.tmp
+*.bak
+/benchmarks/faidset_academic_3000/results_pilot/
+/benchmarks/faidset_academic_3000/results_full/
+/benchmarks/faidset_academic_3000/l4_eval_output/
+
+# Local assistant configuration
+.codex/
+.gemini/
+.claude/

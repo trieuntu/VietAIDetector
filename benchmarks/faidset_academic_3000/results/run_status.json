@@ -1,0 +1,10 @@
+{
+  "mode": "full",
+  "status": "complete",
+  "complete": true,
+  "scored_count": 3000,
+  "unique_id_count": 3000,
+  "expected_count": 3000,
+  "missing_count": 0,
+  "elapsed_s": 666.88
+}

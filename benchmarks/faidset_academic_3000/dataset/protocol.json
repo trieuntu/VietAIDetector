@@ -1,0 +1,79 @@
+{
+  "source_dataset": "ngocminhta/FAIDSet (test.jsonl)",
+  "license": "MIT",
+  "paper": "FAID: Fine-Grained AI-Generated Text Detection Using Multi-Task Auxiliary and Multi-Level Contrastive Learning (EACL 2026)",
+  "preprocessing": "Exact 3-step VietAIDetector pipeline: DEHYPHEN_RE -> filter_paragraphs -> normalize -> join(\\n)",
+  "language_filter": "NFC + casefold Vietnamese diacritic ratio > 0.04 (raw text unmodified for scoring)",
+  "input_sha256": "e6a4ce60a231a87bf4305312dc9dbd2625d93c30cd2c96f82b65e95047ccef4b",
+  "tokenizer_sha256": "e5d0981153b0fa9014832a2395bd81f4c6036e9df9ce64ee79241e53e2326130",
+  "seed": 20261209,
+  "diacritic_threshold": 0.04,
+  "min_tokens": 64,
+  "total_selected": 3000,
+  "length_balanced_25tok_per_class": 409,
+  "pilot_count": 30,
+  "audit": {
+    "eligible_LLM-generated": 1319,
+    "eligible_human-written": 1244,
+    "eligible_human–LLM collaborative": 2319,
+    "excluded_duplicate_preprocessed": 1,
+    "excluded_empty_after_preprocess": 1,
+    "excluded_non_vi": 5635,
+    "excluded_short_LLM-generated": 1,
+    "excluded_short_human-written": 719,
+    "excluded_short_human–LLM collaborative": 1266,
+    "total_test_rows": 12505,
+    "vi_rows": 6870
+  },
+  "class_summary": {
+    "human-written": {
+      "count": 1000,
+      "by_model": {
+        "human": 1000
+      },
+      "tokens_min": 64,
+      "tokens_median": 141.5,
+      "tokens_mean": 180.54,
+      "tokens_max": 1489,
+      "count_100_400_tokens": 655,
+      "count_gt_650_tokens": 6
+    },
+    "LLM-generated": {
+      "count": 1000,
+      "by_model": {
+        "deepseek": 250,
+        "gemini": 250,
+        "gpt": 250,
+        "llama": 250
+      },
+      "tokens_min": 100,
+      "tokens_median": 196.0,
+      "tokens_mean": 211.58,
+      "tokens_max": 574,
+      "count_100_400_tokens": 984,
+      "count_gt_650_tokens": 0
+    },
+    "human–LLM collaborative": {
+      "count": 1000,
+      "by_model": {
+        "deepseek": 250,
+        "gemini": 250,
+        "gpt": 250,
+        "llama": 250
+      },
+      "tokens_min": 64,
+      "tokens_median": 117.0,
+      "tokens_mean": 145.8,
+      "tokens_max": 1289,
+      "count_100_400_tokens": 586,
+      "count_gt_650_tokens": 2
+    }
+  },
+  "outputs": {
+    "faidset_vi_3000_sha256": "452e9b258e7e9d486a8d44aa4917637bf189c2ad9fca846894833fef89f6fd69",
+    "manifest_sha256": "336cbe53407cfaf64724db31c6654222de02982d1c1951eaa1db3370d5852406",
+    "pilot_30_ids_sha256": "279398b3f9311ca03aec649f50662669a74198b9491e4255982a1b8f7f6055be",
+    "length_balanced_ids_sha256": "179105befee36718411c11d63ad0a5de606dc8303d2ff3d989a32efcf0c1ed32",
+    "vi_filter_audit_sample_sha256": "04dce9bc9ad9f87eb411c2619b76ff4ab35c6d053c7b6ef62781516671e9d868"
+  }
+}
