@@ -1,0 +1,17 @@
+{
+  "commit": "1f861ed5ef741694aa559260c932b3fdcd7b2f39",
+  "tree": "ecab8ba22715365c2938d916ee1ea7ffa3a08262",
+  "hardware": "NVIDIA L4, 23034 MiB, 580.82.07",
+  "models": [
+    {
+      "path": "hub/models--vinai--PhoGPT-4B/snapshots/e5dd0ad1a5eed58e077c1b799f1d54790b40a507/pytorch_model.bin",
+      "sha": "05fe42743ffda3b8e020d1f73140cf95aed7361c7e2d908d909406c15c47ac62",
+      "size": 7376279965
+    },
+    {
+      "path": "hub/models--vinai--PhoGPT-4B-Chat/snapshots/3b11fad96d853b78f2fecc76f13aedb381b02d5a/pytorch_model.bin",
+      "sha": "419fcea28bab9c65d6ea470d7813ca768e0f2a41d88d740ecef06e743541141f",
+      "size": 7376279965
+    }
+  ]
+}

@@ -157,7 +157,7 @@ VietAIDetector/
 
 ## Detection Thresholds (Recalibrated August 2026)
 
-Centralized in [`config/settings.py`](../config/settings.py) ($\text{Score} < \text{threshold} \implies \text{AI}$, $\text{Score} \ge \text{threshold} \implies \text{Human}$):
+Centralized in [`config/settings.py`](https://github.com/trieuntu/VietAIDetector/blob/1f861ed5ef741694aa559260c932b3fdcd7b2f39/config/settings.py) ($\text{Score} < \text{threshold} \implies \text{AI}$, $\text{Score} \ge \text{threshold} \implies \text{Human}$):
 
 | Mode (`THRESHOLD_MODES`) | Constant | Value | Description |
 |---|---|---|---|

@@ -613,7 +613,7 @@ Documents in the intermediate range ($0\% < P_\text{AI} \leq 50\%$) correspond t
 
 ### 4.6 Detection Thresholds
 
-Detection thresholds are centralized in [`config/settings.py`](../config/settings.py) and were recalibrated in August 2026 on `VietAIDetector-Calibration-News-2026-08`:
+Detection thresholds are centralized in [`config/settings.py`](https://github.com/trieuntu/VietAIDetector/blob/1f861ed5ef741694aa559260c932b3fdcd7b2f39/config/settings.py) and were recalibrated in August 2026 on `VietAIDetector-Calibration-News-2026-08`:
 
 - **Classification rule**:
   $$\text{Label}(\text{chunk}) = \begin{cases} \text{AI-generated} & \text{if } \text{score} < \text{threshold} \\ \text{Human-written} & \text{if } \text{score} \ge \text{threshold} \end{cases}$$
@@ -1151,7 +1151,7 @@ def analyze(filename: str, content: bytes) -> dict:
 
 ## Supplementary benchmark reproduction
 
-See [Human-News-60](../benchmarks/human_news_60/README.md) for the frozen dataset, source manifest, tested text-scoring environment and archived results. From the repository root, validate inputs and recorded metrics before GPU inference.
+See [Human-News-60](https://github.com/trieuntu/VietAIDetector/blob/1f861ed5ef741694aa559260c932b3fdcd7b2f39/benchmarks/human_news_60/README.md) for the frozen dataset, source manifest, tested text-scoring environment and archived results. From the repository root, validate inputs and recorded metrics before GPU inference.
 
 ```bash
 python -B benchmarks/human_news_60/run_benchmark.py --dataset benchmarks/human_news_60/dataset --repo . --validate-only

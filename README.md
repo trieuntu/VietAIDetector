@@ -21,6 +21,7 @@
   - [Web UI](#web-ui)
   - [Programmatic API](#programmatic-api)
 - [Deployment on Kaggle T4×2](#deployment-on-kaggle-t42)
+- [Tested installation and verification on one NVIDIA L4](#tested-installation-and-verification-on-one-nvidia-l4)
 - [Model Architecture](#model-architecture)
 - [Detection Thresholds](#detection-thresholds)
 - [Project Structure](#project-structure)
@@ -112,6 +113,8 @@ For the full mathematical derivation, see [DEVELOPER_MANUAL.md § 4 — Mathemat
 
 ## Installation
 
+For the tested Colab environment, start with the [single-L4 instructions](#tested-installation-and-verification-on-one-nvidia-l4).
+
 ```bash
 # 1. Clone the repository
 git clone https://github.com/trieuntu/VietAIDetector.git
@@ -137,6 +140,7 @@ export FONT_PATH="/tmp/NotoSans-Regular.ttf"  # Auto-downloaded if not set
 > For single-column printed Vietnamese scanned PDFs, VietAIDetector uses Tesseract 5 on CPU with Vietnamese [`tessdata_best`](https://github.com/tesseract-ocr/tessdata_best/blob/main/vie.traineddata) (`-l vie --oem 1 --psm 6`) by default:
 >
 > ```bash
+> sudo apt-get install -y tesseract-ocr  # Debian or Ubuntu
 > mkdir -p .local/tessdata
 > curl -fL https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/main/vie.traineddata -o .local/tessdata/vie.traineddata
 > tesseract --tessdata-dir .local/tessdata --list-langs
@@ -205,16 +209,84 @@ The script installs dependencies, downloads the NotoSans font, verifies GPU avai
 
 ---
 
-### Verify a release on one NVIDIA L4
+## Tested installation and verification on one NVIDIA L4
 
-Use a clean checkout of the commit under review, an isolated Python 3.12 environment with the GPU dependencies, and authorized access to both PhoGPT models. Install Tesseract and the Vietnamese model as described above. Leave `VIETAIDETECTOR_OCR` unset. Use an independently recorded 40-character commit SHA for `RELEASE_SHA`.
+The [tested commit](https://github.com/trieuntu/VietAIDetector/tree/1f861ed5ef741694aa559260c932b3fdcd7b2f39) ran on one 24 GB NVIDIA L4 in Google Colab with driver 580.82.07, Python 3.12.3, PyTorch 2.8.0+cu128, CUDA 12.8, Transformers 4.39.3, Gradio 4.44.1 and Tesseract 5.3.4. Tesseract ran on the CPU. Both PhoGPT models used the same GPU in `bfloat16`.
+
+### Reproduce the recorded run
+
+Start in an empty directory on a Debian or Ubuntu system with Git, curl, Python 3.12, venv and a compatible NVIDIA driver. Run the following blocks in one Bash shell. On Colab, combine them in one `%%bash` cell. Obtain access to [PhoGPT-4B](https://huggingface.co/vinai/PhoGPT-4B) and [PhoGPT-4B-Chat](https://huggingface.co/vinai/PhoGPT-4B-Chat) and provide a read token as the environment variable `HF_TOKEN` through a secret manager.
+
+**1. Install the application and Vietnamese OCR data.** The commands check out the exact revision tested on L4. The verifier checks the SHA-256 digest of `vie.traineddata`.
 
 ```bash
-python benchmarks/verify_release_e2e_l4.py --expected-commit "$RELEASE_SHA" \
-  --output-dir "$(mktemp -d)"
+set -e
+git clone https://github.com/trieuntu/VietAIDetector.git
+cd VietAIDetector
+RELEASE_SHA=1f861ed5ef741694aa559260c932b3fdcd7b2f39
+git checkout --detach "$RELEASE_SHA"
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install torch==2.8.0 torchvision==0.23.0 \
+  --index-url https://download.pytorch.org/whl/cu128
+python -m pip install -r requirements.txt \
+  -c benchmarks/faidset_academic_3000/constraints_l4_cu128.txt \
+  huggingface_hub==0.36.2 gradio==4.44.1 fastapi==0.115.2
+sudo apt-get update
+sudo apt-get install -y tesseract-ocr
+mkdir -p .local/tessdata
+curl -fsSL https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/main/vie.traineddata \
+  -o .local/tessdata/vie.traineddata
+tesseract --version
 ```
 
-The verifier checks the installed language model, runs the application tests, uploads a scan to a local Gradio server and checks the HTML and PDF warnings. It also verifies that mixed and repetitive inputs stop before scoring. Archive the resulting `release_e2e_summary.json` outside the checkout. This check does not rerun the FAIDSet experiment.
+**2. Prepare the two model snapshots.** A fresh cache keeps the pinned revisions separate from existing downloads. Each local `main` reference points to the snapshot that the application will load offline.
+
+```bash
+export HF_HOME=$(mktemp -d)
+unset HF_HUB_CACHE TRANSFORMERS_CACHE HF_HUB_OFFLINE TRANSFORMERS_OFFLINE
+cache_model() {
+  hf download "vinai/$1" --revision "$2" \
+    --include '*.json' '*.py' 'pytorch_model.bin'
+  refs="$HF_HOME/hub/models--vinai--$1/refs"
+  mkdir -p "$refs"
+  printf '%s' "$2" > "$refs/main"
+}
+cache_model PhoGPT-4B e5dd0ad1a5eed58e077c1b799f1d54790b40a507
+cache_model PhoGPT-4B-Chat 3b11fad96d853b78f2fecc76f13aedb381b02d5a
+```
+
+**3. Run the [verifier](benchmarks/verify_release_e2e_l4.py).** Keep the checkout clean and write results to a new directory outside it. `MPLBACKEND=Agg` avoids the dependency on Colab's inline plotting backend in the isolated environment.
+
+```bash
+unset HF_TOKEN VIETAIDETECTOR_OCR VIETAIDETECTOR_TESSDATA
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 MPLBACKEND=Agg
+export GRADIO_ANALYTICS_ENABLED=False TOKENIZERS_PARALLELISM=false
+out=$(mktemp -d)
+echo "Verification output: $out"
+python benchmarks/verify_release_e2e_l4.py \
+  --expected-commit "$RELEASE_SHA" --output-dir "$out"
+cat "$out/release_e2e_summary.json"
+```
+
+### Expected results
+
+The verifier checks dependencies and runs the application tests. It then uploads page 1 of `examples/example_scanned.pdf` to a local Gradio server using Youden's J, a 650-token window and a 150-token overlap. It checks the OCR warning in both the HTML summary and the downloaded `report_scanned_tesseract_1p.pdf`. The mixed PDF and repetitive scan must both stop before scoring. The FAIDSet benchmark runs separately.
+
+| Check at `1f861ed` | Recorded result |
+|---|---|
+| Dependency and application checks | No broken dependencies, 108 tests passed, one deprecation warning |
+| Scan upload through PDF download, including initial model loading | 11.91 s, one chunk, OCR warning in HTML and the two-page PDF |
+| Mixed PDF and repetitive scan | Both blocked, zero scorer calls for each |
+| Full verification after setup | 33.20 s, 13.877 GiB peak GPU memory allocated by PyTorch |
+
+Compare the checks and outcomes across runs. Timings, memory usage and generated PDF hashes may vary. The following records were added after the tested commit and are available in the checkout containing this README.
+
+- [Verification summary](benchmarks/release_verification/1f861ed/release_e2e_summary.json)
+- [Installed Python package versions](benchmarks/release_verification/1f861ed/requirements-lock.txt)
+- [Git revision, GPU, model snapshots and weight hashes](benchmarks/release_verification/1f861ed/provenance.json)
+
+---
 
 ## Model Architecture
 

@@ -1,0 +1,76 @@
+{
+  "app_version": "1.2.0",
+  "git_commit": "1f861ed5ef741694aa559260c932b3fdcd7b2f39",
+  "ocr_backend": "tesseract",
+  "default_mode": "Youden's J",
+  "chunk_window": 650,
+  "chunk_overlap": 150,
+  "versions": {
+    "python": "3.12.3",
+    "torch": "2.8.0+cu128",
+    "transformers": "4.39.3",
+    "gradio": "4.44.1",
+    "tesseract_first_line": "tesseract 5.3.4"
+  },
+  "vie_traineddata": {
+    "sha256": "b6b49293d95d0b6dbd8780174627e82c75be957b6f4ed9862155540d6b00bb45",
+    "sha256_match": true,
+    "filename": "vie.traineddata"
+  },
+  "gpu": {
+    "device_name": "NVIDIA L4",
+    "cuda": "12.8",
+    "peak_allocated_gib": 13.877
+  },
+  "checks": {
+    "pip_check": {
+      "cmd": [
+        "/content/ve2e_1f861ed/release_env/bin/python",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "returncode": 0,
+      "elapsed_s": 0.42,
+      "stdout_tail": "No broken requirements found.\n",
+      "stderr_tail": ""
+    },
+    "pytest": {
+      "cmd": [
+        "/content/ve2e_1f861ed/release_env/bin/python",
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "returncode": 0,
+      "elapsed_s": 9.04,
+      "stdout_tail": "........................................................................ [ 66%]\n....................................                                     [100%]\n=============================== warnings summary ===============================\n../release_env/lib/python3.12/site-packages/fitz/__init__.py:17\n  /content/ve2e_1f861ed/release_env/lib/python3.12/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.\n    warnings.warn(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n108 passed, 1 warning in 7.42s\n",
+      "stderr_tail": ""
+    },
+    "live_gradio_scanned_tesseract": {
+      "file": "scanned_page1.pdf",
+      "num_chunks": 1,
+      "html_has_ocr_warning": true,
+      "pdf_has_ocr_warning": true,
+      "pdf_pages": 2,
+      "pdf_size_bytes": 33431,
+      "pdf_sha256": "d310fc5e7f10ab7a6cbb7f0b412e791df57aefbcc79ef8f04fbf4779fca531a2",
+      "elapsed_s": 11.91
+    },
+    "live_gradio_mixed_pdf_safeguard": {
+      "file": "mixed_native_plus_scanned.pdf",
+      "blocked": true,
+      "reason": "Mixed native and scanned/image-only content detected on page(s) 2.",
+      "elapsed_s": 0.09,
+      "scorer_calls": 0
+    },
+    "live_gradio_repetitive_scan_safeguard": {
+      "file": "repetitive_scanned.pdf",
+      "blocked": true,
+      "reason": "Inconclusive OCR on page 1 (repeated text).",
+      "elapsed_s": 6.61,
+      "scorer_calls": 0
+    }
+  },
+  "total_elapsed_s": 33.2
+}
