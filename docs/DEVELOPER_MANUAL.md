@@ -666,30 +666,16 @@ The application is accessible at `http://localhost:7860`. With `share=True` in `
 
 VietAIDetector is optimized for Kaggle T4x2 (2x NVIDIA T4, 15 GB VRAM each).
 
-**Steps:**
-1. Create a new Kaggle Notebook
-2. **Settings → Accelerator**: select `GPU T4 x2`
-3. **Settings → Internet**: enable
-4. Upload `VietAIDetector/` folder to `/kaggle/working/`
-5. In the first code cell, run:
+Follow the [Kaggle setup instructions](https://github.com/trieuntu/VietAIDetector#deployment-on-kaggle-t42) to enable GPU and Internet access and load `HF_TOKEN` from Kaggle Secrets before running `run_kaggle.sh`. The script installs dependencies, checks Vietnamese Tesseract data, prepares the report font and checks the GPUs before starting Gradio.
 
-```bash
-!bash /kaggle/working/VietAIDetector/run_kaggle.sh
-```
-
-The `run_kaggle.sh` script performs five actions automatically:
-1. Sets performance environment variables (`TORCHDYNAMO_DISABLE`, `TOKENIZERS_PARALLELISM`, `TRANSFORMERS_NO_ADVISORY_WARNINGS`)
-2. Installs all dependencies: `pip install -q -r requirements.txt`
-3. Downloads NotoSans font to `/tmp/NotoSans-Regular.ttf`
-4. Verifies GPU count and VRAM
-5. Launches `python3 app.py`
+Gradio 4.44.1 expects a numeric IP from its share server discovery API. The application connects directly to `gradio-live.com:7000` and uses HTTPS for the public link. Set `GRADIO_SHARE_SERVER_ADDRESS` to override the server with a trusted HTTPS-capable endpoint in `host:port` format.
 
 ### 5.4 Environment Variables Reference
 
 | Variable | Required | Default | Description |
 |----------|----------|---------|-------------|
 | `VIETAIDETECTOR_OCR` | Optional | `"tesseract"` | OCR backend for scanned PDFs: `"tesseract"` (default, CPU) or `"vintern"` (optional GPU VLM). |
-| `HF_TOKEN` | Optional | `None` | HuggingFace API token. Required if PhoGPT models are gated. |
+| `HF_TOKEN` | Optional | `None` | Hugging Face read token for both gated PhoGPT models. An authenticated local login also works. |
 | `FONT_PATH` | Optional | `/tmp/NotoSans-Regular.ttf` | Path to NotoSans TTF font. Auto-downloaded if not present. |
 | `TORCHDYNAMO_DISABLE` | Optional | unset | Set to `1` to disable TorchDynamo compilation (improves stability). |
 | `TOKENIZERS_PARALLELISM` | Optional | unset | Set to `false` to prevent tokenizer deadlocks in multi-threaded environments. |

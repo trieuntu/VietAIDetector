@@ -3,6 +3,7 @@
 # Usage: !bash /kaggle/working/VietAIDetector/run_kaggle.sh
 
 set -e  # Exit on error
+cd "$(dirname "$0")"
 
 echo "============================================="
 echo "  VietAIDetector — Kaggle Setup Script"
@@ -13,6 +14,12 @@ echo "[1/6] Configuring environment variables..."
 export TORCHDYNAMO_DISABLE=1
 export TOKENIZERS_PARALLELISM=false
 export TRANSFORMERS_NO_ADVISORY_WARNINGS=1
+export MPLBACKEND="${MPLBACKEND:-Agg}"
+export GRADIO_ANALYTICS_ENABLED="${GRADIO_ANALYTICS_ENABLED:-False}"
+if [ -z "${HF_TOKEN:-}" ]; then
+    echo "HF_TOKEN is unset. For a first download, enable HF_TOKEN in Kaggle Secrets"
+    echo "and load it before launching this script (see README)."
+fi
 
 # Step 2: Install Dependencies
 echo "[2/6] Installing Python dependencies..."
@@ -20,7 +27,7 @@ pip install -q -r requirements.txt
 
 # Step 3: Verify/Install Tesseract OCR & Vietnamese tessdata_best
 echo "[3/6] Checking Tesseract OCR and Vietnamese language data..."
-TESSDATA_DIR="/kaggle/working/VietAIDetector/.local/tessdata"
+TESSDATA_DIR="$PWD/.local/tessdata"
 TESSDATA_FILE="$TESSDATA_DIR/vie.traineddata"
 EXPECTED_SHA256="b6b49293d95d0b6dbd8780174627e82c75be957b6f4ed9862155540d6b00bb45"
 if ! command -v tesseract >/dev/null 2>&1; then
@@ -69,9 +76,7 @@ if n < 2:
 # Step 6: Launch Application
 echo "[6/6] Launching VietAIDetector..."
 echo "============================================="
-echo "  Loading PhoGPT-4B models..."
-echo "  (First run will take ~3-5 minutes to download)"
+echo "  PhoGPT models load on first analysis. Keep the public link private."
 echo "============================================="
 
-cd /kaggle/working/VietAIDetector
-python3 app.py
+exec python3 -u app.py

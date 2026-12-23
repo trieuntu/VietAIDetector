@@ -195,17 +195,25 @@ For the full API reference, see [DEVELOPER_MANUAL.md § 6 — Usage Guide](docs/
 
 ## Deployment on Kaggle T4×2
 
-1. Create a new Kaggle Notebook
-2. **Settings → Accelerator**: select `GPU T4 x2`
-3. **Settings → Internet**: enable
-4. Upload the `VietAIDetector/` folder to `/kaggle/working/`
-5. In the first code cell, run:
+1. Enable **Internet** and select **GPU T4 x2** in the notebook settings.
+2. Obtain access to [PhoGPT-4B](https://huggingface.co/vinai/PhoGPT-4B) and [PhoGPT-4B-Chat](https://huggingface.co/vinai/PhoGPT-4B-Chat). In **Add-ons → Secrets**, save a [Hugging Face read token](https://huggingface.co/settings/tokens) as `HF_TOKEN` and enable it for this notebook.
+3. Clone the repository once, or upload it to `/kaggle/working/VietAIDetector`.
 
-```bash
+```python
+!git clone https://github.com/trieuntu/VietAIDetector.git /kaggle/working/VietAIDetector
+```
+
+4. Run this cell at the start of each session. Keep the token out of notebook code and output.
+
+```python
+import os
+from kaggle_secrets import UserSecretsClient
+
+os.environ["HF_TOKEN"] = UserSecretsClient().get_secret("HF_TOKEN").strip()
 !bash /kaggle/working/VietAIDetector/run_kaggle.sh
 ```
 
-The script installs dependencies, downloads the NotoSans font, verifies GPU availability, and launches the Gradio app. A public Gradio URL is printed to the console upon startup.
+Open the public HTTPS link printed by Gradio. Anyone with the link can use the app. The first analysis downloads the models. If it returns 401, check both model permissions and restart the app after loading the secret.
 
 ---
 
