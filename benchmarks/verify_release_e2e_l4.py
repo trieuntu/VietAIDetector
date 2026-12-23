@@ -193,7 +193,7 @@ def _submit_file_live_gradio(
         join = client.post(
             f"{base_url}/queue/join",
             json={
-                "data": ["", file_payload, mode, window, overlap],
+                "data": ["", file_payload, mode, window, overlap, "tesseract"],
                 "event_data": None,
                 "fn_index": 0,
                 "trigger_id": None,

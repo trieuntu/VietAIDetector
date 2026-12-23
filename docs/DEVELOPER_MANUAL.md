@@ -32,7 +32,7 @@
 
 **VietAIDetector** is an open-source software tool designed specifically for detecting AI-generated Vietnamese text using a zero-shot scoring approach. The system builds upon the *VietBinoculars* and *Binoculars* algorithmic frameworks, computing the ratio of *Perplexity* (PPL) to *Cross-Perplexity* (X-PPL) between two PhoGPT-4B language models — a base model acting as the observer and a chat-tuned model acting as the performer. A low PPL/X-PPL score indicates AI-generated text, whereas a higher score indicates human-written text.
 
-The software provides a production-ready Gradio web interface that accepts inputs ranging from raw text to common document formats (`.docx`, `.pdf`, `.txt`), including scanned (image-based) documents processed via an integrated CPU-based Vietnamese Tesseract OCR pipeline (with optional `Vintern-1B-v2` VLM fallback via `VIETAIDETECTOR_OCR=vintern`) and page-level scan quality and mixed-content PDF safeguards. To overcome the context size limitations of the underlying language models, VietAIDetector implements a configurable sliding-window chunking mechanism with short-trailing-chunk post-processing, enabling full-length analysis of exceptionally long documents without sequence truncation or feature dilution. Chunk-level scores are aggregated into a document-level verdict using a majority-voting strategy ($P_{\text{AI}}$) alongside transparent, color-coded chunk highlights.
+The software provides a production-ready Gradio web interface that accepts inputs ranging from raw text to common document formats (`.docx`, `.pdf`, `.txt`), including scanned (image-based) documents processed via an integrated CPU-based Vietnamese Tesseract OCR pipeline (with optional `Vintern-1B-v2` VLM option in Advanced Settings) and page-level scan quality and mixed-content PDF safeguards. To overcome the context size limitations of the underlying language models, VietAIDetector implements a configurable sliding-window chunking mechanism with short-trailing-chunk post-processing, enabling full-length analysis of exceptionally long documents without sequence truncation or feature dilution. Chunk-level scores are aggregated into a document-level verdict using a majority-voting strategy ($P_{\text{AI}}$) alongside transparent, color-coded chunk highlights.
 
 Users can select optimal detection thresholds calibrated for Youden's $J$ ($J = \text{TPR} - \text{FPR}$), high precision (Closest Point on ROC), or minimized false alarms ($\text{TPR@0.05FPR}$), which is critical for high-stakes academic and legal contexts. Upon completion, the system generates a downloadable, color-coded PDF report embedding full configuration metadata for auditability and provides structured JSON serialization for downstream NLP pipelines. The system is optimized for dual-GPU environments (e.g., Kaggle T4×2, 32 GB VRAM total) and includes comprehensive unit test coverage for all non-GPU components.
 
@@ -524,7 +524,8 @@ _report_gen = PDFReportGenerator()
 
 Models are **not** initialized at import time, avoiding GPU memory allocation during testing or CPU-only environments.
 
-**`_run_detection(text, file_obj, mode, window, overlap, progress)`**  
+**`_run_detection(text, file_obj, mode, window, overlap, ocr_backend, progress)`**
+
 Main backend handler triggered on form submission:
 
 | Step | Progress | Action |
@@ -543,7 +544,7 @@ Builds the Gradio UI using the `Soft` theme with `Inter` (Google Font). Key UI c
 - `gr.Textbox` — direct text input (pre-loaded with a Vietnamese sample text)
 - `gr.File` — file upload (`.docx`, `.pdf`, `.txt`)
 - `gr.Dropdown` — detection mode selector (Youden / Closest Point / Low FPR)
-- `gr.Accordion("Advanced Settings")` — Chunk Window (100–768) and Overlap (0–500) sliders
+- `gr.Accordion("Advanced Settings")` — OCR engine selector, Chunk Window (100–768) and Overlap (0–500) sliders
 - `gr.Button("Analyze")` / `gr.ClearButton("Clear")`
 - `gr.HTML` — summary result card with progress bar and metrics grid
 - `gr.Dataframe` — chunk-level detail table (scrollable, 420px max height)
@@ -711,6 +712,7 @@ Navigate to `http://localhost:7860` after launching.
 | Low FPR (Fewer False Alarms) | `FPR_THRESHOLD` $\approx 0.8993$ | When false accusations are costly (e.g., academic proceedings) |
 
 **Advanced Settings:**
+- **OCR engine for scanned PDFs**: Tesseract (CPU) is selected by default unless `VIETAIDETECTOR_OCR=vintern`. Each request uses its own selection. Vintern-1B-v2 loads on the first scan that uses it and remains in GPU memory for reuse. Native PDFs, DOCX and plain text do not run OCR.
 - **Chunk Window Size** (100–768 tokens, default: 650): Maximum tokens per analysis window. While PhoGPT-4B supports up to 8192 tokens, this parameter is hard-capped at `MAX_MODEL_TOKENS` (768) to prevent OOM errors on Kaggle T4 GPUs (15GB VRAM) given the $O(N^2)$ attention mechanism. Larger windows provide more context but increase processing time.
 - **Chunk Overlap** (0–500 tokens, default: 150): Token overlap between consecutive windows. Higher overlap reduces boundary artifacts.
 

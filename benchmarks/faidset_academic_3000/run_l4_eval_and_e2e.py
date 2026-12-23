@@ -506,11 +506,15 @@ def submit_file_via_live_gradio(app, file_path: Path, mode: str, window: int, ov
             }
 
             # 2. Submit through Gradio's queue event (fn_index=0 is submit_btn.click in create_app)
+            inputs = ["", file_payload, mode, window, overlap]
+            # The pinned c2eb48b app predates the OCR selector.
+            if len(app.fns[0].inputs) == 6:
+                inputs.append(app.fns[0].inputs[-1].value)
             session_hash = f"e2e{int(time.time())}"
             join = client.post(
                 f"{base_url}/queue/join",
                 json={
-                    "data": ["", file_payload, mode, window, overlap],
+                    "data": inputs,
                     "event_data": None,
                     "fn_index": 0,
                     "trigger_id": None,

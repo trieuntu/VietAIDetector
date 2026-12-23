@@ -146,7 +146,9 @@ export FONT_PATH="/tmp/NotoSans-Regular.ttf"  # Auto-downloaded if not set
 > tesseract --tessdata-dir .local/tessdata --list-langs
 > ```
 >
-> You can alternatively set `VIETAIDETECTOR_TESSDATA` to your `tessdata` directory, or select GPU-based `Vintern-1B-v2` via `VIETAIDETECTOR_OCR=vintern` or `TextNormalizer(ocr_backend="vintern")`. Both OCR backends withhold document predictions when any page yields no readable text or repeats a ten-token sequence at least five times; mixed native/scanned PDFs with image-dominated pages lacking sufficient body text are also paused for completeness review. Always verify OCR transcriptions against the source pages and do not use OCR-derived predictions to assess student work.
+> Set `VIETAIDETECTOR_TESSDATA` to use a different `tessdata` directory. In **Advanced Settings → OCR engine for scanned PDFs**, choose Tesseract (CPU, recommended) or Vintern-1B-v2 (GPU). Vintern loads on the first scan and stays in GPU memory until the app stops. Set `VIETAIDETECTOR_OCR=vintern` to change the initial selection, or use `TextNormalizer(ocr_backend="vintern")` in Python.
+>
+> Both OCR backends withhold document predictions when any page yields no readable text or repeats a ten-token sequence at least five times; mixed native/scanned PDFs with image-dominated pages lacking sufficient body text are also paused for completeness review. Always verify OCR transcriptions against the source pages and do not use OCR-derived predictions to assess student work.
 
 ---
 

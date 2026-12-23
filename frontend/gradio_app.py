@@ -59,6 +59,12 @@ SVG_WARNING = '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" vi
 _scorer = None
 _chunker = None
 _normalizer = TextNormalizer()
+# Share lazy engines, never a mutable per-user selection.
+_OCR_CHOICES = [("Tesseract (CPU)", "tesseract"), ("Vintern-1B-v2 (GPU)", "vintern")]
+_normalizers = {
+    key: _normalizer if key == _normalizer.ocr_backend else TextNormalizer(key)
+    for _, key in _OCR_CHOICES
+}
 _aggregator = ScoreAggregator()
 _report_gen = PDFReportGenerator()
 
@@ -92,6 +98,7 @@ def _run_detection(
     mode: str,
     window: int,
     overlap: int,
+    ocr_backend: str | None = None,
     progress=gr.Progress(),
 ) -> tuple[str, Optional[pd.DataFrame], Optional[str]]:
     """Execute the full detection pipeline.
@@ -100,6 +107,7 @@ def _run_detection(
         text: Raw text input from the textbox.
         file_obj: Uploaded file object (gradio UploadFile) or None.
         mode: Detection mode name (key in THRESHOLD_MODES).
+        ocr_backend: OCR choice for scanned PDFs. Defaults to VIETAIDETECTOR_OCR.
         progress: Gradio progress tracker for loading animation.
 
     Returns:
@@ -118,7 +126,8 @@ def _run_detection(
             document_name = os.path.basename(filepath)
             with open(filepath, "rb") as f:
                 file_bytes = f.read()
-            preprocess_result = _normalizer.preprocess(document_name, file_bytes)
+            normalizer = _normalizers[ocr_backend or _normalizer.ocr_backend]
+            preprocess_result = normalizer.preprocess(document_name, file_bytes)
             source_format = preprocess_result.source_format
         elif text and text.strip():
             preprocess_result = _normalizer.preprocess("input.txt", text)
@@ -462,6 +471,13 @@ def create_app() -> gr.Blocks:
                     info="Youden's J | Closest Point | Low FPR",
                 )
                 with gr.Accordion("Advanced Settings", open=False):
+                    ocr_dropdown = gr.Dropdown(
+                        choices=_OCR_CHOICES,
+                        value=_normalizer.ocr_backend,
+                        label="OCR engine for scanned PDFs",
+                        info="Tesseract is recommended. Vintern loads on first use "
+                             "and needs additional GPU memory.",
+                    )
                     window_slider = gr.Slider(
                         minimum=100, maximum=MAX_MODEL_TOKENS, step=10, value=CHUNK_WINDOW,
                         label="Chunk Window Size",
@@ -542,8 +558,9 @@ def create_app() -> gr.Blocks:
         # Event Handlers
         submit_btn.click(
             fn=_run_detection,
-            inputs=[input_text, input_file, mode_dropdown, window_slider, overlap_slider],
+            inputs=[input_text, input_file, mode_dropdown, window_slider, overlap_slider, ocr_dropdown],
             outputs=[summary_output, chunks_table, pdf_download],
+            concurrency_limit=1,
             show_progress="full",
             api_name=False,
         )
