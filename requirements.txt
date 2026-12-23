@@ -7,7 +7,8 @@ sentencepiece
 
 # Document Processing
 python-docx>=1.1.0
-PyMuPDF>=1.24.0
+# 2.3 changes embedded image names and triggers unnecessary 300 dpi rendering.
+PyMuPDF>=1.24.0,<2.3
 Pillow>=10.0.0
 torchvision>=0.17.0
 timm>=0.9.0

@@ -4,7 +4,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-22c55e)](LICENSE)
 [![arXiv](https://img.shields.io/badge/arXiv-2608.25478-b31b1b?logo=arxiv&logoColor=white)](https://arxiv.org/abs/2608.25478)
 [![Platform](https://img.shields.io/badge/Platform-Kaggle%20T4%C3%972-f9ab00?logo=kaggle&logoColor=white)](https://www.kaggle.com/)
-[![Version](https://img.shields.io/badge/Version-1.2.0-6366f1)](docs/DEVELOPER_MANUAL.md)
+[![Version](https://img.shields.io/badge/Version-1.2.1-6366f1)](docs/DEVELOPER_MANUAL.md)
 
 **Vietnamese AI-generated text detection software** — a zero-shot, end-to-end system based on the *VietBinoculars* algorithm with the PhoGPT-4B model pair.
 
@@ -21,7 +21,7 @@
   - [Web UI](#web-ui)
   - [Programmatic API](#programmatic-api)
 - [Deployment on Kaggle T4×2](#deployment-on-kaggle-t42)
-- [Tested installation and verification on one NVIDIA L4](#tested-installation-and-verification-on-one-nvidia-l4)
+- [Verification on one NVIDIA L4](#verification-on-one-nvidia-l4)
 - [Model Architecture](#model-architecture)
 - [Detection Thresholds](#detection-thresholds)
 - [Project Structure](#project-structure)
@@ -113,7 +113,7 @@ For the full mathematical derivation, see [DEVELOPER_MANUAL.md § 4 — Mathemat
 
 ## Installation
 
-For the tested Colab environment, start with the [single-L4 instructions](#tested-installation-and-verification-on-one-nvidia-l4).
+For Colab, start with the [single-L4 instructions](#verification-on-one-nvidia-l4).
 
 ```bash
 # 1. Clone the repository
@@ -128,8 +128,7 @@ source .venv/bin/activate        # Linux / macOS
 # 3. Install dependencies
 pip install -r requirements.txt
 
-# 4. (Optional) Set environment variables
-export HF_TOKEN="hf_your_token_here"          # HuggingFace token for gated models
+# 4. Load HF_TOKEN from your secret manager before the first download.
 export FONT_PATH="/tmp/NotoSans-Regular.ttf"  # Auto-downloaded if not set
 ```
 
@@ -160,7 +159,7 @@ export FONT_PATH="/tmp/NotoSans-Regular.ttf"  # Auto-downloaded if not set
 python app.py
 ```
 
-Open `http://localhost:7860` in a browser. Paste Vietnamese text (or upload a file), select a detection mode, and click **Analyze**.
+Open `http://localhost:7860` in a browser. The launcher also creates a public link. Keep it private. Paste Vietnamese text (or upload a file), select a detection mode, and click **Analyze**.
 
 ### Programmatic API
 
@@ -199,7 +198,7 @@ For the full API reference, see [DEVELOPER_MANUAL.md § 6 — Usage Guide](docs/
 
 1. Enable **Internet** and select **GPU T4 x2** in the notebook settings.
 2. Obtain access to [PhoGPT-4B](https://huggingface.co/vinai/PhoGPT-4B) and [PhoGPT-4B-Chat](https://huggingface.co/vinai/PhoGPT-4B-Chat). In **Add-ons → Secrets**, save a [Hugging Face read token](https://huggingface.co/settings/tokens) as `HF_TOKEN` and enable it for this notebook.
-3. Clone the repository once, or upload it to `/kaggle/working/VietAIDetector`.
+3. Clone the repository once, or upload it to `/kaggle/working/VietAIDetector`. To test a candidate, check out its full commit SHA before launching the app.
 
 ```python
 !git clone https://github.com/trieuntu/VietAIDetector.git /kaggle/working/VietAIDetector
@@ -219,32 +218,33 @@ Open the public HTTPS link printed by Gradio. Anyone with the link can use the a
 
 ---
 
-## Tested installation and verification on one NVIDIA L4
+## Verification on one NVIDIA L4
 
-The [tested commit](https://github.com/trieuntu/VietAIDetector/tree/1f861ed5ef741694aa559260c932b3fdcd7b2f39) ran on one 24 GB NVIDIA L4 in Google Colab with driver 580.82.07, Python 3.12.3, PyTorch 2.8.0+cu128, CUDA 12.8, Transformers 4.39.3, Gradio 4.44.1 and Tesseract 5.3.4. Tesseract ran on the CPU. Both PhoGPT models used the same GPU in `bfloat16`.
-
-### Reproduce the recorded run
+Use the exact Git revision supplied with the verification record. For a candidate run, set `RELEASE_REF` to the full 40-character commit SHA before running the commands below. After publication, the default reference is the `v1.2.1` tag. The script measures only the default Tesseract workflow. It checks that Vintern-1B-v2 is available in the selector without loading its weights.
 
 Start in an empty directory on a Debian or Ubuntu system with Git, curl, Python 3.12, venv and a compatible NVIDIA driver. Run the following blocks in one Bash shell. On Colab, combine them in one `%%bash` cell. Obtain access to [PhoGPT-4B](https://huggingface.co/vinai/PhoGPT-4B) and [PhoGPT-4B-Chat](https://huggingface.co/vinai/PhoGPT-4B-Chat) and provide a read token as the environment variable `HF_TOKEN` through a secret manager.
 
-**1. Install the application and Vietnamese OCR data.** The commands check out the exact revision tested on L4. The verifier checks the SHA-256 digest of `vie.traineddata`.
+**1. Install the application and Vietnamese OCR data.** Use a fresh checkout and one visible NVIDIA L4. The verifier checks the SHA-256 digest of `vie.traineddata`.
 
 ```bash
 set -e
-git clone https://github.com/trieuntu/VietAIDetector.git
+git clone --no-checkout https://github.com/trieuntu/VietAIDetector.git
 cd VietAIDetector
-RELEASE_SHA=1f861ed5ef741694aa559260c932b3fdcd7b2f39
+RELEASE_SHA=$(git rev-parse --verify "${RELEASE_REF:-refs/tags/v1.2.1}^{commit}")
 git checkout --detach "$RELEASE_SHA"
+echo "Verifying $RELEASE_SHA"
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install torch==2.8.0 torchvision==0.23.0 \
   --index-url https://download.pytorch.org/whl/cu128
 python -m pip install -r requirements.txt \
   -c benchmarks/faidset_academic_3000/constraints_l4_cu128.txt \
-  huggingface_hub==0.36.2 gradio==4.44.1 fastapi==0.115.2
+  huggingface_hub==0.36.2 gradio==4.44.1 fastapi==0.115.2 PyMuPDF==2.2
 sudo apt-get update
 sudo apt-get install -y tesseract-ocr
 mkdir -p .local/tessdata
+export FONT_PATH="$PWD/.local/NotoSans-Regular.ttf"
+curl -fsSL https://raw.githubusercontent.com/notofonts/noto-fonts/main/hinted/ttf/NotoSans/NotoSans-Regular.ttf -o "$FONT_PATH"
 curl -fsSL https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/main/vie.traineddata \
   -o .local/tessdata/vie.traineddata
 tesseract --version
@@ -276,12 +276,20 @@ out=$(mktemp -d)
 echo "Verification output: $out"
 python benchmarks/verify_release_e2e_l4.py \
   --expected-commit "$RELEASE_SHA" --output-dir "$out"
+python -m pip list --format=freeze > "$out/requirements-lock.txt"
+nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv > "$out/gpu.csv"
 cat "$out/release_e2e_summary.json"
 ```
 
-### Expected results
+### Acceptance checks
 
 The verifier checks dependencies and runs the application tests. It then uploads page 1 of `examples/example_scanned.pdf` to a local Gradio server using Youden's J, a 650-token window and a 150-token overlap. It checks the OCR warning in both the HTML summary and the downloaded `report_scanned_tesseract_1p.pdf`. The mixed PDF and repetitive scan must both stop before scoring. The FAIDSet benchmark runs separately.
+
+Keep the summary, environment records and downloaded PDF with the tested SHA outside the repository. Compare functional outcomes across runs. Timings, GPU memory use and PDF hashes can vary.
+
+### Historical verification for v1.2.0
+
+The following measurements apply only to [commit `1f861ed`](https://github.com/trieuntu/VietAIDetector/tree/1f861ed5ef741694aa559260c932b3fdcd7b2f39). That run used one 24 GB NVIDIA L4 in Colab, Python 3.12.3, PyTorch 2.8.0+cu128, Gradio 4.44.1 and Tesseract 5.3.4.
 
 | Check at `1f861ed` | Recorded result |
 |---|---|
@@ -289,8 +297,6 @@ The verifier checks dependencies and runs the application tests. It then uploads
 | Scan upload through PDF download, including initial model loading | 11.91 s, one chunk, OCR warning in HTML and the two-page PDF |
 | Mixed PDF and repetitive scan | Both blocked, zero scorer calls for each |
 | Full verification after setup | 33.20 s, 13.877 GiB peak GPU memory allocated by PyTorch |
-
-Compare the checks and outcomes across runs. Timings, memory usage and generated PDF hashes may vary. The following records were added after the tested commit and are available in the checkout containing this README.
 
 - [Verification summary](benchmarks/release_verification/1f861ed/release_e2e_summary.json)
 - [Installed Python package versions](benchmarks/release_verification/1f861ed/requirements-lock.txt)
@@ -361,15 +367,16 @@ For the full directory tree, module descriptions, and data-flow pipeline, see [S
 
 ## Testing
 
-Unit tests cover all non-GPU-dependent components (preprocessing, chunking, aggregation, PDF generation, OCR preprocessing). GPU-dependent inference is excluded to support CI environments without hardware requirements.
+The CPU suite covers preprocessing, chunking, aggregation, PDF generation, Gradio launch settings and OCR selection. It uses the bundled test font and requires no model downloads.
 
 ```bash
-# Run all tests
-pytest
-
-# Run with verbose output
-pytest -v
+python -m pip check
+python -m pytest -q
+python benchmarks/results/GPTZero/verify.py
+python benchmarks/human_news_60/verify_results.py
 ```
+
+For the [FAIDSet audit](benchmarks/faidset_academic_3000/README.md) and [OCR audit](benchmarks/ocr_454_audit/README.md), use writable copies outside the checkout. Both regenerate numerical summaries. To repeat [Human-News-60 scoring](benchmarks/human_news_60/README.md#reproduce-scoring), use its original scoring commit.
 
 Test configuration is defined in `pyproject.toml`. See [DEVELOPER_MANUAL.md § 7 — Testing](docs/DEVELOPER_MANUAL.md#7-testing) for details on test design and coverage.
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Standalone L4 end-to-end release verifier for VietAIDetector v1.2.0.
+"""Standalone L4 end-to-end release verifier for VietAIDetector.
 
 Tests the CURRENT repository checkout without checking out historical commits
 and without re-scoring the 3,000-excerpt FAIDSet benchmark.
@@ -15,7 +15,7 @@ Verifies:
    - a repetitive scanned PDF triggering `scan_quality.check_page()`.
 
 Usage:
-    python benchmarks/verify_release_e2e_l4.py --expected-commit "$RELEASE_SHA" --output-dir /tmp/v1.2.0_l4_e2e
+    python benchmarks/verify_release_e2e_l4.py --expected-commit "$RELEASE_SHA" --output-dir "$(mktemp -d)"
 """
 
 from __future__ import annotations
@@ -31,6 +31,7 @@ import time
 from pathlib import Path
 from unittest.mock import patch
 
+EXPECTED_VERSION = "1.2.1"
 EXPECTED_VIE_TRAINEDDATA_SHA256 = (
     "b6b49293d95d0b6dbd8780174627e82c75be957b6f4ed9862155540d6b00bb45"
 )
@@ -93,6 +94,18 @@ def _check_language_data(normalizer) -> dict:
     if digest != EXPECTED_VIE_TRAINEDDATA_SHA256:
         raise RuntimeError(f"vie.traineddata SHA-256 mismatch: {digest}")
     return {"sha256": digest, "sha256_match": True, "filename": path.name}
+
+
+def _check_ocr_selector(app) -> str:
+    """Check the actual Analyze inputs before submitting the six-field request."""
+    inputs = app.fns[0].inputs
+    if len(inputs) != 6:
+        raise RuntimeError("Expected the OCR selector as the sixth Analyze input")
+    selector = inputs[-1]
+    choices = {value for _, value in selector.choices}
+    if selector.value != "tesseract" or choices != {"tesseract", "vintern"}:
+        raise RuntimeError("Expected Tesseract by default and Vintern as an option")
+    return selector.value
 
 
 def _check_block(reason, summary, rows, report):
@@ -166,6 +179,7 @@ def _submit_file_live_gradio(
     mode: str,
     window: int,
     overlap: int,
+    ocr_backend: str,
     expected_reason: str | None = None,
     save_pdf_to: Path | None = None,
 ) -> dict:
@@ -189,11 +203,11 @@ def _submit_file_live_gradio(
             "orig_name": file_path.name,
             "meta": {"_type": "gradio.FileData"},
         }
-        session_hash = f"rel120_{int(time.time() * 1000)}"
+        session_hash = f"release_{time.time_ns()}"
         join = client.post(
             f"{base_url}/queue/join",
             json={
-                "data": ["", file_payload, mode, window, overlap, "tesseract"],
+                "data": ["", file_payload, mode, window, overlap, ocr_backend],
                 "event_data": None,
                 "fn_index": 0,
                 "trigger_id": None,
@@ -285,11 +299,11 @@ def _submit_file_live_gradio(
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Verify VietAIDetector v1.2.0 E2E on L4.")
+    parser = argparse.ArgumentParser(description=f"Verify VietAIDetector v{EXPECTED_VERSION} E2E on L4.")
     parser.add_argument(
         "--output-dir",
         type=Path,
-        default=Path("/tmp/v1.2.0_l4_e2e"),
+        default=Path(f"/tmp/v{EXPECTED_VERSION}_l4_e2e"),
         help="Directory for temporary inputs, reports, and release_e2e_summary.json",
     )
     parser.add_argument("--expected-commit", required=True, help="Full SHA from release review")
@@ -309,7 +323,7 @@ def main() -> int:
     from frontend import gradio_app as gui
     from config.settings import APP_VERSION, CHUNK_OVERLAP, CHUNK_WINDOW, DEFAULT_MODE
 
-    if (APP_VERSION, CHUNK_WINDOW, CHUNK_OVERLAP, DEFAULT_MODE) != ("1.2.0", 650, 150, "Youden's J"):
+    if (APP_VERSION, CHUNK_WINDOW, CHUNK_OVERLAP, DEFAULT_MODE) != (EXPECTED_VERSION, 650, 150, "Youden's J"):
         raise RuntimeError("Unexpected release version or detection defaults")
     vie_info = _check_language_data(gui._normalizer)
 
@@ -345,6 +359,7 @@ def main() -> int:
     import transformers
     torch.cuda.reset_peak_memory_stats()
     app = gui.create_app()
+    ocr_backend = _check_ocr_selector(app)
     port = _find_free_port()
     base_url = f"http://127.0.0.1:{port}"
     app.launch(
@@ -375,6 +390,7 @@ def main() -> int:
             mode=DEFAULT_MODE,
             window=CHUNK_WINDOW,
             overlap=CHUNK_OVERLAP,
+            ocr_backend=ocr_backend,
             save_pdf_to=out_dir / "report_scanned_tesseract_1p.pdf",
         )
         if gui._scorer is None:
@@ -385,7 +401,7 @@ def main() -> int:
                     patch.object(gui._scorer, "score_chunks", wraps=gui._scorer.score_chunks) as scoring:
                 result = _submit_file_live_gradio(
                     base_url, file, DEFAULT_MODE, CHUNK_WINDOW, CHUNK_OVERLAP,
-                    expected_reason=reason,
+                    ocr_backend=ocr_backend, expected_reason=reason,
                 )
                 lookup.assert_not_called()
                 scoring.assert_not_called()
@@ -403,6 +419,8 @@ def main() -> int:
         except Exception:
             pass
 
+    if gui._normalizers["vintern"]._ocr_engine is not None:
+        raise RuntimeError("Vintern was initialized during the Tesseract-only run")
     _check_checkout(git_sha)
     if _check_language_data(gui._normalizer) != vie_info:
         raise RuntimeError("OCR language data changed during the run")
@@ -417,7 +435,11 @@ def main() -> int:
     summary = {
         "app_version": APP_VERSION,
         "git_commit": git_sha,
-        "ocr_backend": gui._normalizer.ocr_backend,
+        "ocr_backend": ocr_backend,
+        "model_revisions": {
+            role: getattr(getattr(gui._scorer, role).config, "_commit_hash", None)
+            for role in ("observer", "performer")
+        },
         "default_mode": DEFAULT_MODE,
         "chunk_window": CHUNK_WINDOW,
         "chunk_overlap": CHUNK_OVERLAP,
@@ -433,6 +455,7 @@ def main() -> int:
         "vie_traineddata": vie_info,
         "gpu": gpu_info,
         "checks": {
+            "ocr_selector": {"default": ocr_backend, "vintern_initialized": False},
             "pip_check": pip_check,
             "pytest": pytest_check,
             "live_gradio_scanned_tesseract": scanned_res,

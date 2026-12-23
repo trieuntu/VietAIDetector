@@ -73,3 +73,27 @@ def test_block_requires_correct_reason_and_empty_outputs():
     ]:
         with pytest.raises(RuntimeError):
             verifier._check_block(reason, html, rows, pdf)
+
+
+def test_release_version_matches_application_and_package():
+    from config.settings import APP_VERSION
+
+    assert APP_VERSION == verifier.EXPECTED_VERSION
+    metadata = (verifier.REPO_ROOT / "pyproject.toml").read_text(encoding="utf-8")
+    assert f'version = "{APP_VERSION}"' in metadata.splitlines()
+
+
+def test_ocr_selector_requires_both_options_and_tesseract_default():
+    selector = Mock(value="tesseract", choices=[("CPU", "tesseract"), ("GPU", "vintern")])
+    app = Mock(fns=[Mock(inputs=[None] * 5)])
+    with pytest.raises(RuntimeError, match="sixth"):
+        verifier._check_ocr_selector(app)
+    app.fns[0].inputs.append(selector)
+    assert verifier._check_ocr_selector(app) == "tesseract"
+    selector.value = "vintern"
+    with pytest.raises(RuntimeError, match="default"):
+        verifier._check_ocr_selector(app)
+    selector.value = "tesseract"
+    selector.choices.pop()
+    with pytest.raises(RuntimeError, match="option"):
+        verifier._check_ocr_selector(app)

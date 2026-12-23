@@ -4,7 +4,7 @@ build-backend = "setuptools.backends._legacy:_Backend"
 
 [project]
 name = "VietAIDetector"
-version = "1.2.0"
+version = "1.2.1"
 description = "Vietnamese AI-generated text detection using the VietBinoculars algorithm"
 requires-python = ">=3.10"
 

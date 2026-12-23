@@ -31,13 +31,16 @@ Pooled AI recall is 95.0% with a 95% Wilson confidence interval of [86.3%, 98.3%
 
 ## Reproduce scoring
 
-Run the commands from the repository root. Use Python 3.13 and two CUDA GPUs for the recorded configuration. The tested runtime used Python 3.13.16, PyTorch 2.11.0+cu130, CUDA 13.0, Transformers 4.39.3 and Accelerate 0.29.3. Each T4 had 15,360 MiB of memory. This is device capacity, not measured peak memory.
+Run the commands from the repository root in a full Git clone. Keep the current benchmark scripts and use a separate checkout for the original scoring code. Use Python 3.13 and two CUDA GPUs for the recorded configuration. The tested runtime used Python 3.13.16, PyTorch 2.11.0+cu130, CUDA 13.0, Transformers 4.39.3 and Accelerate 0.29.3. Each T4 had 15,360 MiB of memory. This is device capacity, not measured peak memory.
 
 ```bash
+frozen=$(mktemp -d)
+git clone --quiet --no-checkout . "$frozen/app"
+git -C "$frozen/app" checkout --detach 5eea659f3edd06b3fcc6be938ef037a206557652
 python -m pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu130
 python -m pip install -r benchmarks/human_news_60/environment/requirements.txt
-python -B benchmarks/human_news_60/run_benchmark.py --dataset benchmarks/human_news_60/dataset --repo . --validate-only
-python -B benchmarks/human_news_60/run_benchmark.py --dataset benchmarks/human_news_60/dataset --repo . --precision bfloat16 --output /path/to/new-results
+python -B benchmarks/human_news_60/run_benchmark.py --dataset benchmarks/human_news_60/dataset --repo "$frozen/app" --validate-only
+python -B benchmarks/human_news_60/run_benchmark.py --dataset benchmarks/human_news_60/dataset --repo "$frozen/app" --precision bfloat16 --output /path/to/new-results
 ```
 
 The runner downloads `vinai/PhoGPT-4B` and `vinai/PhoGPT-4B-Chat` from Hugging Face and places them on separate GPUs. Internet access and model cache space are required. Model revisions are recorded in `results/model_revisions.json`. One chunk is scored per inference call. A prior float16 attempt produced a non-finite score. Use the tested bfloat16 setting rather than substituting float16. Hardware and software changes may change individual predictions.
@@ -48,9 +51,11 @@ The recorded scoring checkout is `5eea659f3edd06b3fcc6be938ef037a206557652`. Val
 
 ## Validate and rebuild
 
+The first command verifies archived results directly. The second requires the `$frozen/app` checkout above and the original source data.
+
 ```bash
 python -B benchmarks/human_news_60/verify_results.py
-python -B benchmarks/human_news_60/build_dataset.py --source /path/to/news_dataset.json --history-root /path/to/VietBinoculars/datasets --repo . --output /path/to/new-dataset
+python -B benchmarks/human_news_60/build_dataset.py --source /path/to/news_dataset.json --history-root /path/to/VietBinoculars/datasets --repo "$frozen/app" --output /path/to/new-dataset
 ```
 
 Rebuilding requires the original news corpus and historical inputs listed in `build_dataset.py`. They are not duplicated here. `dataset/human_manifest.csv` preserves source identifiers, URLs, metadata, token counts and text hashes. `dataset/protocol.json` records input and implementation hashes. To verify Human text against the original corpus, add `--source /path/to/news_dataset.json` to the validation command. CPU validation does not rerun model inference.

@@ -1,6 +1,6 @@
 """Unit tests for reporting/pdf_report.py"""
 
-import pytest
+from pathlib import Path
 from schemas.models import ChunkDetail, DetectionResult
 from reporting.pdf_report import PDFReportGenerator
 from config.settings import YOUDEN_THRESHOLD
@@ -50,18 +50,11 @@ class TestPDFReportGenerator:
 
     def test_generate_pdf_returns_bytes(self):
         """generate_pdf() should return non-empty bytes."""
-        # Use a mock approach — skip font download by catching the error
-        try:
-            gen = PDFReportGenerator(font_path="/tmp/NotoSans-Regular.ttf")
-            result = _make_result()
-            pdf_bytes = gen.generate_pdf(result)
-            assert isinstance(pdf_bytes, bytes)
-            assert len(pdf_bytes) > 0
-            # PDF files start with %PDF
-            assert pdf_bytes[:4] == b"%PDF"
-        except Exception:
-            # Font may not be available in test environment
-            pytest.skip("NotoSans font not available — skipping PDF generation test")
+        font = Path(__file__).parent / "fixtures" / "DejaVuSans.ttf"
+        assert font.is_file()
+        pdf_bytes = PDFReportGenerator(font_path=str(font)).generate_pdf(_make_result())
+        assert isinstance(pdf_bytes, bytes)
+        assert pdf_bytes.startswith(b"%PDF")
 
     def test_result_dataclass_fields(self):
         """Verify DetectionResult has all required fields for PDF generation."""

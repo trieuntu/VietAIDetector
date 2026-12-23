@@ -1,6 +1,6 @@
 # VietAIDetector — Developer Manual
 
-**Version:** 1.2.0
+**Version:** 1.2.1
 **Language:** Python 3.10+  
 **License:** MIT  
 **Contact:** trieunh@ntu.edu.vn
@@ -186,7 +186,7 @@ All constants and tunable parameters are centralized in this file. No magic numb
 | `FONT_PATH` | `str` | `/tmp/NotoSans-Regular.ttf` | Path to Vietnamese TTF font |
 | `FONT_URL` | `str` | `"https://github.com/..."` | URL to download NotoSans font if missing |
 | `APP_NAME` | `str` | `"VietAIDetector"` | Application name |
-| `APP_VERSION` | `str` | `"1.2.0"` | Software version string |
+| `APP_VERSION` | `str` | `"1.2.1"` | Software version string |
 
 All of these can be overridden via environment variables (for `HF_TOKEN`, `FONT_PATH`) or by editing the file directly.
 
@@ -375,9 +375,9 @@ Returns a `PreprocessResult` dataclass. On any exception, returns with `extracti
 
 #### `preprocessing/tesseract_ocr.py`, `preprocessing/scan_quality.py`, and `preprocessing/ocr_engine.py` — OCR Backends and Safeguards
 
-VietAIDetector v1.2.0 uses **CPU-based Vietnamese Tesseract OCR** (`TesseractOCR` in `preprocessing/tesseract_ocr.py`, requiring `tesseract` and `vie.traineddata`) as the default scanned-PDF backend because controlled evaluation showed substantially lower character error rates and false positive rates than `Vintern-1B-v2` without consuming GPU VRAM.
+VietAIDetector v1.2.1 uses **CPU-based Vietnamese Tesseract OCR** (`TesseractOCR` in `preprocessing/tesseract_ocr.py`, requiring `tesseract` and `vie.traineddata`) as the default scanned-PDF backend because controlled evaluation showed substantially lower character error rates and false positive rates than `Vintern-1B-v2` without consuming GPU VRAM.
 
-- **`preprocessing/tesseract_ocr.py` (`TesseractOCR`)**: Renders PDF pages at 300 DPI via PyMuPDF, invokes `tesseract` (`-l vie --psm 3`), applies page-level quality safeguards via `scan_quality.check_page()`, and raises `ScanReviewRequired` when transcription quality is unreliable.
+- **`preprocessing/tesseract_ocr.py` (`TesseractOCR`)**: Uses the embedded raster for simple full-page images and renders other pages at 300 dpi via PyMuPDF, invokes `tesseract` (`-l vie --psm 3`), applies page-level quality safeguards via `scan_quality.check_page()`, and raises `ScanReviewRequired` when transcription quality is unreliable.
 - **`preprocessing/scan_quality.py`**: Implements conservative page-level OCR safeguards (`check_page()`, `ScanReviewRequired`, `scan_warning()`), rejecting pages with no readable text or repetitive 10-word n-gram loops ($\ge 5$ occurrences) before PhoGPT scoring and emitting a prominent warning banner for UI and PDF reports.
 - **`preprocessing/ocr_engine.py` (`VinternOCR`)**: Retained as an optional GPU VLM backend (`VIETAIDETECTOR_OCR=vintern`) using `5CD-AI/Vintern-1B-v2`, also guarded by `scan_quality.check_page()`.
 
@@ -653,8 +653,8 @@ source .venv/bin/activate   # Linux / macOS
 # Step 3: Install dependencies
 pip install -r requirements.txt
 
-# Step 4: Set environment variables (optional)
-export HF_TOKEN="hf_your_token_here"       # for gated models
+# Step 4: Configure model access and the report font
+# Load HF_TOKEN from your secret manager before the first download.
 export FONT_PATH="/tmp/NotoSans-Regular.ttf"  # auto-downloaded if missing
 
 # Step 5: Launch
@@ -962,7 +962,7 @@ python benchmarks/run_eval.py benchmarks/datasets/gemini-3.7-flash.json --resume
 | `topic` | `str` | Document topic category from dataset metadata (if present) |
 | `processing_time_seconds` | `float` | Total pipeline processing time in seconds |
 
-> **Note:** Evaluation requires GPU access (dual T4 or equivalent). Generated results in `benchmarks/results/` are ignored. Only the [GPTZero archive](https://github.com/trieuntu/VietAIDetector/blob/main/benchmarks/results/GPTZero/README.md) is tracked there.
+> **Note:** Evaluation requires GPU access (dual T4 or equivalent). Generated results in `benchmarks/results/` are ignored. Only the [GPTZero archive](https://github.com/trieuntu/VietAIDetector/blob/c04e885e29420fb5fd7726913c06fd18934977a4/benchmarks/results/GPTZero/README.md) is tracked there.
 
 ---
 
@@ -1134,16 +1134,19 @@ def analyze(filename: str, content: bytes) -> dict:
 
 ---
 
-*VietAIDetector v1.2.0 — Developer Manual*
+*VietAIDetector v1.2.1 — Developer Manual*
 *For bug reports and contributions, please open an issue or pull request on the project repository.*
 
 ## Supplementary benchmark reproduction
 
-See [Human-News-60](https://github.com/trieuntu/VietAIDetector/blob/1f861ed5ef741694aa559260c932b3fdcd7b2f39/benchmarks/human_news_60/README.md) for the frozen dataset, source manifest, tested text-scoring environment and archived results. From the repository root, validate inputs and recorded metrics before GPU inference.
+To reproduce Human-News-60, run the current benchmark scripts against the original scoring code. The protocol checks file hashes, so later application versions cannot substitute for that checkout. From the root of a full Git clone, run the following CPU checks.
 
 ```bash
-python -B benchmarks/human_news_60/run_benchmark.py --dataset benchmarks/human_news_60/dataset --repo . --validate-only
+frozen=$(mktemp -d)
+git clone --quiet --no-checkout . "$frozen/app"
+git -C "$frozen/app" checkout --detach 5eea659f3edd06b3fcc6be938ef037a206557652
+python -B benchmarks/human_news_60/run_benchmark.py --dataset benchmarks/human_news_60/dataset --repo "$frozen/app" --validate-only
 python -B benchmarks/human_news_60/verify_results.py
 ```
 
-The benchmark README provides installation, GPU inference and reconstruction commands. Keep new outputs outside the repository. The tested environment covers text scoring, not the web interface, OCR or PDF report generation.
+See `benchmarks/human_news_60/README.md` for the text-scoring environment, GPU inference and reconstruction commands. Keep new outputs outside the repository.
