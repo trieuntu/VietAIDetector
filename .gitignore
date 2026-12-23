@@ -21,7 +21,12 @@ benchmarks/grid_eval.py
 benchmarks/plot_comparison.py
 
 # Temporary evaluation outputs
-benchmarks/results/
+/benchmarks/results/*
+!/benchmarks/results/GPTZero/
+/benchmarks/results/GPTZero/*
+!/benchmarks/results/GPTZero/README.md
+!/benchmarks/results/GPTZero/predictions.csv
+!/benchmarks/results/GPTZero/verify.py
 
 # Graphviz exports (regenerate with bash diagram/generate_diagrams.sh)
 /diagram/architecture.pdf

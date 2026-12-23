@@ -974,7 +974,7 @@ python benchmarks/run_eval.py benchmarks/datasets/gemini-3.7-flash.json --resume
 | `topic` | `str` | Document topic category from dataset metadata (if present) |
 | `processing_time_seconds` | `float` | Total pipeline processing time in seconds |
 
-> **Note:** Evaluation requires GPU access (dual T4 or equivalent). Results are written to `benchmarks/results/`, which is excluded from version control.
+> **Note:** Evaluation requires GPU access (dual T4 or equivalent). Generated results in `benchmarks/results/` are ignored. Only the [GPTZero archive](https://github.com/trieuntu/VietAIDetector/blob/main/benchmarks/results/GPTZero/README.md) is tracked there.
 
 ---
 

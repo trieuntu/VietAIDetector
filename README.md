@@ -396,4 +396,6 @@ This software is released under the [MIT License](LICENSE).
 
 ## Supplementary long-document evaluation
 
+The [GPTZero archive](benchmarks/results/GPTZero/README.md) provides document-level predictions and an offline recall check for 60 AI-generated Vietnamese news articles scanned in August 2026.
+
 The [Human-News-60 benchmark](benchmarks/human_news_60/README.md) evaluates 60 naturally authored human-written Vietnamese news articles and 60 AI-generated documents under fixed chunking configurations and the Youden threshold. Source manifests, reproduction scripts, archived predictions and results are included. This small news evaluation does not establish generalization across domains or corpus-level independence.
