@@ -1,0 +1,84 @@
+{
+  "app_version": "1.2.1",
+  "git_commit": "1919737170cdc8d2008617eb810a583e7ab7d8f2",
+  "ocr_backend": "tesseract",
+  "model_revisions": {
+    "observer": "e5dd0ad1a5eed58e077c1b799f1d54790b40a507",
+    "performer": "3b11fad96d853b78f2fecc76f13aedb381b02d5a"
+  },
+  "default_mode": "Youden's J",
+  "chunk_window": 650,
+  "chunk_overlap": 150,
+  "versions": {
+    "python": "3.12.3",
+    "torch": "2.8.0+cu128",
+    "transformers": "4.39.3",
+    "gradio": "4.44.1",
+    "tesseract_first_line": "tesseract 5.3.4"
+  },
+  "vie_traineddata": {
+    "sha256": "b6b49293d95d0b6dbd8780174627e82c75be957b6f4ed9862155540d6b00bb45",
+    "sha256_match": true,
+    "filename": "vie.traineddata"
+  },
+  "gpu": {
+    "device_name": "NVIDIA L4",
+    "cuda": "12.8",
+    "peak_allocated_gib": 13.877
+  },
+  "checks": {
+    "ocr_selector": {
+      "default": "tesseract",
+      "vintern_initialized": false
+    },
+    "pip_check": {
+      "cmd": [
+        "/content/verify1919737/VietAIDetector/.venv/bin/python",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "returncode": 0,
+      "elapsed_s": 1.53,
+      "stdout_tail": "No broken requirements found.\n",
+      "stderr_tail": ""
+    },
+    "pytest": {
+      "cmd": [
+        "/content/verify1919737/VietAIDetector/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "returncode": 0,
+      "elapsed_s": 10.41,
+      "stdout_tail": "thon3.12/site-packages/starlette/formparsers.py:12: PendingDeprecationWarning: Please use `import python_multipart` instead.\n    import multipart\n\ntests/test_app.py::test_ocr_selector_uses_the_configured_default\n  /content/verify1919737/VietAIDetector/.venv/lib/python3.12/site-packages/gradio/utils.py:98: DeprecationWarning: There is no current event loop\n    asyncio.get_event_loop()\n\ntests/test_app.py::test_ocr_selector_uses_the_configured_default\ntests/test_app.py::test_ocr_selector_uses_the_configured_default\n  /content/verify1919737/VietAIDetector/.venv/lib/python3.12/site-packages/gradio/routes.py:1215: DeprecationWarning: \n          on_event is deprecated, use lifespan event handlers instead.\n  \n          Read more about it in the\n          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).\n          \n    @app.on_event(\"startup\")\n\ntests/test_app.py::test_ocr_selector_uses_the_configured_default\ntests/test_app.py::test_ocr_selector_uses_the_configured_default\n  /content/verify1919737/VietAIDetector/.venv/lib/python3.12/site-packages/fastapi/applications.py:4495: DeprecationWarning: \n          on_event is deprecated, use lifespan event handlers instead.\n  \n          Read more about it in the\n          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).\n          \n    return self.router.on_event(event_type)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n114 passed, 7 warnings in 8.55s\n",
+      "stderr_tail": ""
+    },
+    "live_gradio_scanned_tesseract": {
+      "file": "scanned_page1.pdf",
+      "num_chunks": 1,
+      "html_has_ocr_warning": true,
+      "pdf_has_ocr_warning": true,
+      "pdf_pages": 2,
+      "pdf_size_bytes": 33424,
+      "pdf_sha256": "960733afcefba58ebabd5a2a5db671f165d93c0ca19bc71d0fb2ebd85b57c8bc",
+      "elapsed_s": 12.52
+    },
+    "live_gradio_mixed_pdf_safeguard": {
+      "file": "mixed_native_plus_scanned.pdf",
+      "blocked": true,
+      "reason": "Mixed native and scanned/image-only content detected on page(s) 2.",
+      "elapsed_s": 0.09,
+      "scorer_calls": 0
+    },
+    "live_gradio_repetitive_scan_safeguard": {
+      "file": "repetitive_scanned.pdf",
+      "blocked": true,
+      "reason": "Inconclusive OCR on page 1 (repeated text).",
+      "elapsed_s": 6.62,
+      "scorer_calls": 0
+    }
+  },
+  "total_elapsed_s": 36.33
+}

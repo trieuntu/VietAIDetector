@@ -220,9 +220,9 @@ Open the public HTTPS link printed by Gradio. Anyone with the link can use the a
 
 ## Verification on one NVIDIA L4
 
-Use the exact Git revision supplied with the verification record. For a candidate run, set `RELEASE_REF` to the full 40-character commit SHA before running the commands below. After publication, the default reference is the `v1.2.1` tag. The script measures only the default Tesseract workflow. It checks that Vintern-1B-v2 is available in the selector without loading its weights.
+The commands below default to the exact commit tested for v1.2.1. To verify a different checkout, set `RELEASE_REF` to its full commit SHA before running the commands. The script measures only the default Tesseract workflow. It checks that Vintern-1B-v2 is available in the selector without loading its weights.
 
-Start in an empty directory on a Debian or Ubuntu system with Git, curl, Python 3.12, venv and a compatible NVIDIA driver. Run the following blocks in one Bash shell. On Colab, combine them in one `%%bash` cell. Obtain access to [PhoGPT-4B](https://huggingface.co/vinai/PhoGPT-4B) and [PhoGPT-4B-Chat](https://huggingface.co/vinai/PhoGPT-4B-Chat) and provide a read token as the environment variable `HF_TOKEN` through a secret manager.
+Start in an empty directory on a Debian or Ubuntu system with Git, curl, Python 3.12 and a compatible NVIDIA driver. Run the following blocks in one Bash shell. On Colab, combine them in one `%%bash` cell. Obtain access to [PhoGPT-4B](https://huggingface.co/vinai/PhoGPT-4B) and [PhoGPT-4B-Chat](https://huggingface.co/vinai/PhoGPT-4B-Chat) and provide a read token as the environment variable `HF_TOKEN` through a secret manager.
 
 **1. Install the application and Vietnamese OCR data.** Use a fresh checkout and one visible NVIDIA L4. The verifier checks the SHA-256 digest of `vie.traineddata`.
 
@@ -230,9 +230,11 @@ Start in an empty directory on a Debian or Ubuntu system with Git, curl, Python 
 set -e
 git clone --no-checkout https://github.com/trieuntu/VietAIDetector.git
 cd VietAIDetector
-RELEASE_SHA=$(git rev-parse --verify "${RELEASE_REF:-refs/tags/v1.2.1}^{commit}")
+RELEASE_SHA=$(git rev-parse --verify "${RELEASE_REF:-1919737170cdc8d2008617eb810a583e7ab7d8f2}^{commit}")
 git checkout --detach "$RELEASE_SHA"
 echo "Verifying $RELEASE_SHA"
+sudo apt-get update
+sudo apt-get install -y python3.12-venv tesseract-ocr
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install torch==2.8.0 torchvision==0.23.0 \
@@ -240,8 +242,6 @@ python -m pip install torch==2.8.0 torchvision==0.23.0 \
 python -m pip install -r requirements.txt \
   -c benchmarks/faidset_academic_3000/constraints_l4_cu128.txt \
   huggingface_hub==0.36.2 gradio==4.44.1 fastapi==0.115.2 PyMuPDF==2.2
-sudo apt-get update
-sudo apt-get install -y tesseract-ocr
 mkdir -p .local/tessdata
 export FONT_PATH="$PWD/.local/NotoSans-Regular.ttf"
 curl -fsSL https://raw.githubusercontent.com/notofonts/noto-fonts/main/hinted/ttf/NotoSans/NotoSans-Regular.ttf -o "$FONT_PATH"
@@ -286,6 +286,21 @@ cat "$out/release_e2e_summary.json"
 The verifier checks dependencies and runs the application tests. It then uploads page 1 of `examples/example_scanned.pdf` to a local Gradio server using Youden's J, a 650-token window and a 150-token overlap. It checks the OCR warning in both the HTML summary and the downloaded `report_scanned_tesseract_1p.pdf`. The mixed PDF and repetitive scan must both stop before scoring. The FAIDSet benchmark runs separately.
 
 Keep the summary, environment records and downloaded PDF with the tested SHA outside the repository. Compare functional outcomes across runs. Timings, GPU memory use and PDF hashes can vary.
+
+### Recorded verification for v1.2.1
+
+We tested [commit `1919737`](https://github.com/trieuntu/VietAIDetector/tree/1919737170cdc8d2008617eb810a583e7ab7d8f2) on one NVIDIA L4 in Colab with Python 3.12.3, PyTorch 2.8.0+cu128, Gradio 4.44.1 and Tesseract 5.3.4. The OCR selector defaulted to Tesseract. Vintern-1B-v2 remained unloaded.
+
+| Check at `1919737` | Recorded result |
+|---|---|
+| Dependency and application checks | No broken dependencies, 114 tests passed, 7 warnings |
+| Scan upload through PDF download, including initial model loading | 12.52 s, one chunk, OCR warning in HTML and the two-page PDF |
+| Mixed PDF and repetitive scan | Both blocked, zero scorer calls for each |
+| Full verification after setup | 36.33 s, 13.877 GiB peak GPU memory allocated by PyTorch |
+
+- [Verification summary](benchmarks/release_verification/1919737/release_e2e_summary.json)
+- [Installed Python package versions](benchmarks/release_verification/1919737/requirements-lock.txt)
+- [Git revision, GPU, model snapshots and weight hashes](benchmarks/release_verification/1919737/provenance.json)
 
 ### Historical verification for v1.2.0
 
